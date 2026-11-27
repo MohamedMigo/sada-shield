@@ -1,0 +1,100 @@
+{
+  "components": {
+    "schemas": {
+      "Degraded": {
+        "additionalProperties": false,
+        "properties": {
+          "database": {
+            "const": "unavailable",
+            "title": "Database",
+            "type": "string"
+          },
+          "service": {
+            "const": "sada-api",
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "const": "degraded",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "status",
+          "database"
+        ],
+        "title": "Degraded",
+        "type": "object"
+      },
+      "Healthy": {
+        "additionalProperties": false,
+        "properties": {
+          "database": {
+            "const": "reachable",
+            "title": "Database",
+            "type": "string"
+          },
+          "service": {
+            "const": "sada-api",
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "const": "healthy",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "service",
+          "status",
+          "database"
+        ],
+        "title": "Healthy",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Local service health for the Arabic voice intelligence workspace.",
+    "title": "SADA Shield API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "description": "Check whether the configured SQLite database can be opened and read.",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Healthy"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Degraded"
+                }
+              }
+            },
+            "description": "SQLite unavailable"
+          }
+        },
+        "summary": "Get Health",
+        "tags": [
+          "system"
+        ]
+      }
+    }
+  }
+}

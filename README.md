@@ -1,0 +1,89 @@
+# SADA Shield
+
+SADA Shield is a monorepo for an explainable Arabic voice fraud and synthetic speech detection platform. Phase 0 provides a navigable dashboard, a live API and SQLite health check, and package boundaries for three future inference modules.
+
+## Run locally
+
+Use Node.js 24 LTS with npm and Python 3.11. Start both processes from the repository root in separate terminals. The commands bind to your machine's loopback interface.
+
+### Windows PowerShell
+
+Install dependencies and copy the configuration templates once on a fresh checkout.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python -m pip install -r apps/api/requirements-dev.txt
+npm.cmd ci
+Copy-Item apps/api/.env.example apps/api/.env
+Copy-Item apps/web/.env.example apps/web/.env.local
+```
+
+Start the API in terminal one.
+
+```powershell
+.\.venv\Scripts\python -m uvicorn sada.main:app --app-dir apps/api --reload --reload-dir apps/api --host 127.0.0.1 --port 8000
+```
+
+Start the dashboard in terminal two.
+
+```powershell
+npm.cmd run dev --workspace @sada/web -- --hostname 127.0.0.1 --port 3000
+```
+
+### macOS or Linux
+
+```sh
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r apps/api/requirements-dev.txt
+npm ci
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env.local
+```
+
+In terminal one, start the API.
+
+```sh
+.venv/bin/python -m uvicorn sada.main:app --app-dir apps/api --reload --reload-dir apps/api --host 127.0.0.1 --port 8000
+```
+
+In terminal two, start the dashboard.
+
+```sh
+npm run dev --workspace @sada/web -- --hostname 127.0.0.1 --port 3000
+```
+
+Open the [dashboard](http://127.0.0.1:3000). Visit the [health endpoint](http://127.0.0.1:8000/api/v1/health) or [interactive API reference](http://127.0.0.1:8000/docs) to inspect the backend directly. Stop either process with Ctrl+C.
+
+## Environment
+
+| Setting | Read by | Default and behavior |
+| --- | --- | --- |
+| `SADA_DATABASE_PATH` | FastAPI | `data/sada.sqlite3`, relative to `apps/api`. An absolute path also works. The first health check opens the database and creates missing directories. |
+| `SADA_API_ORIGIN` | Next.js server | `http://127.0.0.1:8000`. The browser calls the same-origin health route. Restart Next after editing this value in development. Set it before a production build. |
+
+The defaults work without local env files. The API process environment takes precedence over its template-derived file.
+
+## Run checks
+
+Activate the virtual environment in a fresh shell with `.\.venv\Scripts\Activate.ps1` on Windows or `. .venv/bin/activate` on macOS or Linux. On PowerShell systems that restrict scripts, use `npm.cmd` for npm commands and `..\..\.venv\Scripts\python` for Python commands inside `apps/api`.
+
+```sh
+cd apps/api
+python -m unittest discover -s tests -v
+python -m scripts.export_openapi --check
+cd ../..
+npm run contracts:check
+npm test
+npm run typecheck
+npm run build
+```
+
+After changing a Pydantic response or API route, run `python -m scripts.export_openapi` from `apps/api`, then `npm run contracts:types` from the root. Include both generated files in the same pull request.
+
+## Team handoff
+
+Use short-lived branches and pull requests targeting `main`. GitHub Actions runs independent API and frontend jobs on pushes and pull requests. The architecture document describes team responsibilities, module boundaries and honest failure states. The Phase 0 report lists the source inventory, commands and verification results.
+
+- [Architecture](docs/architecture.md)
+- [Project rules](AGENTS.md)
+- [Phase 0 report](docs/phase-0-report.md)

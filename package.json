@@ -1,0 +1,19 @@
+{
+  "name": "sada-shield",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/web"],
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "dev": "npm run dev --workspace @sada/web",
+    "build": "npm run build --workspace @sada/web",
+    "start": "npm run start --workspace @sada/web",
+    "test": "npm run test --workspace @sada/web",
+    "typecheck": "npm run typecheck --workspace @sada/web",
+    "contracts:types": "openapi-typescript packages/contracts/openapi.json -o packages/contracts/api.d.ts",
+    "contracts:check": "openapi-typescript packages/contracts/openapi.json -o packages/contracts/api.d.ts --check"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.10.1"
+  }
+}

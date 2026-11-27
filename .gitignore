@@ -1,0 +1,47 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+
+# Frontend dependencies and build products
+node_modules/
+.next/
+next-env.d.ts
+out/
+coverage/
+*.tsbuildinfo
+*.log
+.npm-cache/
+
+# Python tooling and local storage
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+data/
+*.sqlite*
+*.db
+*.db-*
+
+# Audio, datasets, and model artifacts
+datasets/
+checkpoints/
+uploads/
+*.wav
+*.mp3
+*.flac
+*.safetensors
+*.onnx
+*.pt
+*.pth
+
+# Editors and OS metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
