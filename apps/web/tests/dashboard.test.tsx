@@ -23,9 +23,10 @@ describe("workspace shell", () => {
     expect(screen.getByRole("main").textContent).toBe("Module detail");
   });
 
-  it("links three unintegrated module boundaries to their detail pages", () => {
+  it("links all modules and distinguishes the text baseline from planned integrations", () => {
     render(<ModuleGrid />);
-    expect(screen.getAllByText("Not integrated")).toHaveLength(3);
+    expect(screen.getAllByText("Not integrated")).toHaveLength(2);
+    expect(screen.getByText("Text baseline")).toBeDefined();
     expect(screen.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual([
       "/modules/speech-recognition", "/modules/fraud-nlp", "/modules/audio-deepfake",
     ]);

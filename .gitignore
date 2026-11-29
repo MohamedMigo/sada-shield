@@ -39,6 +39,7 @@ uploads/
 *.onnx
 *.pt
 *.pth
+*.joblib
 
 # Editors and OS metadata
 .DS_Store

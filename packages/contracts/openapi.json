@@ -1,6 +1,19 @@
 {
   "components": {
     "schemas": {
+      "ApiError": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "title": "ApiError",
+        "type": "object"
+      },
       "Degraded": {
         "additionalProperties": false,
         "properties": {
@@ -26,6 +39,73 @@
           "database"
         ],
         "title": "Degraded",
+        "type": "object"
+      },
+      "FraudPrediction": {
+        "properties": {
+          "label": {
+            "enum": [
+              "scam",
+              "not_scam"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "scam_probability": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Scam Probability",
+            "type": "number"
+          },
+          "supporting_terms": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Supporting Terms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "label",
+          "scam_probability",
+          "supporting_terms",
+          "model_id"
+        ],
+        "title": "FraudPrediction",
+        "type": "object"
+      },
+      "FraudText": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "FraudText",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
         "type": "object"
       },
       "Healthy": {
@@ -54,16 +134,117 @@
         ],
         "title": "Healthy",
         "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
       }
     }
   },
   "info": {
-    "description": "Local service health for the Arabic voice intelligence workspace.",
+    "description": "Local service health and Arabic transcript fraud classification.",
     "title": "SADA Shield API",
     "version": "0.1.0"
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/fraud/predict": {
+      "post": {
+        "operationId": "predictFraud",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FraudText"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FraudPrediction"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Unsupported transcript"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            },
+            "description": "Trained baseline unavailable"
+          }
+        },
+        "summary": "Predict",
+        "tags": [
+          "fraud"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "description": "Check whether the configured SQLite database can be opened and read.",

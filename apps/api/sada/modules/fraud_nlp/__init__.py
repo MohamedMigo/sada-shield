@@ -1,1 +1,1 @@
-"""Future Arabic transcript analysis and evidence-backed language explanations."""
+"""Arabic transcript classification using a local TF-IDF and logistic regression baseline."""

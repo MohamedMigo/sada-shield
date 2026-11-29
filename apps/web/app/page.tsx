@@ -7,7 +7,7 @@ export default function Overview() {
     <>
       <div className="page-heading">
         <div><h1>Workspace overview</h1><p>Your Arabic voice security modules and infrastructure at a glance.</p></div>
-        <span className="phase">Phase 0 <span>·</span> Foundation</span>
+        <span className="phase">Phase 1A <span>·</span> Text baseline</span>
       </div>
       <SignalBanner />
       <section aria-labelledby="modules-title">

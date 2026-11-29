@@ -4,6 +4,7 @@ export const modules = [
   {
     slug: "speech-recognition",
     name: "Speech recognition",
+    status: "Not integrated",
     kind: "Speech to text",
     description: "Transcribe Arabic speech into text for language analysis.",
     input: "Arabic speech audio",
@@ -15,10 +16,11 @@ export const modules = [
   {
     slug: "fraud-nlp",
     name: "Fraud NLP",
+    status: "Text baseline",
     kind: "Language analysis",
-    description: "Identify fraud indicators in Arabic transcripts and explain the language cues.",
+    description: "Classify an Arabic transcript and inspect the terms supporting the model’s decision.",
     input: "Arabic transcript",
-    output: "Language indicators with supporting text",
+    output: "Scam or non-scam label, scam probability and supporting terms",
     directory: "fraud_nlp",
     icon: ScanText,
     color: "blue",
@@ -26,6 +28,7 @@ export const modules = [
   {
     slug: "audio-deepfake",
     name: "Audio deepfake",
+    status: "Not integrated",
     kind: "Audio forensics",
     description: "Examine acoustic evidence for signs of synthetic speech.",
     input: "Speech audio",
