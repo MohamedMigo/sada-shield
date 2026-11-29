@@ -1,6 +1,8 @@
 # SADA Shield
 
-SADA Shield is a monorepo for an explainable Arabic voice fraud and synthetic speech detection platform. Phase 0 provides a navigable dashboard, a live API and SQLite health check, and package boundaries for three future inference modules.
+SADA Shield is a monorepo for an explainable Arabic voice fraud and synthetic speech detection platform. Phase 1A adds a locally trained Arabic transcript classifier to the dashboard. The API and SQLite health check work independently of model availability. Speech recognition and audio deepfake detection are reserved for later phases.
+
+To reproduce the model and held-out evaluation, follow the [Phase 1A training guide](docs/phase-1a.md). After training, open **Detection modules → Fraud NLP** to submit a transcript.
 
 ## Run locally
 
@@ -59,7 +61,8 @@ Open the [dashboard](http://127.0.0.1:3000). Visit the [health endpoint](http://
 | Setting | Read by | Default and behavior |
 | --- | --- | --- |
 | `SADA_DATABASE_PATH` | FastAPI | `data/sada.sqlite3`, relative to `apps/api`. An absolute path also works. The first health check opens the database and creates missing directories. |
-| `SADA_API_ORIGIN` | Next.js server | `http://127.0.0.1:8000`. The browser calls the same-origin health route. Restart Next after editing this value in development. Set it before a production build. |
+| `SADA_FRAUD_MODEL_PATH` | FastAPI and training CLI | `data/models/fraud-baseline.joblib`, relative to `apps/api`. Load only artifacts produced by the local trainer. Restart the API to pick up a replacement after a successful load. |
+| `SADA_API_ORIGIN` | Next.js server | `http://127.0.0.1:8000`. The browser calls same-origin health and fraud routes. Restart Next after editing this value in development. Set it before a production build. |
 
 The defaults work without local env files. The API process environment takes precedence over its template-derived file.
 

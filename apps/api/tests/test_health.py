@@ -37,9 +37,9 @@ class HealthTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(Degraded.model_validate(response.json()).database, "unavailable")
         self.assertNotIn(str(self.db), response.text)
 
-    async def test_openapi_only_exposes_phase_zero_operation(self) -> None:
+    async def test_health_contract_is_preserved(self) -> None:
         paths = (await self.client.get("/openapi.json")).json()["paths"]
-        self.assertEqual(set(paths), {"/api/v1/health"})
+        self.assertIn("/api/v1/health", paths)
         self.assertEqual(set(paths["/api/v1/health"]["get"]["responses"]), {"200", "503"})
 
     def test_relative_env_path_is_anchored_to_api_project(self) -> None:

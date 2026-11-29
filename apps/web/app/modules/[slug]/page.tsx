@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { modules } from "@/lib/modules";
+import { FraudForm } from "@/components/fraud-form";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,15 +20,15 @@ export default async function ModulePage({ params }: Props) {
   return (
     <>
       <div className="page-heading"><div><h1>{item.name}</h1><p>{item.description}</p></div><Link href="/modules" className="text-link">All modules</Link></div>
-      <section className={`detail-card ${item.color}`}>
-        <div className="flex items-center justify-between"><span className="module-icon"><Icon size={24} /></span><span className="planned">Not integrated</span></div>
+      {slug === "fraud-nlp" ? <FraudForm /> : <section className={`detail-card ${item.color}`}>
+        <div className="flex items-center justify-between"><span className="module-icon"><Icon size={24} /></span><span className="planned">{item.status}</span></div>
         <h2>Module boundary</h2>
         <dl className="facts">
           <div><dt>Planned input</dt><dd>{item.input}</dd></div>
           <div><dt>Planned output</dt><dd>{item.output}</dd></div>
           <div><dt>Python package</dt><dd><code>sada.modules.{item.directory}</code></dd></div>
         </dl>
-      </section>
+      </section>}
     </>
   );
 }

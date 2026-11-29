@@ -5,17 +5,19 @@ from pathlib import Path
 from fastapi import FastAPI, Response, status
 from fastapi.responses import JSONResponse
 
-from .config import database_path
+from .config import database_path, fraud_model_path
+from .modules.fraud_nlp.routes import fraud_router
 from .schemas import Degraded, Healthy
 
 
-def create_app(db_path: Path | None = None) -> FastAPI:
+def create_app(db_path: Path | None = None, model_path: Path | None = None) -> FastAPI:
     app = FastAPI(
         title="SADA Shield API",
         version="0.1.0",
-        description="Local service health for the Arabic voice intelligence workspace.",
+        description="Local service health and Arabic transcript fraud classification.",
     )
     path = db_path if db_path is not None else database_path()
+    app.include_router(fraud_router(model_path or fraud_model_path()))
 
     @app.get(
         "/api/v1/health",
