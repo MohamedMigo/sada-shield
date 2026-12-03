@@ -6,6 +6,8 @@ To reproduce the model and held-out evaluation, follow the [Phase 1A training gu
 
 ## Run locally
 
+For audio experiments, use the [Kaggle setup and evaluation guide](kaggle/README.md). The [Phase 2A report](docs/phase-2a.md) records the earlier local feasibility results.
+
 Use Node.js 24 LTS with npm and Python 3.11. Start both processes from the repository root in separate terminals. The commands bind to your machine's loopback interface.
 
 ### Windows PowerShell
@@ -90,3 +92,4 @@ Use short-lived branches and pull requests targeting `main`. GitHub Actions runs
 - [Architecture](docs/architecture.md)
 - [Project rules](AGENTS.md)
 - [Phase 0 report](docs/phase-0-report.md)
+- [Phase 2A measured Kaggle results](docs/phase-2a-closeout.md)

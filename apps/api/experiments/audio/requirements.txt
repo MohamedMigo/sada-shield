@@ -1,0 +1,6 @@
+# Install only in the audio experiment environment. The detector also uses torch==2.8.0.
+faster-whisper==1.2.1
+ctranslate2==4.6.0
+av==15.1.0
+numpy==1.26.4
+psutil==7.0.0
