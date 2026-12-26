@@ -5,6 +5,11 @@
 *.pem
 *.key
 .aws/
+.kaggle/
+kaggle.json
+access_token
+kaggle/dist/
+.ipynb_checkpoints/
 
 # Frontend dependencies and build products
 node_modules/
@@ -39,6 +44,7 @@ uploads/
 *.onnx
 *.pt
 *.pth
+model.bin
 *.joblib
 
 # Editors and OS metadata

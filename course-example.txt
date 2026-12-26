@@ -1,0 +1,118 @@
+Classroom diagnostic | fictional | 32 train, 16 test
+Train: 32  Test: 16  Normalized overlaps: 0
+Common coverage: 16 / 16
+ngram_range: (1, 1)  accuracy: 0.875  macro F1: 0.873
+Scam precision: 0.8
+Scam recall: 1.0
+Rows=true, columns=predicted ['not_scam', 'scam']
+[[6 2]
+ [0 8]]
+Error: not_scam -> scam | لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة
+Error: not_scam -> scam | أنا بلغت عن واحد طلب مني الرقم السري حالا
+ngram_range: (1, 2)  accuracy: 0.875  macro F1: 0.873
+Scam precision: 0.8
+Scam recall: 1.0
+Rows=true, columns=predicted ['not_scam', 'scam']
+[[6 2]
+ [0 8]]
+Error: not_scam -> scam | لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة
+Error: not_scam -> scam | أنا بلغت عن واحد طلب مني الرقم السري حالا
+{
+  "context_pairs": {
+    "CBOW": [
+      [
+        "ابعتلي",
+        "التحقق"
+      ],
+      "كود"
+    ],
+    "skip_gram": [
+      [
+        "كود",
+        "ابعتلي"
+      ],
+      [
+        "كود",
+        "التحقق"
+      ]
+    ]
+  },
+  "tfidf_cosine": 0.776099,
+  "first": {
+    "text": "المتصل: ابعتلي كُود التحقّق دلوقتي!",
+    "label": "scam"
+  },
+  "second": {
+    "text": "لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة",
+    "label": "scam"
+  },
+  "attention_example": {
+    "tokens": [
+      "ابعتلي",
+      "كود",
+      "التحقق"
+    ],
+    "inputs": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "scaled_scores": [
+      [
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      [
+        0.707107,
+        1.414214,
+        0.707107
+      ],
+      [
+        0.0,
+        0.707107,
+        0.707107
+      ]
+    ],
+    "weights": [
+      [
+        0.401112,
+        0.401112,
+        0.197776
+      ],
+      [
+        0.248255,
+        0.50349,
+        0.248255
+      ],
+      [
+        0.197776,
+        0.401112,
+        0.401112
+      ]
+    ],
+    "output": [
+      [
+        0.802224,
+        0.598888
+      ],
+      [
+        0.751745,
+        0.751745
+      ],
+      [
+        0.598888,
+        0.802224
+      ]
+    ]
+  }
+}

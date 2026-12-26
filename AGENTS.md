@@ -11,6 +11,9 @@ These rules cover the entire monorepo. Build for three contributors working with
 
 ## Inference integrity
 
+- Run heavy audio inference, benchmarks, evaluation and future fine-tuning in explicitly started Kaggle sessions. Keep local checks lightweight. Limit each local download to 50,000,000 bytes and keep local CUDA installations out of this workflow.
+- Share reviewed code and licensed public test inputs only. Keep Kaggle credentials, private recordings, model caches and notebook outputs outside Git. Use Kaggle for batch experiments.
+
 - Display a prediction, transcript, explanation or confidence value only when a real integrated model produced it for that input. Expose unavailable and failure states explicitly.
 - Keep training, checkpoint downloads and dataset acquisition outside Phase 0. Module descriptions describe planned capabilities.
 - Health checks measure API and storage availability. Preserve that meaning when adding inference readiness in a later phase.

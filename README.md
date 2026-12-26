@@ -1,10 +1,30 @@
-# SADA Shield
+# SADA Shield | AIE241 final discussion
+
+**Start here** · [Four-part NLP script](nlp.py) · [Notebook](nlp.ipynb) · [Setup, data and expected outputs](README-NLP.md)
+
+This branch contains the reproducible text demonstration, the FastAPI and Next.js baseline, and Phase 2A research notebooks. The later Windows voice assistant and private model files are outside this snapshot.
+
+**Live demonstration.** Start the original application using the instructions below, with the [trained baseline](docs/phase-1a.md). Open [Fraud NLP](http://127.0.0.1:3000/modules/fraud-nlp), enter a new message, press **Analyze transcript** and choose **Keep result and compare**. Now enter a warning with the same words. Run `python nlp.py --site --interactive` to query that website model from the script.
+
+For the self-contained classroom exercise use Python 3.11 in a fresh virtual environment:
+
+```bash
+python -m pip install -r requirements-nlp.txt
+python -m unittest -v test_nlp
+python nlp.py --interactive
+```
+
+To project the Arabic analysis in a browser, run `python demo.py` and open http://127.0.0.1:8765/. The built-in fictional example scores about 0.5916 for scam. For the ASLC-448 experiment follow [the full guide](README-NLP.md) and use `--aslc`. Do not compare scores from different fitted vocabularies directly.
+
+## Original application and research
 
 SADA Shield is a monorepo for an explainable Arabic voice fraud and synthetic speech detection platform. Phase 1A adds a locally trained Arabic transcript classifier to the dashboard. The API and SQLite health check work independently of model availability. Speech recognition and audio deepfake detection are reserved for later phases.
 
 To reproduce the model and held-out evaluation, follow the [Phase 1A training guide](docs/phase-1a.md). After training, open **Detection modules → Fraud NLP** to submit a transcript.
 
 ## Run locally
+
+For audio experiments, use the [Kaggle setup and evaluation guide](kaggle/README.md). The [Phase 2A report](docs/phase-2a.md) records the earlier local feasibility results.
 
 Use Node.js 24 LTS with npm and Python 3.11. Start both processes from the repository root in separate terminals. The commands bind to your machine's loopback interface.
 
@@ -90,3 +110,4 @@ Use short-lived branches and pull requests targeting `main`. GitHub Actions runs
 - [Architecture](docs/architecture.md)
 - [Project rules](AGENTS.md)
 - [Phase 0 report](docs/phase-0-report.md)
+- [Phase 2A measured Kaggle results](docs/phase-2a-closeout.md)
