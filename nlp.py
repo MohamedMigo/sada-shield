@@ -1,6 +1,6 @@
 """SADA Shield | AIE241 | Run: python nlp.py --interactive
 Use --aslc in the project root for the verified workbook and original split.
-Default = classroom exercise. --site calls the existing local website. No downloads.
+Add --course for the lecture examples. --site calls the existing local website. No downloads.
 """
 import argparse
 import json
@@ -113,7 +113,7 @@ def check_split(train, test):
     print("Train:", len(train), " Test:", len(test), " Normalized overlaps: 0")
 
 
-# %% 2. LECTURES 2–3 | TOKENS, BAG OF WORDS, N-GRAMS & TF-IDF | بنحوّل الكلام لأرقام إزاي؟
+# %% 2. LECTURES 2–5 | TOKENS, BAG OF WORDS, N-GRAMS & TF-IDF | بنحوّل الكلام لأرقام إزاي؟
 def vectorizer(max_n):
     return TfidfVectorizer(preprocessor=normalize, token_pattern=r"(?u)\b\w+\b",
                            ngram_range=(1, max_n), sublinear_tf=True)
@@ -132,7 +132,26 @@ def describe(vectorizer, text, vector):
                 unseen_words=sorted(set(tokens) - vectorizer.vocabulary_.keys()))
 
 
-# %% 3. CLASSIFICATION + INTERPRETATION | ليه الموديل اختار النتيجة دي؟
+def context_examples(tokens, center=1):
+    """Lecture 4: a radius-one training window. No Word2Vec model is fitted."""
+    if not 0 < center < len(tokens) - 1:
+        return None  # need one neighbor on each side
+    target = tokens[center]
+    neighbors = [tokens[center-1], tokens[center+1]]
+    return {"CBOW": [neighbors, target],
+            "skip_gram": [[target, word] for word in neighbors]}
+
+
+def lexical_similarity(vec, first, second):
+    """Lecture 5: compare terms in two texts using the SAME fitted vocabulary."""
+    from sklearn.metrics.pairwise import cosine_similarity
+    x, y = vec.transform([first, second])
+    if not x.nnz or not y.nnz:
+        return None  # an empty vector has no direction
+    return round(float(cosine_similarity(x, y)[0, 0]), 6)
+
+
+# %% 3. LECTURES 6–7 | CLASSIFICATION + INTERPRETATION | ليه الموديل اختار النتيجة دي؟
 def fit(train, max_n=2):
     # Sparse TF-IDF has one coordinate per learned term. Unlike a Transformer
     # encoder, it has no contextual hidden states or self-attention.
@@ -165,6 +184,21 @@ def explain(model, text):
                 scam_score=round(float(lr.predict_proba(x)[0, 1]), 6),
                 intercept=round(float(lr.intercept_[0]), 6),
                 contributions={t: round(v, 6) for t, v in impacts[:8]})
+
+
+def attention_example():
+    """Lectures 6–7: one teaching head. Fixed toy inputs, no model weights."""
+    import numpy as np
+    tokens = ["ابعتلي", "كود", "التحقق"]
+    # For clarity use identity projections, no position, no mask, d_k = 2.
+    x = np.array([[1., 0.], [1., 1.], [0., 1.]])
+    q = k = v = x
+    scores = (q @ k.T) / np.sqrt(k.shape[1])
+    exp_scores = np.exp(scores - scores.max(axis=1, keepdims=True))
+    weights = exp_scores / exp_scores.sum(axis=1, keepdims=True)
+    output = weights @ v
+    return dict(tokens=tokens, inputs=x.tolist(), scaled_scores=scores.round(6).tolist(),
+                weights=weights.round(6).tolist(), output=output.round(6).tolist())
 
 
 # %% 4. EVALUATION + THE REAL SITE | هنقارن بعدل ونعرض الأخطاء إزاي؟
@@ -217,13 +251,30 @@ def site_result(text):
         conn.close()
 
 
+def course_trace(model, text, other):
+    """Keep the lesson separate from both the fitted classifier and the website."""
+    vec = model["tfidf"]
+    tokens = vec.build_tokenizer()(normalize(text))
+    return {
+        "L4_training_pairs_only": context_examples(tokens),
+        "L5_term_cosine": lexical_similarity(vec, text, other),
+        "first": {"text": text, "label": explain(model, text)["label"]},
+        "second": {"text": other, "label": explain(model, other)["label"]},
+        "L6_L7_fixed_toy_attention_only": attention_example(),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--aslc", action="store_true", help="Use project ASLC workbook")
     parser.add_argument("--interactive", action="store_true", help="Accept new Arabic text")
     parser.add_argument("--text", default=EXAMPLE)
     parser.add_argument("--site", action="store_true", help="Use SADA on port 3000")
+    parser.add_argument("--course", action="store_true", help="Show classroom NLP exercises")
+    parser.add_argument("--other", default=TEST[12][0], help="Comparison sentence for --course")
     args = parser.parse_args()
+    if args.course and (args.site or args.aslc):
+        parser.error("--course is a separate classroom exercise. Run it by itself.")
     if args.site and args.aslc:
         parser.error("Choose --site for the running model or --aslc for workbook retraining.")
     if args.site:
@@ -235,6 +286,8 @@ def main():
         check_split(train, test)
         model = compare(train, test)
         def predict(text):
+            if args.course:
+                return course_trace(model, text, args.other)
             return explain(model, text)
     print(json.dumps(predict(args.text), ensure_ascii=False, indent=2))
     while args.interactive:

@@ -60,6 +60,37 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("3000", response["message"])
             conn.return_value.close.assert_called_once()
 
+    def test_training_pairs(self):
+        tokens = ["ابعتلي", "كود", "التحقق"]
+        example = nlp.context_examples(tokens)
+        self.assertEqual(example["CBOW"], [["ابعتلي", "التحقق"], "كود"])
+        self.assertEqual(example["skip_gram"], [["كود", "ابعتلي"], ["كود", "التحقق"]])
+        self.assertIsNone(nlp.context_examples(tokens[:2]))
+
+    def test_cosine(self):
+        vec = self.models[1]["tfidf"]
+        a, b = nlp.EXAMPLE, nlp.TEST[12][0]
+        self.assertEqual(nlp.lexical_similarity(vec, a, a), 1)
+        self.assertIsNone(nlp.lexical_similarity(vec, "زقزقوز", a))
+        self.assertAlmostEqual(nlp.lexical_similarity(vec, a, b),
+                               float((vec.transform([a]) @ vec.transform([b]).T)[0, 0]), places=5)
+
+    def test_teaching_attention(self):
+        import numpy as np
+        out = nlp.attention_example()
+        weights = np.array(out["weights"])
+        self.assertEqual(weights.shape, (3, 3))
+        np.testing.assert_allclose(weights.sum(axis=1), 1, atol=2e-6)
+        np.testing.assert_allclose(weights @ out["inputs"], out["output"], atol=2e-6)
+        self.assertGreater(weights[1,1], weights[1,0])
+
+    def test_course_is_separate(self):
+        m = self.models[1]
+        before = nlp.explain(m, nlp.EXAMPLE)
+        r = nlp.course_trace(m, nlp.EXAMPLE, nlp.TEST[12][0])
+        self.assertEqual(before, nlp.explain(m, nlp.EXAMPLE))
+        self.assertEqual(r["second"]["label"], "scam")
+
     def test_local_view(self):
         with demo.HTTPServer(("127.0.0.1",0),demo.LocalView) as server:
             server.models, server.dataset = self.models, b"test data"
