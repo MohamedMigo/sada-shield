@@ -84,12 +84,15 @@ class PipelineTests(unittest.TestCase):
         np.testing.assert_allclose(weights @ out["inputs"], out["output"], atol=2e-6)
         self.assertGreater(weights[1,1], weights[1,0])
 
-    def test_course_is_separate(self):
+    def test_context_is_separate(self):
         m = self.models[1]
         before = nlp.explain(m, nlp.EXAMPLE)
-        r = nlp.course_trace(m, nlp.EXAMPLE, nlp.TEST[12][0])
+        r = nlp.context_trace(m, nlp.EXAMPLE, nlp.TEST[12][0])
         self.assertEqual(before, nlp.explain(m, nlp.EXAMPLE))
         self.assertEqual(r["second"]["label"], "scam")
+        self.assertAlmostEqual(r["tfidf_cosine"], 0.776099, places=5)
+        self.assertIn("CBOW", r["context_pairs"])
+        self.assertEqual(len(r["attention_example"]["tokens"]), 3)
 
     def test_local_view(self):
         with demo.HTTPServer(("127.0.0.1",0),demo.LocalView) as server:

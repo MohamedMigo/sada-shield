@@ -18,7 +18,7 @@ Rows=true, columns=predicted ['not_scam', 'scam']
 Error: not_scam -> scam | لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة
 Error: not_scam -> scam | أنا بلغت عن واحد طلب مني الرقم السري حالا
 {
-  "L4_training_pairs_only": {
+  "context_pairs": {
     "CBOW": [
       [
         "ابعتلي",
@@ -37,7 +37,7 @@ Error: not_scam -> scam | أنا بلغت عن واحد طلب مني الرقم
       ]
     ]
   },
-  "L5_term_cosine": 0.776099,
+  "tfidf_cosine": 0.776099,
   "first": {
     "text": "المتصل: ابعتلي كُود التحقّق دلوقتي!",
     "label": "scam"
@@ -46,7 +46,7 @@ Error: not_scam -> scam | أنا بلغت عن واحد طلب مني الرقم
     "text": "لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة",
     "label": "scam"
   },
-  "L6_L7_fixed_toy_attention_only": {
+  "attention_example": {
     "tokens": [
       "ابعتلي",
       "كود",

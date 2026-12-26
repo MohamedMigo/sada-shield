@@ -1,6 +1,6 @@
 """SADA Shield | AIE241 | Run: python nlp.py --interactive
 Use --aslc in the project root for the verified workbook and original split.
-Add --course for the lecture examples. --site calls the existing local website. No downloads.
+Use --details to inspect context, or --site to query the local website.
 """
 import argparse
 import json
@@ -18,8 +18,8 @@ LABELS = ["not_scam", "scam"]  # matrix order and predict_proba columns
 EXAMPLE = "المتصل: ابعتلي كُود التحقّق دلوقتي!"
 ROOT = Path(__file__).resolve().parent
 
-# %% 1. LECTURES 1–2 | DATA + REGEX NORMALIZATION | إيه اللي بندخله للموديل وإيه اللي بنشيله؟
-# Fictional, AI-authored examples. Never treat this as field evaluation.
+# %% Part 1 of 4 - Data preparation and Arabic normalization
+# The built-in examples are fictional and AI-assisted. Use them for a small local test.
 # Positive = an active deceptive or sensitive request. A warning is negative.
 TRAIN = [
     ("ابعتلي كود التحقق عشان الحساب يفضل شغال", 1),
@@ -76,14 +76,14 @@ TEST = [
 ]
 
 
-def normalize(text):  # Keep dialect and negation. Stemming could remove meaningful endings.
-    text = unicodedata.normalize("NFKC", text).casefold()
+def normalize(text):  # Keep dialect words and negation, including مش and ما تبعتش.
+    text = unicodedata.normalize("NFKC", text).casefold()  # Merge equivalent Unicode forms.
     text = re.sub(r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]", "", text)
     text = text.translate(str.maketrans({"أ":"ا", "إ":"ا", "آ":"ا", "ٱ":"ا",
                                         "ى":"ي", "ی":"ي", "ک":"ك", "ـ":""}))
     text = re.sub(r"^\s*(?:المتصل|المستقبل)\s*:", " ", text, flags=re.MULTILINE)
-    text = re.sub(r"\d+", " num ", text)
-    return " ".join(re.sub(r"[\W_]+", " ", text).split())  # keep negation
+    text = re.sub(r"\d+", " num ", text)  # Keep a number marker without its digits.
+    return " ".join(re.sub(r"[\W_]+", " ", text).split())  # Collapse punctuation and extra spaces.
 
 
 def load_data(use_aslc):
@@ -105,7 +105,7 @@ def load_data(use_aslc):
     return tuple([(r.text, r.label) for r in parts[k]] for k in ("train", "test"))
 
 
-def check_split(train, test):
+def check_split(train, test):  # Check for identical texts after normalization.
     left = {normalize(t) for t, _ in train}
     right = {normalize(t) for t, _ in test}
     if left & right or "" in left | right:
@@ -113,16 +113,16 @@ def check_split(train, test):
     print("Train:", len(train), " Test:", len(test), " Normalized overlaps: 0")
 
 
-# %% 2. LECTURES 2–5 | TOKENS, BAG OF WORDS, N-GRAMS & TF-IDF | بنحوّل الكلام لأرقام إزاي؟
-def vectorizer(max_n):
+# %% Part 2 of 4 - Tokens, TF-IDF and context
+def vectorizer(max_n):  # 1 uses words only. 2 adds neighboring word pairs.
     return TfidfVectorizer(preprocessor=normalize, token_pattern=r"(?u)\b\w+\b",
                            ngram_range=(1, max_n), sublinear_tf=True)
 
 
 def describe(vectorizer, text, vector):
-    from collections import Counter  # raw counts for teaching, not classifier inputs
+    from collections import Counter  # Show raw counts alongside the weighted features.
     tokens = vectorizer.build_tokenizer()(normalize(text))
-    names = vectorizer.get_feature_names_out()
+    names = vectorizer.get_feature_names_out()  # Map column indices back to terms.
     features = {str(names[i]): round(float(x), 5)
                 for i, x in zip(vector.indices, vector.data)}
     return dict(raw=text, clean=normalize(text), tokens=tokens,
@@ -133,7 +133,7 @@ def describe(vectorizer, text, vector):
 
 
 def context_examples(tokens, center=1):
-    """Lecture 4: a radius-one training window. No Word2Vec model is fitted."""
+    """Build CBOW and skip-gram pairs from the immediate neighbors of one word."""
     if not 0 < center < len(tokens) - 1:
         return None  # need one neighbor on each side
     target = tokens[center]
@@ -143,7 +143,7 @@ def context_examples(tokens, center=1):
 
 
 def lexical_similarity(vec, first, second):
-    """Lecture 5: compare terms in two texts using the SAME fitted vocabulary."""
+    """Compare two texts in the same fitted TF-IDF vocabulary."""
     from sklearn.metrics.pairwise import cosine_similarity
     x, y = vec.transform([first, second])
     if not x.nnz or not y.nnz:
@@ -151,10 +151,10 @@ def lexical_similarity(vec, first, second):
     return round(float(cosine_similarity(x, y)[0, 0]), 6)
 
 
-# %% 3. LECTURES 6–7 | CLASSIFICATION + INTERPRETATION | ليه الموديل اختار النتيجة دي؟
+# %% Part 3 of 4 - Classification and decision explanation
 def fit(train, max_n=2):
-    # Sparse TF-IDF has one coordinate per learned term. Unlike a Transformer
-    # encoder, it has no contextual hidden states or self-attention.
+    # The vectorizer learns the vocabulary. Logistic regression learns one weight per term.
+    # Balanced weights give the smaller class more influence during training.
     model = Pipeline([
         ("tfidf", vectorizer(max_n)),
         ("lr", LogisticRegression(C=1.0, solver="liblinear", class_weight="balanced",
@@ -162,14 +162,14 @@ def fit(train, max_n=2):
     ])
     texts, labels = zip(*train)
     model.fit(texts, labels)  # vocabulary, IDF and coefficients use train only
-    if list(model.classes_) != LABELS:
+    if list(model.classes_) != LABELS:  # The score below assumes column 1 is scam.
         raise ValueError("Unexpected class order")
     return model
 
 
 def explain(model, text):
     vec, lr = model["tfidf"], model["lr"]
-    x = vec.transform([text])
+    x = vec.transform([text])  # Reuse the fitted vocabulary and IDF values.
     result = describe(vec, text, x)
     if not x.nnz:
         return dict(result, label="abstain", reason="No known features")
@@ -187,21 +187,21 @@ def explain(model, text):
 
 
 def attention_example():
-    """Lectures 6–7: one teaching head. Fixed toy inputs, no model weights."""
+    """Illustrate one attention head with fixed vectors, separate from the classifier."""
     import numpy as np
     tokens = ["ابعتلي", "كود", "التحقق"]
-    # For clarity use identity projections, no position, no mask, d_k = 2.
+    # Use the same two values per word for the query, key and value.
     x = np.array([[1., 0.], [1., 1.], [0., 1.]])
     q = k = v = x
     scores = (q @ k.T) / np.sqrt(k.shape[1])
     exp_scores = np.exp(scores - scores.max(axis=1, keepdims=True))
-    weights = exp_scores / exp_scores.sum(axis=1, keepdims=True)
-    output = weights @ v
+    weights = exp_scores / exp_scores.sum(axis=1, keepdims=True)  # Each row sums to one.
+    output = weights @ v  # Weighted average of the value vectors.
     return dict(tokens=tokens, inputs=x.tolist(), scaled_scores=scores.round(6).tolist(),
                 weights=weights.round(6).tolist(), output=output.round(6).tolist())
 
 
-# %% 4. EVALUATION + THE REAL SITE | هنقارن بعدل ونعرض الأخطاء إزاي؟
+# %% Part 4 of 4 - Evaluation and live predictions
 def compare(train, test):
     # Only max_n changes. Use the same supported rows and show coverage.
     models = [fit(train, n) for n in (1, 2)]
@@ -229,7 +229,7 @@ def compare(train, test):
 
 
 def site_result(text):
-    """Use the same Next.js proxy as the browser. No automatic classroom fallback."""
+    """Ask the same local endpoint as the browser and report any failure."""
     from http.client import HTTPConnection
     conn = HTTPConnection("127.0.0.1", 3000, timeout=15)
     try:
@@ -251,16 +251,16 @@ def site_result(text):
         conn.close()
 
 
-def course_trace(model, text, other):
-    """Keep the lesson separate from both the fitted classifier and the website."""
+def context_trace(model, text, other):
+    """Inspect two messages without changing the classifier or its predictions."""
     vec = model["tfidf"]
     tokens = vec.build_tokenizer()(normalize(text))
     return {
-        "L4_training_pairs_only": context_examples(tokens),
-        "L5_term_cosine": lexical_similarity(vec, text, other),
+        "context_pairs": context_examples(tokens),
+        "tfidf_cosine": lexical_similarity(vec, text, other),
         "first": {"text": text, "label": explain(model, text)["label"]},
         "second": {"text": other, "label": explain(model, other)["label"]},
-        "L6_L7_fixed_toy_attention_only": attention_example(),
+        "attention_example": attention_example(),
     }
 
 
@@ -270,15 +270,15 @@ def main():
     parser.add_argument("--interactive", action="store_true", help="Accept new Arabic text")
     parser.add_argument("--text", default=EXAMPLE)
     parser.add_argument("--site", action="store_true", help="Use SADA on port 3000")
-    parser.add_argument("--course", action="store_true", help="Show classroom NLP exercises")
-    parser.add_argument("--other", default=TEST[12][0], help="Comparison sentence for --course")
+    parser.add_argument("--details", "--course", action="store_true", help="Inspect context and similarity")
+    parser.add_argument("--other", default=TEST[12][0], help="Comparison sentence for --details")
     args = parser.parse_args()
-    if args.course and (args.site or args.aslc):
-        parser.error("--course is a separate classroom exercise. Run it by itself.")
+    if args.details and (args.site or args.aslc):
+        parser.error("Use --details on its own with the built-in examples.")
     if args.site and args.aslc:
         parser.error("Choose --site for the running model or --aslc for workbook retraining.")
     if args.site:
-        print("LIVE | SADA website | 127.0.0.1:3000 | no classroom predictions")
+        print("LIVE | SADA website | 127.0.0.1:3000 | no fallback predictions")
         predict = site_result
     else:
         print("ASLC-448 v5" if args.aslc else "Classroom diagnostic | fictional | 32 train, 16 test")
@@ -286,8 +286,8 @@ def main():
         check_split(train, test)
         model = compare(train, test)
         def predict(text):
-            if args.course:
-                return course_trace(model, text, args.other)
+            if args.details:
+                return context_trace(model, text, args.other)
             return explain(model, text)
     print(json.dumps(predict(args.text), ensure_ascii=False, indent=2))
     while args.interactive:

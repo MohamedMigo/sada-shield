@@ -1,6 +1,6 @@
 # SADA Shield | AIE241 Arabic fraud classifier
 
-Start at [nlp.py](nlp.py). Four # %% sections cover the full text path, from an Arabic transcript to evidence and evaluation. Run the text model independently of the microphone, GPU, remote services and web stack.
+Start at [nlp.py](nlp.py). Four `# %%` sections cover the full text path, from an Arabic transcript to evidence and evaluation. Run the text model independently of the microphone, GPU, remote services and web stack.
 
 ## Present inside the original website
 
@@ -10,8 +10,8 @@ Run `python nlp.py --site --interactive` to send the same Arabic text to the exi
 
 ### Four code sections
 
-1. Lectures 1–2. Intent, regex cleanup, normalization, preserving negation and preventing overlap.
-2. Lectures 2–3. Tokenization, raw word counts, adjacent pairs and sublinear TF-IDF. Only TF-IDF enters the classifier. The trace also lists unseen words.
+1. Intent, regex cleanup, normalization, preserving negation and preventing overlap.
+2. Tokenization, raw word counts, adjacent pairs and sublinear TF-IDF. Only TF-IDF enters the classifier. The trace also lists unseen words.
 3. Sparse feature weights, logit, sigmoid and the decision boundary. Contrast with learned contextual representations. The linear classifier does not use attention.
 4. Fixed-split comparison, confusion matrix, scam precision and recall, macro F1 and the website client. Explain both false positives.
 
@@ -47,11 +47,11 @@ Run python demo.py and visit http://127.0.0.1:8765/ with the server running. Use
 - AI assistance included drafting code, fictional examples, test cases, and explanatory text. The held-out classroom cases share authorship with training examples. They are a controlled teaching exercise.
 - Library references: [TF-IDF](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html), [logistic regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) and [F1](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html).
 
-## Optional lecture exercises
+## Inspect the two example messages
 
-Run `python nlp.py --course` or the final notebook cell. See [the captured output](course-example.txt). You can also supply two Arabic sentences with `--text` and `--other`.
+Run `python nlp.py --details` or the final notebook cell. See [the captured output](course-example.txt). You can also supply two Arabic sentences with `--text` and `--other`.
 
-- Lecture 4. For the second word, `context_examples` constructs CBOW and skip-gram training examples from its neighbors. It fits no embedding model.
-- Lecture 5, slide 27. `lexical_similarity` compares two sparse TF-IDF vectors in the same vocabulary. The request and its quoted warning score 0.776099 by cosine. The classifier flags both. Cosine measures shared terms and does not enter the prediction. A zero vector gives an undefined cosine (null).
-- Lectures 6 and 7. Attention lets a decoder use different encoder states per step. In self-attention, the query, keys and values come from one sequence. `attention_example` uses a fixed three-word example and identity projections. Row two of softmax(QKᵀ / √2) is approximately [0.248255, 0.503490, 0.248255]. Multiplying by V gives [0.751745, 0.751745]. These numbers illustrate the mechanism only. No attention is extracted from the app or used by logistic regression.
-- Final Revision, slides 71–75. For the classroom matrix [[6,2],[0,8]], scam precision is 8/10, recall is 8/8, and accuracy is 14/16. Macro F1 gives both labels equal weight.
+- For the second word, `context_examples` constructs CBOW and skip-gram training examples from its neighbors. It fits no embedding model.
+- `lexical_similarity` compares two sparse TF-IDF vectors in the same vocabulary. The request and its quoted warning score 0.776099 by cosine. The classifier flags both. Cosine measures shared terms and does not enter the prediction. A zero vector gives an undefined cosine (null).
+- Attention lets a decoder use different encoder states per step. In self-attention, the query, keys and values come from one sequence. `attention_example` uses a fixed three-word example and identity projections. Row two of softmax(QKᵀ / √2) is approximately [0.248255, 0.503490, 0.248255]. Multiplying by V gives [0.751745, 0.751745]. These numbers illustrate the mechanism only. No attention is extracted from the app or used by logistic regression.
+- For the classroom matrix [[6,2],[0,8]], scam precision is 8/10, recall is 8/8, and accuracy is 14/16. Macro F1 gives both labels equal weight.
