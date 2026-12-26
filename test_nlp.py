@@ -1,0 +1,70 @@
+"""Run with python -m unittest -v test_nlp from this folder."""
+import json
+import threading
+import unittest
+import urllib.request as http
+from urllib.error import HTTPError
+
+import nlp
+import demo
+
+
+class PipelineTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.train, cls.test = nlp.load_data(False)
+        cls.models = [nlp.fit(cls.train, n) for n in (1, 2)]
+
+    def test_normalization(self):
+        self.assertEqual(nlp.normalize(nlp.EXAMPLE), "ابعتلي كود التحقق دلوقتي")
+        self.assertEqual(nlp.normalize("المستقبل: مـا تِدّيش ١٢٣"), "ما تديش num")
+
+    def test_leakage_guard(self):
+        nlp.check_split(self.train, self.test)
+        with self.assertRaises(ValueError):
+            nlp.check_split(self.train, self.test + [self.train[0]])
+
+    def test_unseen_terms(self):
+        for m in self.models:
+            self.assertNotIn("بلغت", m["tfidf"].vocabulary_)
+            self.assertEqual(nlp.explain(m, "زقزقوز")["label"], "abstain")
+
+    def test_dimensions_and_prediction(self):
+        r = nlp.explain(self.models[1], nlp.EXAMPLE)
+        self.assertEqual((r["shape"],r["nonzero"]), ([1,319],7))
+        self.assertAlmostEqual(r["scam_score"], 0.591568, places=4)
+        self.assertIn("كود التحقق", r["tfidf"])
+
+    def test_ablation(self):
+        texts, y = zip(*self.test)
+        for m in self.models:
+            self.assertTrue(all(m["tfidf"].transform(texts).getnnz(axis=1)))
+            matrix = nlp.confusion_matrix(y,m.predict(texts),labels=nlp.LABELS)
+            self.assertEqual(matrix.tolist(), [[6,2],[0,8]])
+
+    def test_local_view(self):
+        with demo.HTTPServer(("127.0.0.1",0),demo.LocalView) as server:
+            server.models, server.dataset = self.models, b"test data"
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            url = "http://127.0.0.1:%s/" % server.server_port
+            headers = {"Host":"127.0.0.1:8765"}
+            try:
+                with http.urlopen(http.Request(url,headers=headers), timeout=4) as response:
+                    self.assertIn(b"test data", response.read())
+                headers.update({"Content-Type":"application/json","Origin":"http://127.0.0.1:8765"})
+                for text in [nlp.EXAMPLE,"هشوفك في الجامعة بعد المحاضرة","زقزقوز"]:
+                    data = json.dumps({"text":text}).encode()
+                    with http.urlopen(http.Request(url+"score",data,headers),timeout=4) as response:
+                        self.assertEqual(json.load(response), [nlp.explain(m,text) for m in self.models])
+                headers["Origin"] = "https://example.org"
+                with self.assertRaises(HTTPError) as ctx:
+                    http.urlopen(http.Request(url+"score",data,headers),timeout=4)
+                self.assertEqual(ctx.exception.code,403)
+            finally:
+                server.shutdown()
+                thread.join()
+
+
+if __name__ == "__main__":
+    unittest.main()

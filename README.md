@@ -1,4 +1,20 @@
-# SADA Shield
+# SADA Shield | AIE241 final discussion
+
+**Start here** · [Four-part NLP script](nlp.py) · [Notebook](nlp.ipynb) · [Setup, data and expected outputs](README-NLP.md)
+
+This branch contains the reproducible text demonstration, the FastAPI and Next.js baseline, and Phase 2A research notebooks. The later Windows voice assistant and private model files are outside this snapshot.
+
+With Python 3.11 in a fresh virtual environment:
+
+```bash
+python -m pip install -r requirements-nlp.txt
+python -m unittest -v test_nlp
+python nlp.py --interactive
+```
+
+To project the Arabic analysis in a browser, run `python demo.py` and open http://127.0.0.1:8765/. The built-in fictional example scores about 0.5916 for scam. For the ASLC-448 experiment follow [the full guide](README-NLP.md) and use `--aslc`. Do not compare scores from different fitted vocabularies directly.
+
+## Original application and research
 
 SADA Shield is a monorepo for an explainable Arabic voice fraud and synthetic speech detection platform. Phase 1A adds a locally trained Arabic transcript classifier to the dashboard. The API and SQLite health check work independently of model availability. Speech recognition and audio deepfake detection are reserved for later phases.
 

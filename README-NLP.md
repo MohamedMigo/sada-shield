@@ -1,0 +1,35 @@
+# SADA Shield | AIE241 Arabic fraud classifier
+
+Start at [nlp.py](nlp.py). Four # %% sections cover the full text path, from an Arabic transcript to evidence and evaluation. Run the text model independently of the microphone, GPU, remote services and web stack.
+
+## Clean setup
+
+Use Python 3.11 and start from the folder containing this guide. If the project virtual environment already has the API development requirements, use its interpreter directly.
+
+~~~powershell
+py -3.11 -m venv .venv-nlp
+.\.venv-nlp\Scripts\python -m pip install -r requirements-nlp.txt
+.\.venv-nlp\Scripts\python -m unittest -v test_nlp
+.\.venv-nlp\Scripts\python nlp.py --interactive
+~~~
+
+On Linux or macOS use python3.11 -m venv .venv-nlp and replace the Windows interpreter path above with .venv-nlp/bin/python. For an optional notebook, open nlp.ipynb in a Jupyter kernel with these packages and run from this folder. No notebook installation is needed for the CLI.
+
+## Two distinct runs
+
+1. **Classroom diagnostic.** Run python nlp.py with the appropriate interpreter. The 32 training and 16 test utterances are original AI-assisted fictional examples embedded in the script, including reported speech. No external file or personal data is needed. Do not characterize these as real calls. The default example expects scam. Both variants score 14/16 with matrix [[6,2],[0,8]] and 0.8730 macro F1. Expect a 1 by 319 vector with 7 nonzero features and a scam score near 0.5916. See [the recorded output](example-output.txt). Numeric rounding may vary. Empty or wholly unknown features yield abstain. Enter a new Arabic sentence at the prompt, then press Enter on an empty line to exit.
+2. **Original benchmark.** Use the full branch. Follow [the verified workbook instructions](docs/phase-1a.md) to obtain ASLC-448 v5 from [Mohammed Tawfik, Mendeley Data](https://data.mendeley.com/datasets/p384bgyzz3/5), CC BY 4.0. Place the unchanged workbook under apps/api/data/aslc448/arabic_scam_dataset_complete.xlsx. Run python nlp.py --aslc --interactive from the repository root. This imports the project hash check and grouped split, fits from 267 rows, skips the 90 validation rows and scores 91 historical test rows. The project previously reported 91/91 for the word + pair model. The small exercise and ASLC use different vocabularies. No fallback will replace a missing workbook. Do not tune on the test cases.
+
+## Local presentation
+
+Run python demo.py and visit http://127.0.0.1:8765/ with the server running. Use python demo.py --aslc for the verified dataset on a full checkout. Try a direct request and a quoted warning, then enter an unseen fictional example from the examiner. Click Analyze text after editing. Do not enter private data. Stop with Ctrl+C. This loopback server is for local presentations only.
+
+## Model and checks
+
+- NFKC, case folding, Arabic character normalization, speaker prefix removal and digit masking. Keep negation. No stemming. Only text enters the classifier.
+- Sublinear word TF-IDF plus balanced logistic regression, liblinear, C=1, max_iter=1000, seed 42, default decision boundary. Change only the upper n-gram size from 1 to 2. Fit IDF on train only. Report common coverage and score on that intersection.
+- Class order is not_scam, scam. Matrix rows are truth. Positive contributions increase the scam logit. The score is not calibrated for live calls.
+- The warning and past report are false positives. Word pairs cannot reliably resolve quotation scope. A future evaluation should use independently annotated matched pairs and unseen speakers.
+- The regression tests check normalization, data separation, abstention, shape, the observed matrices and loopback requests. The notebook reuses the script. The classroom script does not write weights or change the application.
+- AI assistance included drafting code, fictional examples, test cases, and explanatory text. The held-out classroom cases share authorship with training examples. They are a controlled teaching exercise.
+- Library references: [TF-IDF](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html), [logistic regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html) and [F1](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html).

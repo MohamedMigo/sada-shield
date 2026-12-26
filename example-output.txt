@@ -1,0 +1,51 @@
+Classroom diagnostic | fictional | 32 train, 16 test
+Train: 32  Test: 16  Normalized overlaps: 0
+Common coverage: 16 / 16
+ngram_range: (1, 1)  accuracy: 0.875  macro F1: 0.873
+Rows=true, columns=predicted ['not_scam', 'scam']
+[[6 2]
+ [0 8]]
+Error: not_scam -> scam | لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة
+Error: not_scam -> scam | أنا بلغت عن واحد طلب مني الرقم السري حالا
+ngram_range: (1, 2)  accuracy: 0.875  macro F1: 0.873
+Rows=true, columns=predicted ['not_scam', 'scam']
+[[6 2]
+ [0 8]]
+Error: not_scam -> scam | لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة
+Error: not_scam -> scam | أنا بلغت عن واحد طلب مني الرقم السري حالا
+{
+  "raw": "المتصل: ابعتلي كُود التحقّق دلوقتي!",
+  "clean": "ابعتلي كود التحقق دلوقتي",
+  "tokens": [
+    "ابعتلي",
+    "كود",
+    "التحقق",
+    "دلوقتي"
+  ],
+  "shape": [
+    1,
+    319
+  ],
+  "nonzero": 7,
+  "tfidf": {
+    "ابعتلي": 0.35686,
+    "ابعتلي كود": 0.43639,
+    "التحقق": 0.35686,
+    "التحقق دلوقتي": 0.43639,
+    "دلوقتي": 0.35686,
+    "كود": 0.33126,
+    "كود التحقق": 0.35686
+  },
+  "label": "scam",
+  "scam_score": 0.591568,
+  "intercept": -0.032102,
+  "contributions": {
+    "ابعتلي": 0.110828,
+    "دلوقتي": 0.09628,
+    "ابعتلي كود": 0.051483,
+    "كود": 0.048638,
+    "التحقق دلوقتي": 0.046044,
+    "التحقق": 0.02464,
+    "كود التحقق": 0.02464
+  }
+}
