@@ -136,6 +136,40 @@ class InferenceTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(result.json()["supporting_terms"], [text])
         self.assertEqual((await self.post("مجهول")).status_code, 400)
 
+    async def test_explorer_matches_prediction_and_reconstructs_decision(self):
+        model = new_pipeline().fit(["موعد غدا", "تنبيه عاجل"], ["not_scam", "scam"])
+        save_model(self.path, model, {})
+        text = "المتصل: تَنْبيه عاجل عاجل ١٢٣ موعد"
+        result = await self.client.post("/api/v1/fraud/explain", json={"text": text})
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.headers["cache-control"], "no-store")
+        obj = result.json()
+        self.assertEqual(obj["prediction"], (await self.post(text)).json())
+        self.assertEqual(obj["original"], text)
+        self.assertEqual(obj["normalized"], "تنبيه عاجل عاجل num موعد")
+        self.assertEqual(obj["tokens"], obj["unigrams"])
+        self.assertEqual(obj["bigrams"], ["تنبيه عاجل", "عاجل عاجل", "عاجل num", "num موعد"])
+        self.assertEqual(obj["threshold"], .5)
+        x = model["tfidf"].transform([text])
+        self.assertEqual(obj["dimensions"], x.shape[1])
+        self.assertEqual(len(obj["active"]), x.nnz)
+        self.assertAlmostEqual(obj["intercept"] + sum(t["contribution"] for t in obj["active"]),
+                               obj["decision"])
+        for term in obj["active"]:
+            self.assertAlmostEqual(term["tfidf"], x[0, term["index"]])
+            self.assertAlmostEqual(term["tfidf"] * term["coefficient"], term["contribution"])
+        self.assertEqual(next(t["count"] for t in obj["active"] if t["term"]=="عاجل"), 2)
+        unknown = (await self.client.post("/api/v1/fraud/explain",json={"text":"زقزقوز"})).json()
+        self.assertEqual(unknown["status"],"abstained")
+        self.assertIsNone(unknown["decision"])
+        self.assertIsNone(unknown["prediction"])
+
+    async def test_explorer_unavailable_and_invalid(self):
+        for text, code in [("موعد",503), ("English",400), ("",422), ("ا"*8001,422)]:
+            r = await self.client.post("/api/v1/fraud/explain", json={"text": text})
+            self.assertEqual(r.status_code, code)
+            self.assertNotIn("prediction",r.json())
+
     async def test_invalid_inputs_do_not_return_scores(self):
         for text, status in [("", 422), ("   ", 400), ("12345", 400), ("English", 400), ("ن" * 8001, 422)]:
             response = await self.post(text)

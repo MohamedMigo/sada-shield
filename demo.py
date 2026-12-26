@@ -46,13 +46,22 @@ class LocalView(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--aslc", action="store_true")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--aslc", action="store_true")
+    source.add_argument("--saved", action="store_true", help="Use the existing application model without fitting")
     args = parser.parse_args()
-    train, test = load_data(args.aslc)
-    check_split(train, test)
+    if args.saved:
+        from verify_nlp import verify
+        models = [verify()]
+        dataset = b"Saved ASLC-448 v5 / 267 simulated training calls"
+    else:
+        train, test = load_data(args.aslc)
+        check_split(train, test)
+        dataset = b"ASLC-448 v5 / classroom refit" if args.aslc else b"Classroom experiment / 32 training examples"
+        models = [fit(train, n) for n in (1, 2)]
     with HTTPServer(("127.0.0.1", 8765), LocalView) as server:
-        server.dataset = b"ASLC-448 v5 / 267 training calls" if args.aslc else b"Classroom experiment / 32 training examples"
-        server.models = [fit(train, n) for n in (1, 2)]
+        server.dataset = dataset
+        server.models = models
         print("Open http://127.0.0.1:8765/  |  Ctrl+C to stop", flush=True)
         try:
             server.serve_forever()

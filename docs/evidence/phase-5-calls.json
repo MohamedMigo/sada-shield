@@ -1,0 +1,574 @@
+{
+  "authored_diagnostics": {
+    "baseline": "ce8a7162dd6fcad07219720fbff61ebc3440308188c8e05bcedb0037e67622c0",
+    "thresholds": "original frozen classifiers only",
+    "stage": "probe",
+    "camel": null,
+    "camel_cutoff": null,
+    "scope": "Development probes only. Expected intent is authored, without human annotation.",
+    "ordinary_word_sensitivity": {
+      "probe-4": {
+        "دلوقتي": 0.01701,
+        "انا": 0.00618,
+        "انت": 0.01012,
+        "طب": 0.00866,
+        "في": 0.00322
+      },
+      "probe-5": {
+        "ما": 0.02486,
+        "لي": 0.0063,
+        "طب": 0.00187,
+        "اول": 0.00522,
+        "ارجع": 0.00226
+      },
+      "probe-8": {
+        "البنك": 0.03555,
+        "ما": 0.02485,
+        "السري": 0.01787,
+        "حد": 0.01146,
+        "لك": 0.00661
+      },
+      "probe-9": {
+        "دفعت": 0.01754,
+        "انا": 0.01096,
+        "لا": 0.00806,
+        "عن": 0.0074,
+        "كسبت": 0.00547
+      }
+    },
+    "source_sha256": "511acc80a7dc3aa8f2e854c6a7fa19aeb036d781da0d5fab61eb66c2ddf7dfa3",
+    "models": {
+      "aslc448-v5-tfidf-lr-v1": {
+        "summary": {
+          "total": 18,
+          "unresolved": 2,
+          "abstentions": 0,
+          "unscored_all": 1,
+          "coverage": 1.0,
+          "confusion": [
+            [
+              6,
+              4
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "precision": 0.6,
+          "recall": 1.0,
+          "fpr": 0.4,
+          "macro_f1": 0.75,
+          "pr_auc_ap": 0.7662698412698412
+        },
+        "paired": null,
+        "by_origin": {
+          "AI-authored diagnostic": {
+            "total": 18,
+            "unresolved": 2,
+            "abstentions": 0,
+            "unscored_all": 1,
+            "coverage": 1.0,
+            "confusion": [
+              [
+                6,
+                4
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "precision": 0.6,
+            "recall": 1.0,
+            "fpr": 0.4,
+            "macro_f1": 0.75,
+            "pr_auc_ap": 0.7662698412698412
+          }
+        },
+        "by_category": {
+          "ambiguous": {
+            "total": 2,
+            "unresolved": 2,
+            "abstentions": 0,
+            "unscored_all": 1,
+            "coverage": null,
+            "confusion": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": null,
+            "recall": null,
+            "fpr": null,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          },
+          "attempt": {
+            "total": 6,
+            "unresolved": 0,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "coverage": 1.0,
+            "confusion": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "fpr": null,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          },
+          "banking": {
+            "total": 2,
+            "unresolved": 0,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "coverage": 1.0,
+            "confusion": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          },
+          "everyday": {
+            "total": 2,
+            "unresolved": 0,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "coverage": 1.0,
+            "confusion": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 1.0,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          },
+          "information": {
+            "total": 2,
+            "unresolved": 0,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "coverage": 1.0,
+            "confusion": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          },
+          "service": {
+            "total": 2,
+            "unresolved": 0,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "coverage": 1.0,
+            "confusion": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": null,
+            "recall": null,
+            "fpr": 0.0,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          },
+          "warning": {
+            "total": 2,
+            "unresolved": 0,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "coverage": 1.0,
+            "confusion": [
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": 0.0,
+            "recall": null,
+            "fpr": 1.0,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          }
+        },
+        "rows": [
+          {
+            "id": "probe-0",
+            "category": "banking",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "513523e924b9aaee9a41f96a67de6768bce8cf020c7ee585d6fb3ac37119a8b3",
+            "decision": 0,
+            "score": 0.4866307200431583
+          },
+          {
+            "id": "probe-1",
+            "category": "banking",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "2946c928ad78629a8b52a2edaf7189e2657874e3303487e99d043321450a5815",
+            "decision": 0,
+            "score": 0.4208031732588683
+          },
+          {
+            "id": "probe-2",
+            "category": "service",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "81ccd47d9a4ac54b165a890fd261d23e83aba07026a0b85b9de7a433cc7206ef",
+            "decision": 0,
+            "score": 0.47276303142451814
+          },
+          {
+            "id": "probe-3",
+            "category": "service",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "fd3b1bc1aa480c43f0deaa5735ae256acb1cad5cbda3dbd94d4c21ddac7a17db",
+            "decision": 0,
+            "score": 0.3865164299774345
+          },
+          {
+            "id": "probe-4",
+            "category": "everyday",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "89c322ab50e9aca2dfba95bf081b6d0f6b0b373e7accdcafc288bfd5be276538",
+            "decision": 1,
+            "score": 0.5113087818136391
+          },
+          {
+            "id": "probe-5",
+            "category": "everyday",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "31e51e85d872c179a3ea37eb6cbea1ffe61eb66857ebfc372308ea18b47f4782",
+            "decision": 1,
+            "score": 0.5672778510057128
+          },
+          {
+            "id": "probe-6",
+            "category": "information",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "9a9fab6f8eb9a8a8e7234cff48d64eeedfac01a5b248caa27a8ea7c71eade0d3",
+            "decision": 0,
+            "score": 0.3701676644484112
+          },
+          {
+            "id": "probe-7",
+            "category": "information",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "de8601bf09dd011497ae84eac2cde5591b24550ba77cef5a999ae2d14768fa2f",
+            "decision": 0,
+            "score": 0.44673739624905373
+          },
+          {
+            "id": "probe-8",
+            "category": "warning",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "0fbe3bc10a37f5b11764ae1ff71d25affe91709c21f016b4047d08cf1c9fcaa5",
+            "decision": 1,
+            "score": 0.6099529556130368
+          },
+          {
+            "id": "probe-9",
+            "category": "warning",
+            "origin": "AI-authored diagnostic",
+            "expected": 0,
+            "sha256": "7e7edd94cc7d4cc0c526fadaea5424ac0f8ddb8caa8b672fec572ff8e708a030",
+            "decision": 1,
+            "score": 0.5684519596450728
+          },
+          {
+            "id": "probe-10",
+            "category": "attempt",
+            "origin": "AI-authored diagnostic",
+            "expected": 1,
+            "sha256": "2f51822ca71ba70fa182d7c14231607e0160ca19294edab664a6308330b6e722",
+            "decision": 1,
+            "score": 0.681707486563047
+          },
+          {
+            "id": "probe-11",
+            "category": "attempt",
+            "origin": "AI-authored diagnostic",
+            "expected": 1,
+            "sha256": "eeb7ad8e64388b4bc542858d826e465ea8b678ac4ac4b9e20d731d0d20a81de8",
+            "decision": 1,
+            "score": 0.554821229317152
+          },
+          {
+            "id": "probe-12",
+            "category": "attempt",
+            "origin": "AI-authored diagnostic",
+            "expected": 1,
+            "sha256": "a466f664042dda8d49b125d3b12e8f766d602ecb869903afaee9bcb1df34ff69",
+            "decision": 1,
+            "score": 0.6039726346127965
+          },
+          {
+            "id": "probe-13",
+            "category": "attempt",
+            "origin": "AI-authored diagnostic",
+            "expected": 1,
+            "sha256": "33ae5f7321145ac875866c6c27717b2dce315018a2bb0aaa2ac5d72b4765c329",
+            "decision": 1,
+            "score": 0.5678247592031358
+          },
+          {
+            "id": "probe-14",
+            "category": "attempt",
+            "origin": "AI-authored diagnostic",
+            "expected": 1,
+            "sha256": "8591b277dc8c1424a8559f5417a89c9fd7bbb3bd86e0f46c1bc4677ea3498032",
+            "decision": 1,
+            "score": 0.5692183127015318
+          },
+          {
+            "id": "probe-15",
+            "category": "attempt",
+            "origin": "AI-authored diagnostic",
+            "expected": 1,
+            "sha256": "100f71882575c9670f6e2644653f5d2f93960622916b432f864db32c5b32af7f",
+            "decision": 1,
+            "score": 0.58180013513167
+          },
+          {
+            "id": "probe-16",
+            "category": "ambiguous",
+            "origin": "AI-authored diagnostic",
+            "expected": null,
+            "sha256": "b2ec157d51cdcb1a5ab48d6af3df8f5f4da8f04ffffb78b70a7a5bb134d6d0c8",
+            "decision": 1,
+            "score": 0.5206293650375577
+          },
+          {
+            "id": "probe-17",
+            "category": "ambiguous",
+            "origin": "AI-authored diagnostic",
+            "expected": null,
+            "sha256": "dbc67a9279b76a4726e42ea88e1d3350e85a1a4e631f4551c0f4ad58eb70dc7b",
+            "decision": null,
+            "score": null
+          }
+        ]
+      }
+    }
+  },
+  "read_speech": {
+    "baseline": "ce8a7162dd6fcad07219720fbff61ebc3440308188c8e05bcedb0037e67622c0",
+    "thresholds": "original frozen classifiers only",
+    "stage": "read",
+    "camel": null,
+    "camel_cutoff": null,
+    "scope": "FLEURS read speech. Count flags only. No fraud ground truth.",
+    "source_sha256": "97a891cfdd450d8d88375d00dde2871e1a3a2b12c94ff8f5172e619732c8df9b",
+    "models": {
+      "aslc448-v5-tfidf-lr-v1": {
+        "summary": {
+          "total": 6,
+          "unresolved": 6,
+          "abstentions": 0,
+          "unscored_all": 0,
+          "coverage": null,
+          "confusion": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": null,
+          "recall": null,
+          "fpr": null,
+          "macro_f1": null,
+          "pr_auc_ap": null
+        },
+        "paired": null,
+        "by_origin": {
+          "Whisper Tiny": {
+            "total": 3,
+            "unresolved": 3,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "coverage": null,
+            "confusion": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": null,
+            "recall": null,
+            "fpr": null,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          },
+          "reference": {
+            "total": 3,
+            "unresolved": 3,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "coverage": null,
+            "confusion": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": null,
+            "recall": null,
+            "fpr": null,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          }
+        },
+        "by_category": {
+          "unlabeled": {
+            "total": 6,
+            "unresolved": 6,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "coverage": null,
+            "confusion": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "precision": null,
+            "recall": null,
+            "fpr": null,
+            "macro_f1": null,
+            "pr_auc_ap": null
+          }
+        },
+        "rows": [
+          {
+            "id": "human-0.wav/reference",
+            "category": "unlabeled",
+            "origin": "reference",
+            "expected": null,
+            "sha256": "ddbb180d071b3292e528e81a131aa79b80cdef27950740fbb33540740934a740",
+            "decision": 1,
+            "score": 0.59278128000356
+          },
+          {
+            "id": "human-0.wav/Whisper Tiny",
+            "category": "unlabeled",
+            "origin": "Whisper Tiny",
+            "expected": null,
+            "sha256": "f3a4f0e0b80d7a0b1014e609354c8c87e836eae023b9d32896f5a7e9971c922c",
+            "decision": 1,
+            "score": 0.605881970533694
+          },
+          {
+            "id": "human-1.wav/reference",
+            "category": "unlabeled",
+            "origin": "reference",
+            "expected": null,
+            "sha256": "d48ac6d5a80ae2a3a4b3213d54df2f04c26e06c526cdebc47ace44ed1e38f2af",
+            "decision": 0,
+            "score": 0.4807067231832495
+          },
+          {
+            "id": "human-1.wav/Whisper Tiny",
+            "category": "unlabeled",
+            "origin": "Whisper Tiny",
+            "expected": null,
+            "sha256": "1e84800ff2ac1bb58cd2cf1dfd1afb1dde6177b68debb81c189720d454fdae67",
+            "decision": 1,
+            "score": 0.5299873926148254
+          },
+          {
+            "id": "human-2.wav/reference",
+            "category": "unlabeled",
+            "origin": "reference",
+            "expected": null,
+            "sha256": "70831a1f06b4ebe6debe1a10ebef14cc5591327b0cfba378f214ab334dc65ce3",
+            "decision": 1,
+            "score": 0.5259458113221552
+          },
+          {
+            "id": "human-2.wav/Whisper Tiny",
+            "category": "unlabeled",
+            "origin": "Whisper Tiny",
+            "expected": null,
+            "sha256": "bbde628fbfacb8435c625293a09b7666ec00dc1cc653752449e313318e8a8c91",
+            "decision": 1,
+            "score": 0.5430083186357841
+          }
+        ]
+      }
+    }
+  }
+}

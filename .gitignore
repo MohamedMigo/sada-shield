@@ -9,6 +9,7 @@
 kaggle.json
 access_token
 kaggle/dist/
+/kaggle/SADA Training/
 .ipynb_checkpoints/
 
 # Frontend dependencies and build products
@@ -23,6 +24,8 @@ coverage/
 
 # Python tooling and local storage
 .venv/
+.venv-nlp/
+/submission-private/
 __pycache__/
 *.py[cod]
 .pytest_cache/

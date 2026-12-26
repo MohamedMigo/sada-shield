@@ -1,0 +1,184 @@
+{
+  "archive_sha256": "e3980499b6a3d575b42780ab3113b4fdcbecdade319a6a60ccaf53c4a8130717",
+  "receipt": {
+    "key": "300d2700466f2c886580e3554ad4f20a6348316b90732be83b7b1f5fca15bdb7",
+    "files": {
+      "screen-audit.json": "734a58a57cd61f3766f85f550013593782368be0bf01e215c49e0d6f144f07a8"
+    },
+    "sha256": "759714cda33e2d337a93c3b32a1df28d65fa062dc8c6b3e08979c86f9c4e36d5"
+  },
+  "audit": {
+    "screened": 192,
+    "pending_review": 192,
+    "admitted": 0,
+    "review_sha256": "8da9dd26305d266d592287a4eda6f7f66ac78cb4308a983142377c288bc701de",
+    "flags": {
+      "duration": 20
+    },
+    "technical_exceptions": 20,
+    "sample_rates": {
+      "16000": 128,
+      "24000": 64
+    },
+    "labels": {
+      "bonafide": 96,
+      "spoof": 96
+    },
+    "codec_by_class": [
+      {
+        "split": "test",
+        "label": "bonafide",
+        "container": "WAV",
+        "codec": "PCM_16",
+        "rate": 16000,
+        "count": 16
+      },
+      {
+        "split": "test",
+        "label": "spoof",
+        "container": "WAV",
+        "codec": "PCM_16",
+        "rate": 16000,
+        "count": 16
+      },
+      {
+        "split": "train",
+        "label": "bonafide",
+        "container": "WAV",
+        "codec": "PCM_16",
+        "rate": 16000,
+        "count": 64
+      },
+      {
+        "split": "train",
+        "label": "spoof",
+        "container": "WAV",
+        "codec": "PCM_16",
+        "rate": 24000,
+        "count": 64
+      },
+      {
+        "split": "validation",
+        "label": "bonafide",
+        "container": "WAV",
+        "codec": "PCM_16",
+        "rate": 16000,
+        "count": 16
+      },
+      {
+        "split": "validation",
+        "label": "spoof",
+        "container": "WAV",
+        "codec": "PCM_16",
+        "rate": 16000,
+        "count": 16
+      }
+    ],
+    "partitions": {
+      "train": {
+        "pairs": 64,
+        "clean_pairs": 60,
+        "dispositions": {
+          "short_control_only": 9,
+          "full_window_candidate": 51,
+          "exclude_pair": 4
+        },
+        "shorter_spoof_in_clean_pairs": 60,
+        "clean_human_speakers": 1,
+        "clean_generators": {
+          "google-standard": 30,
+          "google-wavenet": 30
+        },
+        "classes": {
+          "bonafide": {
+            "rows": 64,
+            "flagged": 4,
+            "median_seconds": 8.339437,
+            "median_quiet_fraction": 0.052716,
+            "sample_rates": {
+              "16000": 64
+            }
+          },
+          "spoof": {
+            "rows": 64,
+            "flagged": 0,
+            "median_seconds": 6.857271,
+            "median_quiet_fraction": 0.112105,
+            "sample_rates": {
+              "24000": 64
+            }
+          }
+        }
+      },
+      "validation": {
+        "pairs": 16,
+        "clean_pairs": 15,
+        "dispositions": {
+          "short_control_only": 15,
+          "exclude_pair": 1
+        },
+        "shorter_spoof_in_clean_pairs": 12,
+        "clean_human_speakers": 2,
+        "clean_generators": {
+          "espeak-ng": 15
+        },
+        "classes": {
+          "bonafide": {
+            "rows": 16,
+            "flagged": 0,
+            "median_seconds": 1.612032,
+            "median_quiet_fraction": 0.255435,
+            "sample_rates": {
+              "16000": 16
+            }
+          },
+          "spoof": {
+            "rows": 16,
+            "flagged": 1,
+            "median_seconds": 1.557625,
+            "median_quiet_fraction": 0.097873,
+            "sample_rates": {
+              "16000": 16
+            }
+          }
+        }
+      },
+      "test": {
+        "pairs": 16,
+        "clean_pairs": 4,
+        "dispositions": {
+          "short_control_only": 4,
+          "exclude_pair": 12
+        },
+        "shorter_spoof_in_clean_pairs": 4,
+        "clean_human_speakers": 2,
+        "clean_generators": {
+          "mbrola": 4
+        },
+        "classes": {
+          "bonafide": {
+            "rows": 16,
+            "flagged": 3,
+            "median_seconds": 1.169375,
+            "median_quiet_fraction": 0.307072,
+            "sample_rates": {
+              "16000": 16
+            }
+          },
+          "spoof": {
+            "rows": 16,
+            "flagged": 12,
+            "median_seconds": 0.886813,
+            "median_quiet_fraction": 0.258418,
+            "sample_rates": {
+              "16000": 16
+            }
+          }
+        }
+      }
+    },
+    "screen_receipt": "935c304562beb17940501aa843dab68fd5246db81a290fef778ca554b180180d",
+    "audit_source": "466510f80e066e1c026ff1195a9d24224746035c42b92580c49d0f03c0eafa12",
+    "training": "NO-GO"
+  }
+}

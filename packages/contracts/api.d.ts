@@ -4,6 +4,125 @@
  */
 
 export interface paths {
+    "/api/v1/audio/analyses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit */
+        post: operations["submitAudio"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/analyses/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get */
+        get: operations["getAudioAnalysis"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/analyses/{job_id}/transcript": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Correct */
+        put: operations["correctTranscript"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/profiles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profiles */
+        get: operations["getAudioProfiles"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audio/sample": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sample */
+        get: operations["getDemoSample"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fraud/experimental": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Experimental */
+        post: operations["compareCamel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fraud/explain": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Explain */
+        post: operations["explainFraud"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/fraud/predict": {
         parameters: {
             query?: never;
@@ -41,14 +160,308 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/live/assistant": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Assistant
+         * @description One JSON object per line. Bounded Arabic follow-up only. No risk scores.
+         */
+        post: operations["assistant_api_v1_live_assistant_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/default-input": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Input State
+         * @description Local demo only. Windows default capture endpoint, independent of browser selection.
+         */
+        get: operations["input_state_api_v1_live_default_input_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/question": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Question */
+        post: operations["question_api_v1_live_question_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start */
+        post: operations["start_api_v1_live_sessions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/sessions/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forget */
+        delete: operations["forget_api_v1_live_sessions__key__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/sessions/{key}/captions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Captions */
+        post: operations["captions_api_v1_live_sessions__key__captions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/sessions/{key}/chunks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add */
+        post: operations["add_api_v1_live_sessions__key__chunks_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/sessions/{key}/context": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Context */
+        post: operations["context_api_v1_live_sessions__key__context_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/sessions/{key}/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finish */
+        post: operations["finish_api_v1_live_sessions__key__finish_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Status */
+        get: operations["status_api_v1_live_status_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/live/warm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Warm */
+        post: operations["warm_api_v1_live_warm_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Accepted */
+        Accepted: {
+            /** Access Token */
+            access_token: string;
+            job: components["schemas"]["Analysis"];
+        };
+        /** Analysis */
+        Analysis: {
+            asr?: components["schemas"]["Stage_SpeechResult_"];
+            /** Audio Sha256 */
+            audio_sha256: string;
+            authenticity?: components["schemas"]["Stage_VoiceResult_"];
+            comparison?: components["schemas"]["ExperimentalResult"] | null;
+            /** Completed Stages */
+            readonly completed_stages: number;
+            /** Duration S */
+            duration_s: number;
+            fraud?: components["schemas"]["Stage_TextResult_"];
+            /** Id */
+            id: string;
+            /**
+             * Profile
+             * @default configured
+             * @enum {string}
+             */
+            profile: "configured" | "live_local" | "advanced_demo";
+            /**
+             * Transcript
+             * @default
+             */
+            transcript: string;
+            /**
+             * Transcript Revision
+             * @default 0
+             */
+            transcript_revision: number;
+            /** Transcript Source */
+            transcript_source?: ("machine" | "analyst") | null;
+        };
         /** ApiError */
         ApiError: {
             /** Detail */
             detail: string;
+        };
+        /** Ask */
+        Ask: {
+            /** History */
+            history?: components["schemas"]["Turn"][];
+            /** Observed */
+            observed: boolean;
+            /** Question */
+            question: string;
+            /**
+             * Topic
+             * @enum {string}
+             */
+            topic: "summary" | "safety" | "language" | "code" | "voice" | "help";
+        };
+        /** Availability */
+        Availability: {
+            /** Advanced Demo */
+            advanced_demo: boolean;
+            /** Live Local */
+            live_local: boolean;
+            /** Sample */
+            sample: boolean;
+        };
+        /** Caption */
+        Caption: {
+            /** Finalized */
+            finalized: boolean;
+            turn: components["schemas"]["LiveWindow"];
+        };
+        /** ContextEvidence */
+        ContextEvidence: {
+            /** Alert */
+            alert: boolean;
+            /**
+             * Category
+             * @enum {string}
+             */
+            category: "request" | "warning" | "discussion" | "service" | "uncertain";
+            /** Cues */
+            cues: string[];
+            /**
+             * Rule
+             * @default eg-context-2
+             */
+            rule: string;
+            /** Sensitive */
+            sensitive: boolean;
+        };
+        /** Correction */
+        Correction: {
+            /** Base Revision */
+            base_revision: number;
+            /** Text */
+            text: string;
+        };
+        /** DefaultInput */
+        DefaultInput: {
+            /** Muted */
+            muted?: boolean | null;
+            /** Volume Percent */
+            volume_percent?: number | null;
         };
         /** Degraded */
         Degraded: {
@@ -67,6 +480,85 @@ export interface components {
              * @constant
              */
             status: "degraded";
+        };
+        /** ExperimentalResult */
+        ExperimentalResult: {
+            /**
+             * Execution
+             * @default live
+             * @enum {string}
+             */
+            execution: "live" | "kaggle_batch" | "local_cache";
+            /**
+             * Label
+             * @enum {string}
+             */
+            label: "scam" | "not_scam";
+            /** Model */
+            model: string;
+            /** Processing S */
+            processing_s: number;
+            /** Revision */
+            revision: string;
+            /** Score */
+            score: number;
+            /** Text Sha256 */
+            text_sha256: string;
+            /** Threshold */
+            threshold: number;
+        };
+        /** Explanation */
+        Explanation: {
+            /** Active */
+            active: components["schemas"]["Term"][];
+            /** Bigrams */
+            bigrams: string[];
+            /** Decision */
+            decision: number | null;
+            /** Dimensions */
+            dimensions: number;
+            /** Intercept */
+            intercept: number;
+            /** Model Id */
+            model_id: string;
+            /** Normalized */
+            normalized: string;
+            /** Original */
+            original: string;
+            prediction: components["schemas"]["FraudPrediction"] | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "classified" | "abstained";
+            /** Threshold */
+            threshold: number;
+            /** Tokens */
+            tokens: string[];
+            /** Unigrams */
+            unigrams: string[];
+        };
+        /** Fragment */
+        Fragment: {
+            /** Delta */
+            delta?: string | null;
+            /**
+             * Done
+             * @default false
+             */
+            done: boolean;
+            /** Elapsed S */
+            elapsed_s?: number | null;
+            /** Error */
+            error?: string | null;
+            /** First S */
+            first_s?: number | null;
+            /** Rss Bytes */
+            rss_bytes?: number | null;
+            /** Tokens */
+            tokens?: number | null;
+            /** Tokens Per S */
+            tokens_per_s?: number | null;
         };
         /** FraudPrediction */
         FraudPrediction: {
@@ -110,6 +602,224 @@ export interface components {
              */
             status: "healthy";
         };
+        /** InputLevels */
+        InputLevels: {
+            /** Nonzero */
+            nonzero: number;
+            /** Peak */
+            peak: number;
+            /** Rms */
+            rms: number;
+            /** Samples */
+            samples: number;
+        };
+        /** LiveWindow */
+        LiveWindow: {
+            /**
+             * Activity
+             * @enum {string}
+             */
+            activity: "speech" | "no_speech" | "insufficient" | "unknown";
+            asr?: components["schemas"]["SpeechResult"] | null;
+            comparison?: components["schemas"]["ExperimentalResult"] | null;
+            context?: components["schemas"]["ContextEvidence"] | null;
+            /** End S */
+            end_s: number;
+            fraud?: components["schemas"]["TextResult"] | null;
+            /** Index */
+            index: number;
+            input_levels?: components["schemas"]["InputLevels"] | null;
+            /** Notes */
+            notes?: string[];
+            /**
+             * Processing S
+             * @default 0
+             */
+            processing_s: number;
+            /** Speech S */
+            speech_s?: number | null;
+            /** Start S */
+            start_s: number;
+            voice?: components["schemas"]["VoiceResult"] | null;
+        };
+        /** ModelState */
+        ModelState: {
+            /** Available */
+            available: boolean;
+            /** Device */
+            device: string;
+            /** Device Free Bytes */
+            device_free_bytes?: number | null;
+            /** Device Used Bytes */
+            device_used_bytes?: number | null;
+            /** Error */
+            error?: string | null;
+            /** Fallback */
+            fallback?: string | null;
+            /** Last S */
+            last_s?: number | null;
+            /** Load S */
+            load_s?: number | null;
+            /** Model */
+            model: string;
+            /**
+             * Ready
+             * @default false
+             */
+            ready: boolean;
+            /** Revision */
+            revision: string;
+            /** Rss Bytes */
+            rss_bytes?: number | null;
+            /** Vram Bytes */
+            vram_bytes?: number | null;
+            /** Warmup S */
+            warmup_s?: number | null;
+        };
+        /** Readiness */
+        Readiness: {
+            asr: components["schemas"]["ModelState"];
+            assistant?: components["schemas"]["ModelState"] | null;
+            camel?: components["schemas"]["ModelState"] | null;
+            /** Fraud */
+            fraud: string | null;
+            /**
+             * Max Steps
+             * @default 75
+             */
+            max_steps: number;
+            voice: components["schemas"]["ModelState"];
+            /**
+             * Window Samples
+             * @default 64600
+             */
+            window_samples: number;
+        };
+        /** Snapshot */
+        Snapshot: {
+            /** Final */
+            final: boolean;
+            /** Id */
+            id: string;
+            /** Samples */
+            samples: number;
+            /** Transcript */
+            transcript: string;
+            /** Utterances */
+            utterances?: components["schemas"]["LiveWindow"][];
+            /** Windows */
+            windows: components["schemas"]["LiveWindow"][];
+        };
+        /** SpeechResult */
+        SpeechResult: {
+            /**
+             * Execution
+             * @default live
+             * @enum {string}
+             */
+            execution: "live" | "kaggle_batch";
+            /**
+             * Language
+             * @constant
+             */
+            language: "ar";
+            /** Model */
+            model: string;
+            /** Processing S */
+            processing_s: number;
+            /** Revision */
+            revision: string;
+            /** Text */
+            text: string;
+        };
+        /** Stage[SpeechResult] */
+        Stage_SpeechResult_: {
+            /** Detail */
+            detail?: string | null;
+            result?: components["schemas"]["SpeechResult"] | null;
+            /**
+             * Status
+             * @default queued
+             * @enum {string}
+             */
+            status: "queued" | "running" | "succeeded" | "needs_review" | "unavailable" | "failed";
+        };
+        /** Stage[TextResult] */
+        Stage_TextResult_: {
+            /** Detail */
+            detail?: string | null;
+            result?: components["schemas"]["TextResult"] | null;
+            /**
+             * Status
+             * @default queued
+             * @enum {string}
+             */
+            status: "queued" | "running" | "succeeded" | "needs_review" | "unavailable" | "failed";
+        };
+        /** Stage[VoiceResult] */
+        Stage_VoiceResult_: {
+            /** Detail */
+            detail?: string | null;
+            result?: components["schemas"]["VoiceResult"] | null;
+            /**
+             * Status
+             * @default queued
+             * @enum {string}
+             */
+            status: "queued" | "running" | "succeeded" | "needs_review" | "unavailable" | "failed";
+        };
+        /** Started */
+        Started: {
+            /** Id */
+            id: string;
+            /** Token */
+            token: string;
+        };
+        /** Term */
+        Term: {
+            /** Coefficient */
+            coefficient: number;
+            /** Contribution */
+            contribution: number;
+            /** Count */
+            count: number;
+            /** Idf */
+            idf: number;
+            /** Index */
+            index: number;
+            /** Term */
+            term: string;
+            /** Tfidf */
+            tfidf: number;
+        };
+        /** TextResult */
+        TextResult: {
+            /**
+             * Label
+             * @enum {string}
+             */
+            label: "scam" | "not_scam";
+            /** Model Id */
+            model_id: string;
+            /** Processing S */
+            processing_s: number;
+            /** Scam Probability */
+            scam_probability: number;
+            /** Supporting Terms */
+            supporting_terms: string[];
+            /** Transcript Revision */
+            transcript_revision: number;
+        };
+        /** Turn */
+        Turn: {
+            /**
+             * Followup
+             * @default
+             */
+            followup: string;
+            /** Question */
+            question: string;
+        };
         /** ValidationError */
         ValidationError: {
             /** Context */
@@ -123,6 +833,32 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** VoiceResult */
+        VoiceResult: {
+            /** Bonafide Logit */
+            bonafide_logit: number;
+            /**
+             * Execution
+             * @default live
+             * @enum {string}
+             */
+            execution: "live" | "kaggle_batch";
+            /**
+             * Label
+             * @enum {string}
+             */
+            label: "spoof" | "bonafide";
+            /** Model */
+            model: string;
+            /** Observed S */
+            observed_s: number;
+            /** Processing S */
+            processing_s: number;
+            /** Revision */
+            revision: string;
+            /** Spoof Logit */
+            spoof_logit: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -132,6 +868,387 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    submitAudio: {
+        parameters: {
+            query?: {
+                profile?: "configured" | "live_local" | "advanced_demo";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "audio/mpeg": string;
+                "audio/wav": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Accepted"];
+                };
+            };
+            /** @description Request Entity Too Large */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unsupported Media Type */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Job storage unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    getAudioAnalysis: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Analysis"];
+                };
+            };
+            /** @description Analysis token required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Job inaccessible or expired */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Job storage unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    correctTranscript: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Correction"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Analysis"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Analysis token required */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Job inaccessible or expired */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Job storage unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    getAudioProfiles: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Availability"];
+                };
+            };
+        };
+    };
+    getDemoSample: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "audio/wav": string;
+                };
+            };
+            /** @description Demo disabled or verified recording missing */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    compareCamel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FraudText"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExperimentalResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    explainFraud: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FraudText"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Explanation"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     predictFraud: {
         parameters: {
             query?: never;
@@ -208,6 +1325,335 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Degraded"];
+                };
+            };
+        };
+    };
+    assistant_api_v1_live_assistant_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Ask"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/x-ndjson": string;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    input_state_api_v1_live_default_input_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultInput"];
+                };
+            };
+        };
+    };
+    question_api_v1_live_question_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "audio/wav": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpeechResult"];
+                };
+            };
+        };
+    };
+    start_api_v1_live_sessions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Started"];
+                };
+            };
+        };
+    };
+    forget_api_v1_live_sessions__key__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    captions_api_v1_live_sessions__key__captions_post: {
+        parameters: {
+            query: {
+                index: number;
+                start: number;
+                cutoff: number;
+                finalize: boolean;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "audio/wav": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Caption"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_api_v1_live_sessions__key__chunks_post: {
+        parameters: {
+            query: {
+                index: number;
+                voice_only?: boolean;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "audio/wav": string;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    context_api_v1_live_sessions__key__context_post: {
+        parameters: {
+            query: {
+                index: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveWindow"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finish_api_v1_live_sessions__key__finish_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Snapshot"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    status_api_v1_live_status_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Readiness"];
+                };
+            };
+        };
+    };
+    warm_api_v1_live_warm_post: {
+        parameters: {
+            query?: {
+                model?: ("asr" | "voice" | "camel") | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Readiness"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

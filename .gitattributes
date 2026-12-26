@@ -1,1 +1,5 @@
 * text=auto eol=lf
+
+# Preserve original line endings in imported evidence.
+docs/evidence/arvoice-selection.json -text -eol whitespace=cr-at-eol
+docs/evidence/voice-controls.json -text -eol whitespace=cr-at-eol

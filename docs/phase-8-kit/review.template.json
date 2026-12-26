@@ -1,0 +1,24 @@
+{
+  "case": "",
+  "recording": "",
+  "family": "",
+  "split": "",
+  "approved": null,
+  "overlap_cleared": null,
+  "blind": null,
+  "category": "",
+  "reference_sha256": "",
+  "annotations": [
+    {
+      "reviewer": "",
+      "category": "",
+      "reference_sha256": ""
+    },
+    {
+      "reviewer": "",
+      "category": "",
+      "reference_sha256": ""
+    }
+  ],
+  "resolution": null
+}

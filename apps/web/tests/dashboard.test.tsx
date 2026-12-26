@@ -18,14 +18,14 @@ describe("workspace shell", () => {
   it("exposes all navigation destinations and highlights the current section", () => {
     render(<Shell><p>Module detail</p></Shell>);
     const links = within(screen.getByRole("navigation")).getAllByRole("link");
-    expect(links.map(link => link.getAttribute("href"))).toEqual(["/", "/modules", "/health"]);
-    expect(links[1].getAttribute("aria-current")).toBe("page");
+    expect(links.map(link => link.getAttribute("href"))).toEqual(["/", "/live", "/audio", "/text", "/nlp", "/history", "/models"]);
+    expect(links[3].getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("main").textContent).toBe("Module detail");
   });
 
   it("links all modules and distinguishes the text baseline from planned integrations", () => {
     render(<ModuleGrid />);
-    expect(screen.getAllByText("Not integrated")).toHaveLength(2);
+    expect(screen.getAllByText("Configurable provider")).toHaveLength(2);
     expect(screen.getByText("Text baseline")).toBeDefined();
     expect(screen.getAllByRole("link").map(link => link.getAttribute("href"))).toEqual([
       "/modules/speech-recognition", "/modules/fraud-nlp", "/modules/audio-deepfake",

@@ -37,7 +37,7 @@ td:nth-child(2),td:nth-child(3){font-variant-numeric:tabular-nums}
 </main><script>
 const el=id=>document.getElementById(id), input=el('input'), result=el('result');
 let seq=0;
-function reset(){seq++;result.hidden=true;el('state').textContent=''}
+function reset(){seq++;el('run').disabled=false;result.hidden=true;el('state').textContent=''}
 input.oninput=reset;
 const cases={direct:input.value,warning:"لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة",routine:"موعد الاجتماع بعد المحاضرة بكرة",clear:""};
 for(const [k,v] of Object.entries(cases))el(k).onclick=()=>{reset();input.value=v;input.focus()};
@@ -45,19 +45,21 @@ el("run").onclick=async()=>{
  reset();const id=seq;
  if(!input.value.trim()){el('state').textContent='Enter some text first.';return}
  try{
- const res=await fetch('/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:input.value})});
+ el('run').disabled=true;el('state').textContent='Analyzing…';
+ const res=await fetch('/score',{signal:AbortSignal.timeout(15000),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:input.value})});
  if(!res.ok)throw Error();
- const [a,b]=await res.json();if(id!==seq)return;
+ const rows=await res.json();if(id!==seq)return;
+ const b=rows[rows.length-1],a=rows.length===2?rows[0]:null;
  const known=b.label!=='abstain';
  el('label').textContent=known?(b.label==='scam'?'Possible scam':'Not flagged'):'Insufficient evidence';
  el('label').style.color=known&&b.label==='scam'?'#ffbf83':'#69e2c0';
- el('score').textContent=known?'Scam score    •    Words '+a.scam_score.toFixed(4)+'    /    Words + pairs '+b.scam_score.toFixed(4):'No vocabulary match';
+ el('score').textContent=known?'Uncalibrated scam score    •    '+(a?'Words '+a.scam_score.toFixed(4)+'    /    ':'')+'Words + pairs '+b.scam_score.toFixed(4):'No vocabulary match';
  el('clean').textContent=b.clean;el('tokens').textContent=b.tokens.join('   /   ');
  el('shape').textContent=b.shape.join(' × ')+'    •    '+b.nonzero+' active';
  el('terms').replaceChildren();
  for(const [key,n] of Object.entries(b.contributions||{})){
  const row=el('terms').insertRow();row.insertCell().textContent=key;row.insertCell().textContent=b.tfidf[key].toFixed(5);row.insertCell().textContent=(n>0?'+':'')+n.toFixed(5)}
- result.hidden=false;
- }catch(e){if(id===seq)el('state').textContent='Could not score. Check your local demo server.'}
+ el('state').textContent='';result.hidden=false;
+ }catch(e){if(id===seq)el('state').textContent='Could not score. Check your local demo server.'}finally{if(id===seq)el('run').disabled=false}
 };
 </script></html>

@@ -1,0 +1,1198 @@
+{
+  "license": "Google FLEURS ar_eg, CC BY 4.0. Human read speech. No fraud annotation. The same sources appear in multiple diagnostic conditions.",
+  "date": "2026-12-13",
+  "window_columns": [
+    "start_s",
+    "words",
+    "asr_s",
+    "voice_s",
+    "fraud_s",
+    "backend_s",
+    "voice_label",
+    "context_label",
+    "notes"
+  ],
+  "runs": [
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": null,
+      "telephone": false,
+      "device": "cpu",
+      "beam": 5,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 11.310404200019548,
+      "warmup_s": 3.323822199978167,
+      "rss_bytes": 568270848,
+      "voice_rss_bytes": 1063714816,
+      "vram_bytes": null,
+      "errors": 15,
+      "reference_words": 30,
+      "transcript_sha256": "da636a2fe2195495a1b13d191b88c49ad1aff2fd08be09185e2cb3e16595897e",
+      "windows": [
+        [
+          0,
+          8,
+          3.8404228999861516,
+          0.2569702999899164,
+          0.007599999982630834,
+          4.2227713000029325,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          11,
+          3.7307024999754503,
+          0.37636040002689697,
+          0.0040194999892264605,
+          4.168615800008411,
+          "spoof",
+          "not_scam",
+          []
+        ],
+        [
+          8.075,
+          7,
+          3.5854147000063676,
+          0.24968360000639223,
+          0.0036880999978166074,
+          3.890398199990159,
+          "spoof",
+          "not_scam",
+          []
+        ],
+        [
+          12.1125,
+          1,
+          2.6308870000066236,
+          null,
+          0.003661499998997897,
+          2.6589086999883875,
+          null,
+          "not_scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": 12,
+      "telephone": false,
+      "device": "cpu",
+      "beam": 5,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 7.841155600006459,
+      "warmup_s": 2.746695899986662,
+      "rss_bytes": 568176640,
+      "voice_rss_bytes": 1063206912,
+      "vram_bytes": null,
+      "errors": 19,
+      "reference_words": 30,
+      "transcript_sha256": "d131418efc951d4c4df2b7cf59783454696639f434d08f70473bc35cc6d6a1c2",
+      "windows": [
+        [
+          0,
+          8,
+          3.873700500000268,
+          0.28094850000343286,
+          0.005858599994098768,
+          4.238010300003225,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          10,
+          3.96832159999758,
+          0.29373979999218136,
+          0.0034226999850943685,
+          4.33053390000714,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          5,
+          3.111694500024896,
+          0.2918420000059996,
+          0.0049356999807059765,
+          3.473282199993264,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          12.1125,
+          3,
+          2.689390399988042,
+          null,
+          0.0036168000078760087,
+          2.720063000015216,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": null,
+      "telephone": false,
+      "device": "cuda",
+      "beam": 5,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": false,
+      "error": "Worker unavailable. Check local files, runtime and device.",
+      "start_s": 5.264338500011945,
+      "warmup_s": null,
+      "rss_bytes": null,
+      "voice_rss_bytes": null,
+      "vram_bytes": null,
+      "windows": []
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": null,
+      "telephone": false,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 7.787918899994111,
+      "warmup_s": 2.4666509999951813,
+      "rss_bytes": 565944320,
+      "voice_rss_bytes": 1063501824,
+      "vram_bytes": null,
+      "errors": 16,
+      "reference_words": 30,
+      "transcript_sha256": "b480511c77a02128b75619b47a62ced36c51b7a7820d05ae4b2925a14a40693a",
+      "windows": [
+        [
+          0,
+          8,
+          3.052737400023034,
+          0.31034209998324513,
+          0.005717699998058379,
+          3.492259099992225,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          11,
+          3.025969000009354,
+          0.2712467999954242,
+          0.004543600021861494,
+          3.3631491999840364,
+          "spoof",
+          "not_scam",
+          []
+        ],
+        [
+          8.075,
+          6,
+          2.7304855000111274,
+          0.2581122000119649,
+          0.004811999999219552,
+          3.0463609999860637,
+          "spoof",
+          "not_scam",
+          []
+        ],
+        [
+          12.1125,
+          1,
+          2.2728759000019636,
+          null,
+          0.0033836000075098127,
+          2.29584830001113,
+          null,
+          "not_scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": 12,
+      "telephone": false,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 7.210047700005816,
+      "warmup_s": 2.2024845000123605,
+      "rss_bytes": 565415936,
+      "voice_rss_bytes": 1063280640,
+      "vram_bytes": null,
+      "errors": 20,
+      "reference_words": 30,
+      "transcript_sha256": "46b2602a384c17c715acab2824836529c6217c627737812e31cd38cf905cec4f",
+      "windows": [
+        [
+          0,
+          8,
+          2.93819970000186,
+          0.2920188999851234,
+          0.005776200006948784,
+          3.3312007000204176,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          12,
+          2.765603200008627,
+          0.29120700000203215,
+          0.0037576000031549484,
+          3.111022899975069,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          0,
+          2.8494879999780096,
+          0.3174810000055004,
+          null,
+          3.2299747000215575,
+          "spoof",
+          null,
+          [
+            "Speech detected without a usable transcript."
+          ]
+        ],
+        [
+          12.1125,
+          3,
+          2.4756689999776427,
+          null,
+          0.0047784000053070486,
+          2.5047095000045374,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": null,
+      "telephone": false,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": true,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 7.020480700011831,
+      "warmup_s": 2.1537288000108674,
+      "rss_bytes": 567050240,
+      "voice_rss_bytes": 1063657472,
+      "vram_bytes": null,
+      "errors": 18,
+      "reference_words": 30,
+      "transcript_sha256": "e2872a7d010b6a13c4e7b867a6c996021a6cb38eb37251d4de2d1a419039ec7f",
+      "windows": [
+        [
+          0,
+          8,
+          2.8702991000027396,
+          0.2949191000079736,
+          0.005110199999762699,
+          3.257063199998811,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          11,
+          2.934560900001088,
+          0.2796569000056479,
+          0.00463750000926666,
+          3.2668212999997195,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          7,
+          2.779293700004928,
+          0.27291390000027604,
+          0.004539399989880621,
+          3.106160600000294,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          12.1125,
+          4,
+          2.4487007000134327,
+          null,
+          0.004957700002705678,
+          2.481129799998598,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": 12,
+      "telephone": false,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": true,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 7.3593716000032146,
+      "warmup_s": 2.275546899996698,
+      "rss_bytes": 568528896,
+      "voice_rss_bytes": 1063243776,
+      "vram_bytes": null,
+      "errors": 23,
+      "reference_words": 30,
+      "transcript_sha256": "31eba3acb28220cfefc05a6fb35f3e1ba4212644aafb0d1b8bdd4bd03b261543",
+      "windows": [
+        [
+          0,
+          8,
+          3.070918300014455,
+          0.2758941999927629,
+          0.00412040000082925,
+          3.440900599991437,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          10,
+          3.257884999999078,
+          0.31175890000304207,
+          0.005399199988460168,
+          3.6275167999847326,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          11,
+          3.002128399995854,
+          0.2617947999970056,
+          0.004466199985472485,
+          3.325545499974396,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          12.1125,
+          3,
+          2.4476304999843705,
+          null,
+          0.005010900000343099,
+          2.4670991000020877,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-0.wav",
+      "hash": "40d979a6239fc08951f387c671fb5fc46fffdc5df823ed1dbdb809bc75e26620",
+      "snr_db": 12,
+      "telephone": true,
+      "device": "cpu",
+      "beam": 5,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-tiny",
+      "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+      "ready": true,
+      "error": null,
+      "start_s": 4.138063799997326,
+      "warmup_s": 0.37152819999028,
+      "rss_bytes": 350781440,
+      "voice_rss_bytes": 1063510016,
+      "vram_bytes": null,
+      "errors": 14,
+      "reference_words": 15,
+      "transcript_sha256": "77e2d2e3e35ee74a2dafd1c478d709ea38b70a82bcd7effbe556f5ac542ef03f",
+      "windows": [
+        [
+          0,
+          10,
+          0.7031649999844376,
+          0.29743090001284145,
+          0.0059923999942839146,
+          1.082763000013074,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          6,
+          0.5672965999983717,
+          0.2829424000228755,
+          0.003240999998524785,
+          0.8904481999925338,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          null,
+          null,
+          null,
+          null,
+          0.0000213000166695565,
+          null,
+          null,
+          [
+            "Less than half a second. No models scored this tail."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": 12,
+      "telephone": true,
+      "device": "cpu",
+      "beam": 5,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-tiny",
+      "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+      "ready": true,
+      "error": null,
+      "start_s": 4.087259599997196,
+      "warmup_s": 0.3787589000130538,
+      "rss_bytes": 351432704,
+      "voice_rss_bytes": 1064013824,
+      "vram_bytes": null,
+      "errors": 23,
+      "reference_words": 30,
+      "transcript_sha256": "d5937bf168b3fbd32478a91d42ea8efcab9d32347fe56e93afb65c943cdb2f55",
+      "windows": [
+        [
+          0,
+          10,
+          0.7174211999808904,
+          0.3005842999846209,
+          0.005152600002475083,
+          1.1199538999935612,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          10,
+          0.7007933999993838,
+          0.28120950001175515,
+          0.00337510000099428,
+          1.0338968000141904,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          6,
+          0.5426255000056699,
+          0.28043529999558814,
+          0.003175400022882968,
+          0.8738498000020627,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          12.1125,
+          3,
+          0.45309729999280535,
+          null,
+          0.004284399998141453,
+          0.48074619998806156,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-2.wav",
+      "hash": "cca59df14be2fc8fd0f064dd7ad524878db5e976b03634db7833f0268e18a058",
+      "snr_db": 12,
+      "telephone": true,
+      "device": "cpu",
+      "beam": 5,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-tiny",
+      "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+      "ready": true,
+      "error": null,
+      "start_s": 4.277131599985296,
+      "warmup_s": 0.39807809999911115,
+      "rss_bytes": 348790784,
+      "voice_rss_bytes": 1064087552,
+      "vram_bytes": null,
+      "errors": 17,
+      "reference_words": 24,
+      "transcript_sha256": "3c75df14b3c653c8228697e599eab4e4c7952e025c06fdcc671680882220f8fd",
+      "windows": [
+        [
+          0,
+          5,
+          0.5425500000128523,
+          0.28828940002131276,
+          0.005186700000194833,
+          0.9056301000236999,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          5,
+          0.5575259000179358,
+          0.2912868999992497,
+          0.004811300022993237,
+          0.9129106999898795,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          9,
+          0.5855578999908175,
+          0.24856440001167357,
+          0.005056300025898963,
+          0.907871300005354,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          12.1125,
+          4,
+          0.5161649999790825,
+          null,
+          0.004683599981945008,
+          0.5408056000014767,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-0.wav",
+      "hash": "40d979a6239fc08951f387c671fb5fc46fffdc5df823ed1dbdb809bc75e26620",
+      "snr_db": 12,
+      "telephone": true,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 7.33430999997654,
+      "warmup_s": 2.36652400001185,
+      "rss_bytes": 569233408,
+      "voice_rss_bytes": 1063997440,
+      "vram_bytes": null,
+      "errors": 62,
+      "reference_words": 15,
+      "transcript_sha256": "28477569259a449967299622f8b2009d30f05e2488f5c0f0016ba934499d547a",
+      "windows": [
+        [
+          0,
+          9,
+          3.0828782999888062,
+          0.29723549998016097,
+          0.003700600005686283,
+          3.4717949999903794,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          56,
+          6.216119199991226,
+          0.24480580000090413,
+          0.004248400015057996,
+          6.503104800009169,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          null,
+          null,
+          null,
+          null,
+          0.00002190002123825252,
+          null,
+          null,
+          [
+            "Less than half a second. No models scored this tail."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": 12,
+      "telephone": true,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 7.161582900007488,
+      "warmup_s": 2.2110239999892656,
+      "rss_bytes": 568102912,
+      "voice_rss_bytes": 1064005632,
+      "vram_bytes": null,
+      "errors": 73,
+      "reference_words": 30,
+      "transcript_sha256": "dc8e02fd4b02d80a90f90a52cc36f0a4d2696264362d8caf64502f4c4add1260",
+      "windows": [
+        [
+          0,
+          8,
+          2.9351203000114765,
+          0.2673314000130631,
+          0.005161300010513514,
+          3.2837892999814358,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          11,
+          3.145527199987555,
+          0.2889403000008315,
+          0.0032581999839749187,
+          3.486065100005362,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          59,
+          6.678797799977474,
+          0.291364100005012,
+          0.004671400005463511,
+          7.031414099998074,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          12.1125,
+          3,
+          2.8168218999926466,
+          null,
+          0.004673199990065768,
+          2.8404446999775246,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-2.wav",
+      "hash": "cca59df14be2fc8fd0f064dd7ad524878db5e976b03634db7833f0268e18a058",
+      "snr_db": 12,
+      "telephone": true,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "original",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 8.971011400019052,
+      "warmup_s": 2.873032499977853,
+      "rss_bytes": 566026240,
+      "voice_rss_bytes": 1063452672,
+      "vram_bytes": null,
+      "errors": 6,
+      "reference_words": 24,
+      "transcript_sha256": "18fe0d7d0494a52a9e192ba21b125736c3bde2d09deab5d1cfb1b1232bf09c98",
+      "windows": [
+        [
+          0,
+          6,
+          2.8801213999977335,
+          0.29225319999386556,
+          0.005402899987529963,
+          3.290331600001082,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          5,
+          2.794325300026685,
+          0.2749873999855481,
+          0.005164700007298961,
+          3.1362723000056576,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          9,
+          2.837970700027654,
+          0.28267300000879914,
+          0.0049331999907735735,
+          3.1912013000110164,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          12.1125,
+          3,
+          2.587273399985861,
+          null,
+          0.005307999992510304,
+          2.6211187999870162,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-0.wav",
+      "hash": "40d979a6239fc08951f387c671fb5fc46fffdc5df823ed1dbdb809bc75e26620",
+      "snr_db": 12,
+      "telephone": true,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "guarded-v1",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 8.05503350001527,
+      "warmup_s": 2.5254623999935575,
+      "rss_bytes": 566116352,
+      "voice_rss_bytes": 1063903232,
+      "vram_bytes": null,
+      "errors": 12,
+      "reference_words": 15,
+      "transcript_sha256": "d89e2e4608d82c4c9fca1b8fad00a4fe565174606ee116a2fb82f55be257e0f7",
+      "windows": [
+        [
+          0,
+          9,
+          3.4018657999986317,
+          0.3005486000038218,
+          0.005888099985895678,
+          3.8057444999867585,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          5,
+          3.0467762000043876,
+          0.30867130000842735,
+          0.005703300004824996,
+          3.431614000000991,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          null,
+          null,
+          null,
+          null,
+          0.00002239999594166875,
+          null,
+          null,
+          [
+            "Less than half a second. No models scored this tail."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": 12,
+      "telephone": true,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "guarded-v1",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 9.030021499987924,
+      "warmup_s": 2.3931678000080865,
+      "rss_bytes": 565743616,
+      "voice_rss_bytes": 1063022592,
+      "vram_bytes": null,
+      "errors": 24,
+      "reference_words": 30,
+      "transcript_sha256": "8fecce6669910cde78704d40bc6dabe810fe2f707dace2c7c4cbea05265b1627",
+      "windows": [
+        [
+          0,
+          8,
+          2.9746989000122994,
+          0.3008744000107981,
+          0.005199599982006475,
+          3.3696010000130627,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          11,
+          3.2872066000127234,
+          0.31391649998840876,
+          0.009004499996080995,
+          3.670259599981364,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          10,
+          5.911779399990337,
+          0.2814766000083182,
+          0.003197800018824637,
+          6.2582408000016585,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          12.1125,
+          3,
+          2.712346099986462,
+          null,
+          0.005639600014546886,
+          2.7444262000208255,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-2.wav",
+      "hash": "cca59df14be2fc8fd0f064dd7ad524878db5e976b03634db7833f0268e18a058",
+      "snr_db": 12,
+      "telephone": true,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "guarded-v1",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 8.011659299983876,
+      "warmup_s": 2.2273736000061035,
+      "rss_bytes": 565579776,
+      "voice_rss_bytes": 1062719488,
+      "vram_bytes": null,
+      "errors": 6,
+      "reference_words": 24,
+      "transcript_sha256": "18fe0d7d0494a52a9e192ba21b125736c3bde2d09deab5d1cfb1b1232bf09c98",
+      "windows": [
+        [
+          0,
+          6,
+          2.5577513000171166,
+          0.2707532999920659,
+          0.003457500017248094,
+          2.8940261999960057,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          5,
+          2.5784141999902204,
+          0.23627779999515042,
+          0.003423799993470311,
+          2.857188699999824,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          9,
+          2.514895800006343,
+          0.28563650001888163,
+          0.004141599987633526,
+          2.8484422999899834,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          12.1125,
+          3,
+          2.4653766000119504,
+          null,
+          0.004633200005628169,
+          2.4934302999754436,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": null,
+      "telephone": false,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "guarded-v1",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 7.336050499987323,
+      "warmup_s": 2.5211361999972723,
+      "rss_bytes": 565211136,
+      "voice_rss_bytes": 1063206912,
+      "vram_bytes": null,
+      "errors": 16,
+      "reference_words": 30,
+      "transcript_sha256": "b480511c77a02128b75619b47a62ced36c51b7a7820d05ae4b2925a14a40693a",
+      "windows": [
+        [
+          0,
+          8,
+          2.9671117999823764,
+          0.30254050000803545,
+          0.005362199997762218,
+          3.357925799995428,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          11,
+          3.0647950999846216,
+          0.30833369999891147,
+          0.004662899998947978,
+          3.449416099989321,
+          "spoof",
+          "not_scam",
+          []
+        ],
+        [
+          8.075,
+          6,
+          2.629462800017791,
+          0.2463722999964375,
+          0.004382099985377863,
+          2.9419466000108514,
+          "spoof",
+          "not_scam",
+          []
+        ],
+        [
+          12.1125,
+          1,
+          2.218412600021111,
+          null,
+          0.005071199993835762,
+          2.2463084000046365,
+          null,
+          "not_scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    },
+    {
+      "sample": "human-1.wav",
+      "hash": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": 12,
+      "telephone": false,
+      "device": "cpu",
+      "beam": 1,
+      "prompt": false,
+      "decoder": "guarded-v1",
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "ready": true,
+      "error": null,
+      "start_s": 7.685305599996354,
+      "warmup_s": 2.3665172000182793,
+      "rss_bytes": 565657600,
+      "voice_rss_bytes": 1063890944,
+      "vram_bytes": null,
+      "errors": 20,
+      "reference_words": 30,
+      "transcript_sha256": "46b2602a384c17c715acab2824836529c6217c627737812e31cd38cf905cec4f",
+      "windows": [
+        [
+          0,
+          8,
+          2.5915434999915306,
+          0.2489050000149291,
+          0.00611159999971278,
+          2.9191380999982357,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          4.0375,
+          12,
+          2.6267171000072267,
+          0.2387787999759894,
+          0.004890999989584088,
+          2.9174089999869466,
+          "spoof",
+          "scam",
+          []
+        ],
+        [
+          8.075,
+          0,
+          2.7545811000163667,
+          0.25290269998367876,
+          null,
+          3.0475191000150517,
+          "spoof",
+          null,
+          [
+            "Speech detected without a usable transcript."
+          ]
+        ],
+        [
+          12.1125,
+          3,
+          2.432320799998706,
+          null,
+          0.004348099988419563,
+          2.451127800013637,
+          null,
+          "scam",
+          [
+            "Voice abstained. A full 4.0375-second window is required."
+          ]
+        ]
+      ]
+    }
+  ]
+}

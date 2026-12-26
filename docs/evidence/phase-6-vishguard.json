@@ -1,0 +1,349 @@
+{
+  "baseline": "ce8a7162dd6fcad07219720fbff61ebc3440308188c8e05bcedb0037e67622c0",
+  "thresholds": "original frozen classifiers only",
+  "stage": "vishguard",
+  "camel": null,
+  "camel_cutoff": null,
+  "scope": "VISHGUARD v3 synthetic text only. Original publisher labels. No human review.",
+  "doi": "10.5281/zenodo.20429763",
+  "rows_sha256": "0172540f1ab2d3d7d6c14345a8224dbe1aa337a734737f599a259e3b22eaaac2",
+  "source_sha256": "2ee1264700f6c3341703836220af7e9b8dd8b6dbc8c0c68fb61365b3868660a7",
+  "models": {
+    "aslc448-v5-tfidf-lr-v1": {
+      "summary": {
+        "brier": 0.20061078427540902,
+        "total": 24,
+        "unresolved": 0,
+        "abstentions": 0,
+        "unscored_all": 0,
+        "coverage": 1.0,
+        "confusion": [
+          [
+            10,
+            2
+          ],
+          [
+            0,
+            12
+          ]
+        ],
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "fpr": 0.16666666666666666,
+        "macro_f1": 0.916083916083916,
+        "pr_auc_ap": 1.0
+      },
+      "paired": null,
+      "by_origin": {
+        "VISHGUARD v3 synthetic MSA": {
+          "brier": 0.20061078427540902,
+          "total": 24,
+          "unresolved": 0,
+          "abstentions": 0,
+          "unscored_all": 0,
+          "coverage": 1.0,
+          "confusion": [
+            [
+              10,
+              2
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "fpr": 0.16666666666666666,
+          "macro_f1": 0.916083916083916,
+          "pr_auc_ap": 1.0
+        }
+      },
+      "by_category": {
+        "fraud": {
+          "brier": 0.1696235218075733,
+          "total": 12,
+          "unresolved": 0,
+          "abstentions": 0,
+          "unscored_all": 0,
+          "coverage": 1.0,
+          "confusion": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "fpr": null,
+          "macro_f1": null,
+          "pr_auc_ap": null
+        },
+        "legit": {
+          "brier": 0.23159804674324483,
+          "total": 12,
+          "unresolved": 0,
+          "abstentions": 0,
+          "unscored_all": 0,
+          "coverage": 1.0,
+          "confusion": [
+            [
+              10,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.16666666666666666,
+          "macro_f1": null,
+          "pr_auc_ap": null
+        }
+      },
+      "rows": [
+        {
+          "id": "lot7_ar_fraud_700",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "46f6260feaed39d81e72981a2382c1efd55acd1c11f53f55508b1290a2766edd",
+          "decision": 1,
+          "score": 0.6353897359713168
+        },
+        {
+          "id": "lot2_ar_fraud_166",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "5736b9b33d606d3b3b9c59ebde70b03118d36990969bb62472b734e69df91160",
+          "decision": 1,
+          "score": 0.5316515036014872
+        },
+        {
+          "id": "lot15_ar_fraud_1473",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "be9d99a995fb78b531683a5d6923ed43025cbf9419a3f216c66a34baf408612c",
+          "decision": 1,
+          "score": 0.5921436176572786
+        },
+        {
+          "id": "lot29_ar_fraud_2882",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "f626a823daeedb16c721d850e8912e2a7a5457c819f5133532eb33c6a6d169a9",
+          "decision": 1,
+          "score": 0.5830487732630562
+        },
+        {
+          "id": "lot26_ar_fraud_2504",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "e87b70db64d1e37f7c6819f8bd020742d0cf8fd4e758ac1b18171c7fa66f4a72",
+          "decision": 1,
+          "score": 0.6088780351893608
+        },
+        {
+          "id": "lot30_ar_fraud_2946",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "b68398e17e513ae87db5f813418218a6f881eeede1e6fdf622eab130598e7e72",
+          "decision": 1,
+          "score": 0.5537204405034224
+        },
+        {
+          "id": "lot1_ar_fraud_093",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "3c755792aaf8919089bfa90873afaf2e184679402bccb33aeca2e97fec47b6cd",
+          "decision": 1,
+          "score": 0.6058809032327964
+        },
+        {
+          "id": "lot17_ar_fraud_1643",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "fcacdec81907a26fffa1d82a68af2ed01f9b44cae07d93b595814964e80522b7",
+          "decision": 1,
+          "score": 0.637953411758119
+        },
+        {
+          "id": "lot2_ar_fraud_187b",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "9395f29f76fbf86759988caf92c020011b4854203acd4d548d4526687aadaf60",
+          "decision": 1,
+          "score": 0.5558267714581947
+        },
+        {
+          "id": "lot7_ar_fraud_680",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "7e89950a03c15d737e7fdfaa8f9b5b196f2bd62aa53058a8c87d774f214abe86",
+          "decision": 1,
+          "score": 0.605543905352568
+        },
+        {
+          "id": "lot25_ar_fraud_2428",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "39e74aef0927905587603341c4cad25b2449e1d65d0f9d3c9e74ce0aa5e51aa5",
+          "decision": 1,
+          "score": 0.5883833503463741
+        },
+        {
+          "id": "lot7_ar_fraud_618",
+          "category": "fraud",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 1,
+          "sha256": "6bcc095813a5f34a5c85945a465cecd205f046ee5c6307466bd99febe05a9068",
+          "decision": 1,
+          "score": 0.5732295886824811
+        },
+        {
+          "id": "lot26_ar_legit_2509",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "4b56963cc07c710c8495586769a70ab05e36459e4629f3b597293a5186bc0a6e",
+          "decision": 0,
+          "score": 0.4730244369749169
+        },
+        {
+          "id": "lot12_ar_legit_1177",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "0ceecb88135801738f3c18e6ca327d868d2c2c09e0fb67a1c54a54f30ba061d7",
+          "decision": 0,
+          "score": 0.495093787369838
+        },
+        {
+          "id": "lot13_ar_legit_1273",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "b93070a078a4cfc7cd9c70af114aa565b3d2b852521119f6c6efbecd6d04ad99",
+          "decision": 0,
+          "score": 0.44413453349474297
+        },
+        {
+          "id": "lot22_ar_legit_2103",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "ce342f34469783cbc53eda74b85f40d111e52356beefd0723df48be5916f29b8",
+          "decision": 0,
+          "score": 0.49340367770868937
+        },
+        {
+          "id": "lot13_ar_legit_1275",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "19f5c59b06d6083b680c31449d40b1d1c568934213d991594419546603b7c0a4",
+          "decision": 0,
+          "score": 0.4902117736035611
+        },
+        {
+          "id": "lot2_ar_legit_198b",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "38eee7e365efc09c0f42cfa9102d62486bcf9ae5519f114eaec528eb12fb47b9",
+          "decision": 0,
+          "score": 0.4771067156890073
+        },
+        {
+          "id": "lot1_ar_legit_033",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "3d4b5fff4cc46fd31ddf99f182889fc82b694430a3c365547f23d4822d0e9a4f",
+          "decision": 0,
+          "score": 0.4600819430290211
+        },
+        {
+          "id": "lot7_ar_legit_691",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "c84e616d70f5c580687a26c67f31f24a650ca0077e09c245963ac8b5b0fad179",
+          "decision": 1,
+          "score": 0.5100210978984532
+        },
+        {
+          "id": "lot28_ar_legit_2769",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "51014c99b2092ac53f768848b9ca5f1460632756ec8780b1a5d0b8c1c8ab4340",
+          "decision": 0,
+          "score": 0.4617072647700454
+        },
+        {
+          "id": "lot28_ar_legit_2709",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "6c5eed1be601ef9ed6b651e27031fa952aa050ba0bb98337b799aa4f8ba1f804",
+          "decision": 0,
+          "score": 0.47150167234398305
+        },
+        {
+          "id": "lot30_ar_legit_2903",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "1beebd8615a3fcb22d226090ed0cb3a3bc4be9c5bdd9f224562b2a027efe2922",
+          "decision": 1,
+          "score": 0.5014542980619736
+        },
+        {
+          "id": "lot18_ar_legit_1779",
+          "category": "legit",
+          "origin": "VISHGUARD v3 synthetic MSA",
+          "expected": 0,
+          "sha256": "db281937032f0c96e7651c9789b1a326219b2923dc498798ea96c022716ced05",
+          "decision": 0,
+          "score": 0.49287397728506355
+        }
+      ]
+    }
+  },
+  "archive_md5_declared": "b6bf4c29812159ddecf7e6042fe0958f",
+  "whole_archive_verified": false,
+  "license": "cc-by-4.0",
+  "audit": {
+    "annotation_sha256": "122df959a76ec4161599c8c590468c33298ab1e63a8b21733799cb4706047d49",
+    "license_sha256": "0116c57fc178cd96104ab4be0e7aa6142568b9c80aae020a326309ecf027d05d",
+    "annotations": 3059,
+    "arabic_matched": 998,
+    "language_exclusions": [
+      "lot2_ar_fraud_195b"
+    ],
+    "eligible_per_label": {
+      "fraud": 498,
+      "legit": 499
+    },
+    "unique_raw_texts": 720
+  },
+  "range_bytes": 1253056,
+  "attribution": "VISHGUARD by Yasser Hmimou, Mohamed Tabaa, Azeddine Khiat and Zineb Hidila. CC BY 4.0. Subset selected for text-only evaluation, no transcripts redistributed."
+}

@@ -1,5 +1,7 @@
 # SADA Shield audio benchmarks on Kaggle
 
+For **Phase 9** use [the unified evaluation notebook](Phase_2B_Egyptian_Audio_Evaluation.ipynb) with the [upload files and cell order](../docs/phase-9.md). The [input guide](../docs/phase-9/collection.md) covers private recordings and release checks. Earlier feasibility studies are documented below.
+
 Use notebooks 01 and 02 in separate, manually started Kaggle GPU sessions. Notebook 03 consumes their saved outputs on CPU. The laptop needs only Python’s standard library to package and test this workflow. The Phase 2A CPU findings remain in the [original report](../docs/phase-2a.md).
 
 | Notebook | Public input | Output of a successful run |
@@ -132,5 +134,7 @@ kaggle kernels pull <owner>/<slug> -p <review-folder> -m
 Use the push example only when you intend to publish the code and your installed CLI lists `--no-run`. Plain `kernels push` starts a job. For local results review, select individual JSON/CSV files in the output panel and check their sizes against the 50 MB limit. [Official CLI commands](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md) · [Kernel metadata](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels_metadata.md) · [CLI credentials](https://github.com/Kaggle/kaggle-cli/blob/main/docs/configuration.md)
 
 ## Verified unified run
+
+The standalone detector installer also provisions the dedicated worker and seeds pip and typing-extensions from PyPI before the CUDA wheel install. A fresh-worker regression checks the actual notebook entry point and its bootstrap against the measured unified notebook. This notebook-only stabilization retains the December 3 code bundle fingerprint `456f8c66591fd4460a6aa2b73cbda66e9206dc843a26e853b580d82b75f2ac6d`. Use the updated notebook 02 with the existing pinned code dataset.
 
 The [unified notebook](SADA_Shield_All_in_One_Kaggle.ipynb) completed on 3 December 2026. Attach one matching code dataset, select a GPU, enable Internet and set MODE to "all" to repeat the run. The preview default is offline. The worker bootstrap checks pip and typing-extensions before installing detector dependencies. The [closeout report](../docs/phase-2a-closeout.md) records the measured outcomes, revisions, evidence hashes and local verification.

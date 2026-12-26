@@ -91,7 +91,7 @@ git ls-files --cached --others --exclude-standard
 git check-ignore apps/api/.env apps/web/.env.local apps/api/data/sada.sqlite3 .venv/ node_modules/ apps/web/.next/ apps/web/next-env.d.ts
 ```
 
-On this Windows host, Git initialized the metadata directory under the sandbox identity. Direct status checks from the normal account encountered Git's ownership check. Assigning ownership with `icacls` was denied. The scoped command `git config --global --add safe.directory D:/NLP/sada-shield` made this specific checkout usable by the workspace owner. Ordinary status and inventory checks then passed.
+On this Windows host, Git initialized the metadata directory under the sandbox identity. Direct status checks from the normal account encountered Git's ownership check. Assigning ownership with `icacls` was denied. The scoped command `git config --global --add safe.directory <absolute-path-to-this-checkout>` made this specific checkout usable by the workspace owner. Ordinary status and inventory checks then passed.
 
 ## File inventory
 

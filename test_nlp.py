@@ -60,6 +60,18 @@ class PipelineTests(unittest.TestCase):
             self.assertIn("3000", response["message"])
             conn.return_value.close.assert_called_once()
 
+    def test_site_invalid_or_interrupted_response_is_not_a_prediction(self):
+        from http.client import IncompleteRead
+        from unittest.mock import patch
+        with patch("http.client.HTTPConnection") as conn:
+            response = conn.return_value.getresponse.return_value
+            response.status = 200
+            response.read.return_value = json.dumps(dict(label="scam", scam_probability=.6,
+                                                        model_id="fixture", supporting_terms=[9])).encode()
+            self.assertNotIn("label", nlp.site_result(nlp.EXAMPLE))
+            response.read.side_effect = IncompleteRead(b"")
+            self.assertNotIn("label", nlp.site_result(nlp.EXAMPLE))
+
     def test_training_pairs(self):
         tokens = ["ابعتلي", "كود", "التحقق"]
         example = nlp.context_examples(tokens)
@@ -93,6 +105,16 @@ class PipelineTests(unittest.TestCase):
         self.assertAlmostEqual(r["tfidf_cosine"], 0.776099, places=5)
         self.assertIn("CBOW", r["context_pairs"])
         self.assertEqual(len(r["attention_example"]["tokens"]), 3)
+
+    def test_notebook_context_cells_compile_in_order(self):
+        book = json.loads((nlp.ROOT / "nlp.ipynb").read_bytes())
+        cells = [c for c in book["cells"] if c["cell_type"] == "code"]
+        self.assertEqual([c["id"] for c in cells],
+                         ["step-2", "step-4", "step-6", "step-8", "context-demo"])
+        for cell in cells:
+            source = "".join(cell["source"])
+            compile(source, cell["id"], "exec")
+        self.assertIn("context_trace(model, text, challenge)", source)
 
     def test_local_view(self):
         with demo.HTTPServer(("127.0.0.1",0),demo.LocalView) as server:

@@ -1,6 +1,6 @@
 # SADA Shield project rules
 
-These rules cover the entire monorepo. Build for three contributors working within a 21-day schedule.
+These rules cover the entire monorepo. The AIE241 submission has four team members. Keep personal identifiers outside the repository.
 
 ## Current scope
 

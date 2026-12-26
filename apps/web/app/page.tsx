@@ -1,20 +1,22 @@
-import { HealthPanel } from "@/components/health-panel";
-import { ModuleGrid } from "@/components/module-grid";
+import Link from "next/link";
+import { ArrowUpRight, Fingerprint, ScanText, ScrollText } from "lucide-react";
 import { SignalBanner } from "@/components/signal-banner";
+import { HistoryList } from "@/components/history";
+
+const links = [
+  { href:"/text", icon:ScanText, title:"Fraud language", detail:"See which Arabic terms support the text classifier’s decision." },
+  { href:"/audio", icon:Fingerprint, title:"Voice authenticity", detail:"Check the start of a recording for signs of synthetic speech." },
+  { href:"/models", icon:ScrollText, title:"Model evidence", detail:"Explore measured performance, sample sizes and limitations." }
+];
 
 export default function Overview() {
-  return (
-    <>
-      <div className="page-heading">
-        <div><h1>Workspace overview</h1><p>Your Arabic voice security modules and infrastructure at a glance.</p></div>
-        <span className="phase">Phase 1A <span>·</span> Text baseline</span>
-      </div>
-      <SignalBanner />
-      <section aria-labelledby="modules-title">
-        <div className="section-head"><h2 id="modules-title">Detection modules</h2><span className="count">3 modules</span></div>
-        <ModuleGrid />
-      </section>
-      <HealthPanel />
-    </>
-  );
+  return <>
+    <SignalBanner/>
+    <div className="feature-grid">{links.map(({href,icon:Icon,title,detail}) =>
+      <Link className="feature" href={href} key={title}>
+        <span className="feature-icon"><Icon/></span><ArrowUpRight className="arrow" size={18}/>
+        <h2>{title}</h2><p>{detail}</p>
+      </Link>)}</div>
+    <HistoryList preview/>
+  </>;
 }

@@ -63,3 +63,20 @@ it("compares fresh API results and clears both on request", async () => {
   expect(screen.queryByText("Label changed")).toBeNull();
   expect(screen.queryByLabelText("First result")).toBeNull();
 });
+
+it("does not compare models across releases and removes a kept result independently",async()=>{
+  const fetcher=vi.fn();
+  for(const model_id of ["old-fixture","new-fixture"]){
+    fetcher.mockResolvedValueOnce(Response.json({model_id,label:"scam",scam_probability:.81,supporting_terms:[]}));
+  }
+  vi.stubGlobal("fetch",fetcher);
+  submit();
+  fireEvent.click(await screen.findByText("Keep result and compare"));
+  fireEvent.click(screen.getByText("Routine message"));
+  fireEvent.click(screen.getByText("Analyze transcript"));
+  await screen.findByText(/Model changed/);
+  expect(screen.queryByText(/percentage points/)).toBeNull();
+  fireEvent.click(screen.getByText("Remove comparison"));
+  expect(screen.queryByLabelText("First result")).toBeNull();
+  expect(screen.getByText("new-fixture")).toBeDefined();
+});

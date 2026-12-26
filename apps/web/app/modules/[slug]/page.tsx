@@ -24,10 +24,11 @@ export default async function ModulePage({ params }: Props) {
         <div className="flex items-center justify-between"><span className="module-icon"><Icon size={24} /></span><span className="planned">{item.status}</span></div>
         <h2>Module boundary</h2>
         <dl className="facts">
-          <div><dt>Planned input</dt><dd>{item.input}</dd></div>
-          <div><dt>Planned output</dt><dd>{item.output}</dd></div>
+          <div><dt>Input</dt><dd>{item.input}</dd></div>
+          <div><dt>Output</dt><dd>{item.output}</dd></div>
           <div><dt>Python package</dt><dd><code>sada.modules.{item.directory}</code></dd></div>
         </dl>
+        <Link href="/audio" className="text-link">Open audio analysis</Link>
       </section>}
     </>
   );

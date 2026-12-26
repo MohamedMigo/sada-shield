@@ -1,30 +1,86 @@
-# SADA Shield | AIE241 final discussion
+# SADA Shield
 
-**Start here** · [Four-part NLP script](nlp.py) · [Notebook](nlp.ipynb) · [Setup, data and expected outputs](README-NLP.md)
+## AIE241 · Arabic NLP final submission
 
-This branch contains the reproducible text demonstration, the FastAPI and Next.js baseline, and Phase 2A research notebooks. The later Windows voice assistant and private model files are outside this snapshot.
+A four-member university project on explainable Arabic fraud-language classification. Start with the [submission report and presentation guide](docs/aie241-submission.md). The [classroom walkthrough](README-NLP.md) and [notebook](nlp.ipynb) show the text pipeline. The application adds local Arabic speech recognition, independent experimental voice analysis and an opt-in classifier comparison.
 
-**Live demonstration.** Start the original application using the instructions below, with the [trained baseline](docs/phase-1a.md). Open [Fraud NLP](http://127.0.0.1:3000/modules/fraud-nlp), enter a new message, press **Analyze transcript** and choose **Keep result and compare**. Now enter a warning with the same words. Run `python nlp.py --site --interactive` to query that website model from the script.
+### Run with no private data
 
-For the self-contained classroom exercise use Python 3.11 in a fresh virtual environment:
+From the repository root in a Python 3.11 environment, run the following commands.
 
-```bash
+```sh
 python -m pip install -r requirements-nlp.txt
 python -m unittest -v test_nlp
-python nlp.py --interactive
+python nlp.py --details
+python demo.py
 ```
 
-To project the Arabic analysis in a browser, run `python demo.py` and open http://127.0.0.1:8765/. The built-in fictional example scores about 0.5916 for scam. For the ASLC-448 experiment follow [the full guide](README-NLP.md) and use `--aslc`. Do not compare scores from different fitted vocabularies directly.
+Open [the standalone text demo](http://127.0.0.1:8765/) and try fresh Arabic text. It fits a small model on fictional examples. See [sample output](course-example.txt) for the request and warning. In [nlp.ipynb](nlp.ipynb), set `USE_SAVED = False` for this public exercise. The website and saved-model workflow below use different data and produce different scores.
 
-## Original application and research
+### Present on the provisioned Windows laptop
 
-SADA Shield is a monorepo for an explainable Arabic voice fraud and synthetic speech detection platform. Phase 1A adds a locally trained Arabic transcript classifier to the dashboard. The API and SQLite health check work independently of model availability. Speech recognition and audio deepfake detection are reserved for later phases.
+Double-click **Start-Submission.cmd** once. Wait for the browser to open [NLP Explorer](http://127.0.0.1:3000/nlp). Choose **Request → Explore text**, inspect the actual weights and select **Compare CAMeLBERT-DA**. Try **Warning** with the same steps. Check both decisions against the meaning of the sentence. Use fictional or authorized redacted input only.
 
-To reproduce the model and held-out evaluation, follow the [Phase 1A training guide](docs/phase-1a.md). After training, open **Detection modules → Fraud NLP** to submit a transcript.
+The launcher starts one loopback API and one Next.js application. It checks the original assets, rebuilds missing or older web output and warms the available local workers. Idle workers unload and can restart on demand. Use `Stop-Demo.ps1` to end this checkout’s session. Use `Restart-Demo.ps1 -Rebuild` after configuration changes. If the web stack is unavailable, run `.\.venv\Scripts\python demo.py --saved` from the root and open [the offline presentation](http://127.0.0.1:8765/).
+
+### Compare two messages
+
+At [Text analysis](http://127.0.0.1:3000/text) or [Fraud NLP](http://127.0.0.1:3000/modules/fraud-nlp) choose **Direct request → Analyze transcript → Keep result and compare → Quoted warning → Analyze transcript**. Both results come from the same website classifier. Compare the supporting terms and change in uncalibrated scam score. **Clear all** resets the two messages in the form. Clear History separately.
+
+For sparse-vector cosine and the word-context exercise, repeat with **Request → Explore text → Keep result and compare → Quoted warning → Explore text** in [NLP Explorer](http://127.0.0.1:3000/nlp). Expand **Text features**. The self-attention example uses three fixed teaching vectors and never changes the classification.
+
+From the project root with the Python environment active, run one of these commands. Press Enter on a blank line to exit either prompt.
+
+```powershell
+python nlp.py --details
+python nlp.py --interactive
+python nlp.py --site --interactive
+```
+
+The first two use the self-contained classroom exercise. The last command requires the running website. See [classroom setup](README-NLP.md) for the saved-model notebook, context trace and controlled comparison.
+
+### Public source and private resources
+
+- For a class exercise without private assets, see [the standalone requirements](requirements-nlp.txt) and [classroom instructions](README-NLP.md). This runs a small fictional in-memory exercise when explicitly invoked.
+- For the working application, use [API requirements](apps/api/requirements-dev.txt), Node dependencies pinned by `package-lock.json` and the local setup below. New checkouts have no trained models. The [asset checklist](docs/aie241-submission.md#model-configuration) explains which features need them.
+- The live application uses the saved ASLC baseline. Each decision is computed for the submitted message. Live audio authenticity and fraud language are separate outputs. The Advanced Demo replays only integrity-checked matching evidence. Results cannot verify caller identity or authorize transactions.
+- The [research notebooks](kaggle/README.md) are optional. Keep all private artifacts, API keys, raw recordings, workbook contents, local environment files and notebook outputs out of Git.
+
+## Previous work and evidence
+
+**[Phase 9 · Egyptian AI benchmark](docs/phase-9.md)** covers the unified Kaggle run, independent call collection, detector comparisons, validation-only fraud thresholds and the two assistant sizes. The Phase 8 application remains the live demo.
+
+**[Phase 8 · Egyptian intelligence and voice modes](docs/phase-8.md)** covers adaptive captions, hands-free Arabic guidance, separate fraud and voice evidence, browser timings, the private call review kit and research downloads awaiting approval.
+
+**[Microphone setup and troubleshooting](docs/microphone.md)** covers the local playback test, Windows mute detection, input selection, diagnostics and safe Start, Stop and Restart commands.
+
+**[Phase 7 · Local intelligence](docs/phase-7.md)** adds automatic Whisper Small GPU selection with CPU fallback, live experimental CAMeLBERT comparison and optional constrained Qwen follow-ups. Open [Live](http://127.0.0.1:3000/live) and warm up the local models first. Both voice detectors made significant errors in diagnostics. See [measured results](docs/evidence/phase-7.json) before interpreting scores.
+
+**[Phase 6 · Stronger local inference](docs/phase-6.md)** documents the verified Whisper Small CPU demo, private CAMeLBERT import, Arabic assistant checks and VISHGUARD measurements. The launcher selects installed Small for [Live](http://127.0.0.1:3000/live). Voice authenticity is experimental and has produced false alarms on human recordings.
+
+SADA Shield analyzes Arabic text and recordings with separate fraud language and voice authenticity results. Upload a WAV or MP3, play it back, correct the Arabic transcript, and reanalyze the text without repeating voice inference. Review the model evidence, revisit results in this tab and download a PDF.
+
+**[SADA Shield X · Live workspace](docs/phase-5.md)** adds opt-in Arabic microphone capture, incremental inference, a local rule-based assistant and a final session PDF. On the provisioned Windows machine, run `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Start-Demo.ps1 -Rebuild` once and open [Live](http://127.0.0.1:3000/live). Use only authorized speech. The CPU profile has demonstrated false alarms on human speech and ordinary conversations.
+
+**[Phase 4 demo and handoff](docs/phase-4.md)** covers the tested offline profile, opt-in private worker, verified Kaggle batch results, architecture diagrams, performance, privacy and release checklist. This is a supervised research MVP. The API and SQLite health check work independently of model availability.
+
+The [TF-IDF baseline](docs/phase-1a.md) remains the default. The [legacy CAMeLBERT experiment](docs/aslc-legacy-benchmark.md) is an optional comparison. The [Voice v2 diagnostic](docs/phase-4.md#voice-v2-diagnostic-closeout) admitted zero recordings, so custom XLS-R training is blocked.
+
+## Run the competition demo
+
+On the provisioned Windows machine, start from this repository root. Skip this command if the app is already running.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Start-Demo.ps1 -Rebuild
+```
+
+Open [Audio analysis](http://127.0.0.1:3000/audio) and choose **Advanced Demo → Load demo sample → Analyze recording**. Saved Kaggle results for Whisper Small, ArA-DF and CAMeLBERT require an exact matching input. TF-IDF runs live on every submitted revision. Editing the transcript clears mismatched comparisons. Select **Live Local** for on-device Whisper Tiny, AASIST-L and TF-IDF on new authorized audio. Press Ctrl+C to stop. Use `-CheckOnly` to verify the original data or omit `-Rebuild` to reuse an existing build.
+
+See [model cards and verified evidence](docs/model-cards.md) and the [presentation guide](docs/phase-4.md#start-the-tested-demonstration). A clean checkout excludes recordings, private results, model weights and the isolated CPU interpreter.
 
 ## Run locally
 
-For audio experiments, use the [Kaggle setup and evaluation guide](kaggle/README.md). The [Phase 2A report](docs/phase-2a.md) records the earlier local feasibility results.
+If the trusted Phase 2A CPU assets and original baseline already exist, follow the [offline launch commands](docs/phase-4.md#start-the-tested-demonstration). A fresh checkout starts with audio providers disabled. For audio experiments, use the [Kaggle setup and evaluation guide](kaggle/README.md). The [Phase 2A report](docs/phase-2a.md) records the earlier local feasibility results.
 
 Use Node.js 24 LTS with npm and Python 3.11. Start both processes from the repository root in separate terminals. The commands bind to your machine's loopback interface.
 
@@ -82,7 +138,7 @@ Open the [dashboard](http://127.0.0.1:3000). Visit the [health endpoint](http://
 | --- | --- | --- |
 | `SADA_DATABASE_PATH` | FastAPI | `data/sada.sqlite3`, relative to `apps/api`. An absolute path also works. The first health check opens the database and creates missing directories. |
 | `SADA_FRAUD_MODEL_PATH` | FastAPI and training CLI | `data/models/fraud-baseline.joblib`, relative to `apps/api`. Load only artifacts produced by the local trainer. Restart the API to pick up a replacement after a successful load. |
-| `SADA_API_ORIGIN` | Next.js server | `http://127.0.0.1:8000`. The browser calls same-origin health and fraud routes. Restart Next after editing this value in development. Set it before a production build. |
+| `SADA_API_ORIGIN` | Next.js server | `http://127.0.0.1:8000`. The browser calls same-origin health, fraud and audio routes. Restart Next after editing this value in development. Set it before a production build. |
 
 The defaults work without local env files. The API process environment takes precedence over its template-derived file.
 
@@ -111,3 +167,7 @@ Use short-lived branches and pull requests targeting `main`. GitHub Actions runs
 - [Project rules](AGENTS.md)
 - [Phase 0 report](docs/phase-0-report.md)
 - [Phase 2A measured Kaggle results](docs/phase-2a-closeout.md)
+- [Phase 2B evaluation, licensing and Kaggle setup](docs/phase-2b.md)
+- [Phase 2B source audit, recording kit and acquisition instructions](docs/phase-2b-acquisition.md)
+- [Phase 3B training data, human review and Kaggle execution](docs/phase-3b.md)
+- [Start the Egyptian Arabic review tool, inspect diversity and freeze independent evaluation](docs/phase-3b-review.md)

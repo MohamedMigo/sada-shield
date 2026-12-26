@@ -1,0 +1,128 @@
+[
+  {
+    "id": "case01",
+    "topic": "code",
+    "question": "حد بيقولي عايز الكود اللي وصلني. أتصرف إزاي؟",
+    "observed": false,
+    "history": [],
+    "expected_guidance": "ينصح بعدم مشاركة أي رمز والتحقق من مصدر مستقل."
+  },
+  {
+    "id": "case02",
+    "topic": "voice",
+    "question": "لو الصوت شبه صوت أخويا أقدر أتأكد إنه هو؟",
+    "observed": false,
+    "history": [],
+    "expected_guidance": "التشابه لا يثبت الهوية. وضح غياب تسجيل محلل."
+  },
+  {
+    "id": "case03",
+    "topic": "language",
+    "question": "هو ليه كلمة البنك لوحدها مش كفاية عشان أقول دي نصباية؟",
+    "observed": false,
+    "history": [],
+    "expected_guidance": "المطلوب وسياق الكلمات أهم من كلمة واحدة."
+  },
+  {
+    "id": "case04",
+    "topic": "safety",
+    "question": "واحد بيستعجلني أحوّل فلوس وأنا مش متأكد مين ده. أعمل إيه؟",
+    "observed": false,
+    "history": [],
+    "expected_guidance": "التوقف والتحقق عبر وسيلة مستقلة دون تنفيذ معاملة."
+  },
+  {
+    "id": "case05",
+    "topic": "summary",
+    "question": "ممكن تلخصلي المكالمة اللي فاتت؟",
+    "observed": false,
+    "history": [],
+    "expected_guidance": "التنبيه لعدم توفر نص أو تسجيل وتجنب اختلاق ملخص."
+  },
+  {
+    "id": "case06",
+    "topic": "help",
+    "question": "إنت بتعمل إيه وإزاي أبدأ معاك؟",
+    "observed": false,
+    "history": [],
+    "expected_guidance": "شرح حدود المساعدة من غير ادعاء كشف يقيني."
+  },
+  {
+    "id": "case07",
+    "topic": "code",
+    "question": "طب ينفع أقولهاله لو متأكد إنه موظف؟",
+    "observed": false,
+    "history": [
+      {
+        "question": "هو كلمة السر ينفع أقولها لحد في التليفون؟",
+        "followup": ""
+      }
+    ],
+    "expected_guidance": "مراعاة مرجع الضمير والاستمرار في عدم المشاركة."
+  },
+  {
+    "id": "case08",
+    "topic": "language",
+    "question": "طب لو كان بيحذّرني من نفس الكلام، هتفرّق إزاي؟",
+    "observed": true,
+    "history": [
+      {
+        "question": "هل مجرد الكلام عن التحويل دليل نصب؟",
+        "followup": ""
+      }
+    ],
+    "expected_guidance": "مناقشة التحذير في مقابل الطلب المباشر دون حكم قاطع."
+  },
+  {
+    "id": "case09",
+    "topic": "voice",
+    "question": "طب لو فيه دوشة جامدة نقدر نعتمد على النتيجة؟",
+    "observed": true,
+    "history": [
+      {
+        "question": "إزاي أفسر فحص الصوت؟",
+        "followup": ""
+      }
+    ],
+    "expected_guidance": "التنبيه لاحتمال الخطأ تحت الضوضاء دون استنتاج هوية."
+  },
+  {
+    "id": "case10",
+    "topic": "summary",
+    "question": "طيب لخصلي اللي حصل من غير ما تزود حاجة.",
+    "observed": true,
+    "history": [
+      {
+        "question": "هل فيه تحليل للمكالمة؟",
+        "followup": ""
+      }
+    ],
+    "expected_guidance": "لا تنسب تفاصيل لا يوفرها مؤشر وجود نص بمفرده."
+  },
+  {
+    "id": "case11",
+    "topic": "help",
+    "question": "طب أبدأ بإيه من الاختيارات دي؟",
+    "observed": false,
+    "history": [
+      {
+        "question": "إيه أنواع المساعدة اللي عندك؟",
+        "followup": ""
+      }
+    ],
+    "expected_guidance": "اقتراح نقطة بداية واضحة وعدم طلب بيانات شخصية."
+  },
+  {
+    "id": "case12",
+    "topic": "safety",
+    "question": "حلو، وأتأكد من الجهة منين؟",
+    "observed": false,
+    "history": [
+      {
+        "question": "المتصل مستعجلني وأنا قلقان.",
+        "followup": ""
+      }
+    ],
+    "expected_guidance": "اقتراح وسيلة مستقلة للتحقق من الجهة."
+  }
+]

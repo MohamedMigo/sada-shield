@@ -1,0 +1,206 @@
+{
+  "archive_sha256": "11ee22d2ea06dcbda745dca133bf6cc2f0bfb856ec5aaf93f70c94e2f8b5d9b7",
+  "source_sha256": "f19450ee36f780ad65269b3ebd98dbf981892a0bb0eb0d6776b93d8be24966ab",
+  "receipt": "935c304562beb17940501aa843dab68fd5246db81a290fef778ca554b180180d",
+  "stage_key": "64bf55f38ab883c992d68aebe685167863d8cd5e668cb1c11c7dcc97a400c087",
+  "receipt_file_sha256": "4f31cc0cd48ac18d78cff2f9490f931905f66c13237a2314552168d6de1b3f6c",
+  "prior_receipt": "4cd9ebc7aad1decb7d579f9660d127ed951b1ac0db60f3629d275fe08011bde1",
+  "controls_archive_sha256": "e7b81662be588e0e82fe9fffc40ecdeb7c09fd3862da70f8b75091455564feec",
+  "metadata_payloads": 6,
+  "receipt_recording_hashes_verified": 192,
+  "local_waveforms_rechecked": 64,
+  "local_codecs": [
+    {
+      "split": "test",
+      "label": "bonafide",
+      "container": "WAV",
+      "codec": "PCM_16",
+      "rate": 16000,
+      "count": 16
+    },
+    {
+      "split": "test",
+      "label": "spoof",
+      "container": "WAV",
+      "codec": "PCM_16",
+      "rate": 16000,
+      "count": 16
+    },
+    {
+      "split": "validation",
+      "label": "bonafide",
+      "container": "WAV",
+      "codec": "PCM_16",
+      "rate": 16000,
+      "count": 16
+    },
+    {
+      "split": "validation",
+      "label": "spoof",
+      "container": "WAV",
+      "codec": "PCM_16",
+      "rate": 16000,
+      "count": 16
+    }
+  ],
+  "historical_registry_rows": 996,
+  "unresolved_grants": 35,
+  "original": {
+    "screened": 192,
+    "pending_review": 192,
+    "admitted": 0,
+    "review_sha256": "8da9dd26305d266d592287a4eda6f7f66ac78cb4308a983142377c288bc701de",
+    "flags": {
+      "duration": 20
+    },
+    "technical_exceptions": 20,
+    "sample_rates": {
+      "16000": 128,
+      "24000": 64
+    },
+    "labels": {
+      "bonafide": 96,
+      "spoof": 96
+    }
+  },
+  "technical_pass": 172,
+  "excluded_pairs": 17,
+  "clean_pairs": 79,
+  "full_window_pairs": 51,
+  "partitions": {
+    "train": {
+      "pairs": 64,
+      "clean_pairs": 60,
+      "dispositions": {
+        "short_control_only": 9,
+        "full_window_candidate": 51,
+        "exclude_pair": 4
+      },
+      "shorter_spoof_in_clean_pairs": 60,
+      "clean_human_speakers": 1,
+      "clean_generators": {
+        "google-standard": 30,
+        "google-wavenet": 30
+      },
+      "classes": {
+        "bonafide": {
+          "rows": 64,
+          "flagged": 4,
+          "median_seconds": 8.339437,
+          "median_quiet_fraction": 0.052716,
+          "sample_rates": {
+            "16000": 64
+          }
+        },
+        "spoof": {
+          "rows": 64,
+          "flagged": 0,
+          "median_seconds": 6.857271,
+          "median_quiet_fraction": 0.112105,
+          "sample_rates": {
+            "24000": 64
+          }
+        }
+      }
+    },
+    "validation": {
+      "pairs": 16,
+      "clean_pairs": 15,
+      "dispositions": {
+        "short_control_only": 15,
+        "exclude_pair": 1
+      },
+      "shorter_spoof_in_clean_pairs": 12,
+      "clean_human_speakers": 2,
+      "clean_generators": {
+        "espeak-ng": 15
+      },
+      "classes": {
+        "bonafide": {
+          "rows": 16,
+          "flagged": 0,
+          "median_seconds": 1.612032,
+          "median_quiet_fraction": 0.255435,
+          "sample_rates": {
+            "16000": 16
+          }
+        },
+        "spoof": {
+          "rows": 16,
+          "flagged": 1,
+          "median_seconds": 1.557625,
+          "median_quiet_fraction": 0.097873,
+          "sample_rates": {
+            "16000": 16
+          }
+        }
+      }
+    },
+    "test": {
+      "pairs": 16,
+      "clean_pairs": 4,
+      "dispositions": {
+        "short_control_only": 4,
+        "exclude_pair": 12
+      },
+      "shorter_spoof_in_clean_pairs": 4,
+      "clean_human_speakers": 2,
+      "clean_generators": {
+        "mbrola": 4
+      },
+      "classes": {
+        "bonafide": {
+          "rows": 16,
+          "flagged": 3,
+          "median_seconds": 1.169375,
+          "median_quiet_fraction": 0.307072,
+          "sample_rates": {
+            "16000": 16
+          }
+        },
+        "spoof": {
+          "rows": 16,
+          "flagged": 12,
+          "median_seconds": 0.886813,
+          "median_quiet_fraction": 0.258418,
+          "sample_rates": {
+            "16000": 16
+          }
+        }
+      }
+    }
+  },
+  "exceptions": [
+    {
+      "split": "test",
+      "label": "bonafide",
+      "source": "recorded",
+      "duration": "short",
+      "count": 3
+    },
+    {
+      "split": "test",
+      "label": "spoof",
+      "source": "mbrola",
+      "duration": "short",
+      "count": 12
+    },
+    {
+      "split": "train",
+      "label": "bonafide",
+      "source": "recorded",
+      "duration": "long",
+      "count": 4
+    },
+    {
+      "split": "validation",
+      "label": "spoof",
+      "source": "espeak-ng",
+      "duration": "short",
+      "count": 1
+    }
+  ],
+  "training": "NO-GO",
+  "operator_note": "The hosted run restricted discovery to the current source dataset.",
+  "private_packet_sha256": "e5377c85e5778985baf9fcc2d8e8b875fa1d99b200fc737c60148ca4076c172f"
+}

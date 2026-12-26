@@ -1,0 +1,22 @@
+{
+  "revision": "98ade23b24851329f0a528dac4edc0f453f71121",
+  "inspected_rows": 1669,
+  "matched_three_way_scripts": 375,
+  "selected_pairs": 64,
+  "selected_tracks": {
+    "male_asc": 64,
+    "ar-XA-Standard-A": 32,
+    "ar-XA-Wavenet-B": 32
+  },
+  "selection_sha256": "ffc353f4a0f859a549611961ed74e195c307ff3e0b7c00da27d7d7d1e597effd",
+  "admitted": 0,
+  "ranges_bytes": 445273,
+  "source": {
+    "license": "CC BY 4.0",
+    "rights_ref": "https://huggingface.co/datasets/MBZUAI/ArVoice/blob/98ade23b24851329f0a528dac4edc0f453f71121/README.md",
+    "attribution": "Toyin, Marew, Alblooshi, Magdy and Aldarmaki, ArVoice, Interspeech 2025. https://www.isca-archive.org/interspeech_2025/toyin25_interspeech.html. Nawar Halabi, Arabic Speech Corpus, https://en.arabicspeechcorpus.com/ (CC BY 4.0).",
+    "revision": "98ade23b24851329f0a528dac4edc0f453f71121",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "provenance": "ArVoice public ASC and stock TTS, matched by filename and transcript. Selected original tracks only. No professional DUA recordings."
+  }
+}

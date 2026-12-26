@@ -1,0 +1,62 @@
+{
+  "original_commons_files": 32,
+  "commons_bytes": 4490624,
+  "licenses": {
+    "CC0": 16,
+    "CC BY 4.0": 16
+  },
+  "recordings_by_split": {
+    "validation": {
+      "speakers": 2,
+      "sources": {
+        "arz": 8,
+        "ar-stock": 16,
+        "ara": 8
+      },
+      "engines": {
+        "espeak-ng": 16
+      },
+      "technical_flags": {
+        "duration": 1
+      }
+    },
+    "test": {
+      "speakers": 2,
+      "sources": {
+        "arz": 16,
+        "ar-stock": 16
+      },
+      "engines": {
+        "mbrola": 16
+      },
+      "technical_flags": {
+        "duration": 15
+      }
+    }
+  },
+  "screen": {
+    "screened": 64,
+    "flags": {
+      "duration": 16
+    },
+    "technical_exceptions": 16,
+    "pending_review": 64,
+    "admitted": 0,
+    "labels": {
+      "bonafide": 32,
+      "spoof": 32
+    },
+    "sample_rates": {
+      "16000": 64
+    },
+    "review_sha256": "5ea686136da47dc9f9c16b06fd9b447ec220d61a67eff929a95a6acbaf668166"
+  },
+  "manifest_sha256": "5ea686136da47dc9f9c16b06fd9b447ec220d61a67eff929a95a6acbaf668166",
+  "controls_zip_sha256": "e7b81662be588e0e82fe9fffc40ecdeb7c09fd3862da70f8b75091455564feec",
+  "exact_checks": {
+    "scripts": 96,
+    "recording_hashes": 192,
+    "registered_exclusions": 996,
+    "normalized_script_intersection": 0
+  }
+}

@@ -148,7 +148,8 @@ class WorkflowTests(unittest.TestCase):
     def test_checked_in_notebooks_run_in_preview(self):
         notebooks = sorted(bundle.HERE.glob("*.ipynb"))
         self.assertEqual({p.stem for p in notebooks}, {"01_whisper_benchmark", "02_arabic_deepfake",
-                                                       "03_audio_evaluation", "SADA_Shield_All_in_One_Kaggle"})
+                                                       "03_audio_evaluation", "SADA_Shield_All_in_One_Kaggle",
+                                                       "Phase_2B_Egyptian_Audio_Evaluation", "SADA_Shield_Model_Training"})
         for notebook in notebooks:
             document = json.loads(notebook.read_text(encoding="utf-8"))
             self.assertEqual(document["nbformat"], 4)
@@ -397,6 +398,30 @@ class UnifiedNotebookTests(unittest.TestCase):
         self.assertTrue(all(c[0] == str(worker) for c in events[1:-1]))
         seeds = [c for c in events[1:-1] if "https://pypi.org/simple" in c]
         self.assertEqual([c[-1] for c in seeds], ["pip==25.3", "typing-extensions==4.15.0"])
+
+    def test_standalone_install_uses_verified_bootstrap_on_fresh_worker(self):
+        standalone = json.loads((bundle.HERE / "02_arabic_deepfake.ipynb").read_bytes())
+        cells = {c["id"]: "".join(c["source"]) for c in standalone["cells"]}
+        measured = json.loads((bundle.HERE / "SADA_Shield_All_in_One_Kaggle.ipynb").read_bytes())
+        setup = next("".join(c["source"]) for c in measured["cells"] if "def seed_detector_pip" in "".join(c["source"]))
+        self.assertEqual(cells["verified-worker"], setup.split("def producer(")[0].rstrip())
+        scope = dict(source_path=lambda: self.workspace, TASK="aradf", subprocess=subprocess)
+        exec(cells["verified-worker"], scope)
+        resources = dict(worker_python="3.10.19", gpu="fixture", scratch_free_bytes=1)
+        events = []
+        python = self.workspace / "fresh-venv" / "bin" / "python"
+        def invoke(args, **kw):
+            self.assertEqual(args[0], str(python))
+            events.append(args)
+            return SimpleNamespace(returncode=int(kw.get("capture_output", False)))
+        with patch.object(runtime, "prepare_aradf_worker"), patch.object(runtime, "session_resources", return_value=resources), \
+                patch.object(runtime, "environment", return_value=(python, {})), patch("subprocess.run", side_effect=invoke), \
+                patch.object(runtime, "install", side_effect=lambda *_: events.append("cuda-install")), patch("builtins.print"):
+            exec(cells["install"].replace("INSTALL_PACKAGES = False", "INSTALL_PACKAGES = True"), scope)
+        self.assertIn("ensurepip", events[1])
+        self.assertEqual([a[-1] for a in events if "https://pypi.org/simple" in a],
+                         ["pip==25.3", "typing-extensions==4.15.0"])
+        self.assertEqual(events[-1], "cuda-install")
 
     def test_resume_after_interruption_and_rebuild_final_report(self):
         calls = []

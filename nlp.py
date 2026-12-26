@@ -1,5 +1,5 @@
 """SADA Shield | AIE241 | Run: python nlp.py --interactive
-Use --aslc in the project root for the verified workbook and original split.
+Use --aslc to fit on the workbook or --saved to verify the original pipeline.
 Use --details to inspect context, or --site to query the local website.
 """
 import argparse
@@ -230,7 +230,7 @@ def compare(train, test):
 
 def site_result(text):
     """Ask the same local endpoint as the browser and report any failure."""
-    from http.client import HTTPConnection
+    from http.client import HTTPConnection, HTTPException
     conn = HTTPConnection("127.0.0.1", 3000, timeout=15)
     try:
         conn.request("POST", "/api/v1/fraud/predict", json.dumps({"text": text}),
@@ -242,10 +242,12 @@ def site_result(text):
         score = data["scam_probability"]
         if (data["label"] not in LABELS or type(score) not in (float, int)
                 or not 0 <= score <= 1 or not isinstance(data["model_id"], str)
-                or not isinstance(data["supporting_terms"], list)):
+                or not data["model_id"].strip() or not isinstance(data["supporting_terms"], list)
+                or len(data["supporting_terms"]) > 5
+                or not all(isinstance(t, str) for t in data["supporting_terms"])):
             raise ValueError("Unexpected response")
         return {k: data[k] for k in ("label", "scam_probability", "model_id", "supporting_terms")}
-    except (OSError, ValueError, TypeError, KeyError):
+    except (OSError, HTTPException, ValueError, TypeError, KeyError):
         return {"message": "No valid result from SADA on port 3000. Start the original app."}
     finally:
         conn.close()
@@ -266,25 +268,30 @@ def context_trace(model, text, other):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--aslc", action="store_true", help="Use project ASLC workbook")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--saved", action="store_true", help="Verify the original saved pipeline without fitting")
+    mode.add_argument("--aslc", action="store_true", help="Use project ASLC workbook")
     parser.add_argument("--interactive", action="store_true", help="Accept new Arabic text")
     parser.add_argument("--text", default=EXAMPLE)
-    parser.add_argument("--site", action="store_true", help="Use SADA on port 3000")
+    mode.add_argument("--site", action="store_true", help="Use SADA on port 3000")
     parser.add_argument("--details", "--course", action="store_true", help="Inspect context and similarity")
     parser.add_argument("--other", default=TEST[12][0], help="Comparison sentence for --details")
     args = parser.parse_args()
     if args.details and (args.site or args.aslc):
-        parser.error("Use --details on its own with the built-in examples.")
-    if args.site and args.aslc:
-        parser.error("Choose --site for the running model or --aslc for workbook retraining.")
+        parser.error("Use --details alone or with --saved.")
     if args.site:
         print("LIVE | SADA website | 127.0.0.1:3000 | no fallback predictions")
         predict = site_result
     else:
-        print("ASLC-448 v5" if args.aslc else "Classroom diagnostic | fictional | 32 train, 16 test")
-        train, test = load_data(args.aslc)
-        check_split(train, test)
-        model = compare(train, test)
+        if args.saved:
+            from verify_nlp import verify
+            model = verify()
+        else:
+            print("ASLC-448 v5" if args.aslc else "Classroom diagnostic | fictional | 32 train, 16 test")
+            train, test = load_data(args.aslc)
+            check_split(train, test)
+            model = compare(train, test)
+
         def predict(text):
             if args.details:
                 return context_trace(model, text, args.other)

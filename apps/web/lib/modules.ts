@@ -4,7 +4,7 @@ export const modules = [
   {
     slug: "speech-recognition",
     name: "Speech recognition",
-    status: "Not integrated",
+    status: "Configurable provider",
     kind: "Speech to text",
     description: "Transcribe Arabic speech into text for language analysis.",
     input: "Arabic speech audio",
@@ -28,7 +28,7 @@ export const modules = [
   {
     slug: "audio-deepfake",
     name: "Audio deepfake",
-    status: "Not integrated",
+    status: "Configurable provider",
     kind: "Audio forensics",
     description: "Examine acoustic evidence for signs of synthetic speech.",
     input: "Speech audio",

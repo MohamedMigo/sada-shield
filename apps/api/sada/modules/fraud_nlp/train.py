@@ -17,14 +17,21 @@ def evaluate(pipeline, rows: list[Example]) -> dict:
     vectors = pipeline["tfidf"].transform([row.text for row in rows])
     supported = vectors.getnnz(axis=1) > 0
     truth = [row.label for row, keep in zip(rows, supported) if keep]
-    predicted = pipeline["lr"].predict(vectors[supported]) if truth else []
+    # If every row was out of vocabulary, no classification metric is defined.
+    if not truth:
+        return {
+            "evaluated": 0, "abstained": len(rows),
+            "precision": None, "recall": None, "f1": None,
+            "confusion_matrix": [[0, 0], [0, 0]],
+        }
+    predicted = pipeline["lr"].predict(vectors[supported])
     precision, recall, f1, _ = precision_recall_fscore_support(
         truth, predicted, average="binary", pos_label="scam", zero_division=0,
     )
     return {
         "evaluated": len(truth), "abstained": len(rows) - len(truth),
-        "precision": float(precision) if truth else None, "recall": float(recall) if truth else None,
-        "f1": float(f1) if truth else None,
+        "precision": float(precision), "recall": float(recall),
+        "f1": float(f1),
         "confusion_matrix": confusion_matrix(truth, predicted, labels=list(LABELS)).tolist(),
     }
 

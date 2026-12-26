@@ -7,3 +7,5 @@ numpy==1.26.4
 scipy==1.16.1
 joblib==1.5.2
 threadpoolctl==3.6.0
+av==15.1.0
+httpx==0.28.1
