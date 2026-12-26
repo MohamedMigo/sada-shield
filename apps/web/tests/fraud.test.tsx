@@ -35,3 +35,31 @@ it.each([
   expect((await screen.findByRole("alert")).textContent).toContain(message);
   expect(screen.queryByText("Model result")).toBeNull();
 });
+
+
+it("compares fresh API results and clears both on request", async () => {
+  const fetcher = vi.fn();
+  for (const [label, scam_probability] of [["scam", 0.81], ["not_scam", 0.21]] as const) {
+    fetcher.mockResolvedValueOnce(Response.json({
+      model_id: "test-only", label, scam_probability, supporting_terms: ["كود"],
+    }));
+  }
+  vi.stubGlobal("fetch", fetcher);
+  render(<FraudForm />);
+  const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+  click("Direct request");
+  expect(fetcher).not.toHaveBeenCalled();
+  click("Analyze transcript");
+  await screen.findByText("81.0%");
+  click("Keep result and compare");
+  expect(screen.queryByText("Model result")).toBeNull();
+  click("Quoted warning");
+  click("Analyze transcript");
+  expect(await screen.findByText("Label changed")).toBeDefined();
+  expect(screen.getByText(/percentage points/).textContent).toContain("-60.0");
+  expect(fetcher).toHaveBeenCalledTimes(2);
+  expect(JSON.parse(fetcher.mock.calls[1][1].body).text).toContain("اقفل المكالمة");
+  click("Clear all");
+  expect(screen.queryByText("Label changed")).toBeNull();
+  expect(screen.queryByLabelText("First result")).toBeNull();
+});

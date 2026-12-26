@@ -2,6 +2,19 @@
 
 Start at [nlp.py](nlp.py). Four # %% sections cover the full text path, from an Arabic transcript to evidence and evaluation. Run the text model independently of the microphone, GPU, remote services and web stack.
 
+## Present inside the original website
+
+For a running SADA installation with a trusted ASLC baseline, open [Fraud NLP](http://127.0.0.1:3000/modules/fraud-nlp). On a fresh clone, first follow the application setup in README.md and train the verified baseline per docs/phase-1a.md. Ask the examiner to enter a fictional Arabic message. Predict its label, click Analyze transcript, then Keep result and compare. Rephrase it as a warning, analyze again and discuss the score change in percentage points. The app compares results only when their model IDs match. Use Clear all before handing the keyboard to the next person.
+
+Run `python nlp.py --site --interactive` to send the same Arabic text to the existing Next.js proxy on port 3000. This returns the website model ID, label, score and supporting terms. No student exercise model is substituted on an error. The separate 32-example classroom exercise below exposes intermediate values. For the project training split use `--aslc` on the full checkout.
+
+### Four code sections
+
+1. Lectures 1–2. Intent, regex cleanup, normalization, preserving negation and preventing overlap.
+2. Lectures 2–3. Tokenization, raw word counts, adjacent pairs and sublinear TF-IDF. Only TF-IDF enters the classifier. The trace also lists unseen words.
+3. Sparse feature weights, logit, sigmoid and the decision boundary. Contrast with learned contextual representations. The linear classifier does not use attention.
+4. Fixed-split comparison, confusion matrix, scam precision and recall, macro F1 and the website client. Explain both false positives.
+
 ## Clean setup
 
 Use Python 3.11 and start from the folder containing this guide. If the project virtual environment already has the API development requirements, use its interpreter directly.

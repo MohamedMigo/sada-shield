@@ -42,6 +42,24 @@ class PipelineTests(unittest.TestCase):
             matrix = nlp.confusion_matrix(y,m.predict(texts),labels=nlp.LABELS)
             self.assertEqual(matrix.tolist(), [[6,2],[0,8]])
 
+    def test_teaching_trace(self):
+        from math import exp
+        r = nlp.explain(self.models[1], nlp.EXAMPLE)
+        self.assertEqual(r["word_counts"]["كود"], 1)
+        self.assertEqual(len(r["adjacent_pairs"]), 3)
+        self.assertEqual(r["unseen_words"], [])
+        self.assertAlmostEqual(1/(1+exp(-r["logit"])), r["scam_score"], places=5)
+        self.assertIn("بلغت", nlp.explain(self.models[1], nlp.TEST[13][0])["unseen_words"])
+
+    def test_website_unavailable_never_falls_back(self):
+        from unittest.mock import patch
+        with patch("http.client.HTTPConnection") as conn:
+            conn.return_value.request.side_effect = ConnectionRefusedError()
+            response = nlp.site_result(nlp.EXAMPLE)
+            self.assertNotIn("label", response)
+            self.assertIn("3000", response["message"])
+            conn.return_value.close.assert_called_once()
+
     def test_local_view(self):
         with demo.HTTPServer(("127.0.0.1",0),demo.LocalView) as server:
             server.models, server.dataset = self.models, b"test data"

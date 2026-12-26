@@ -1,6 +1,6 @@
 """SADA Shield | AIE241 | Run: python nlp.py --interactive
 Use --aslc in the project root for the verified workbook and original split.
-Default = small authored classroom experiment. No downloads or model writes.
+Default = classroom exercise. --site calls the existing local website. No downloads.
 """
 import argparse
 import json
@@ -18,7 +18,7 @@ LABELS = ["not_scam", "scam"]  # matrix order and predict_proba columns
 EXAMPLE = "المتصل: ابعتلي كُود التحقّق دلوقتي!"
 ROOT = Path(__file__).resolve().parent
 
-# %% 1. DATA + NORMALIZATION | إيه اللي بندخله للموديل وإيه اللي بنشيله؟
+# %% 1. LECTURES 1–2 | DATA + REGEX NORMALIZATION | إيه اللي بندخله للموديل وإيه اللي بنشيله؟
 # Fictional, AI-authored examples. Never treat this as field evaluation.
 # Positive = an active deceptive or sensitive request. A warning is negative.
 TRAIN = [
@@ -76,7 +76,7 @@ TEST = [
 ]
 
 
-def normalize(text):
+def normalize(text):  # Keep dialect and negation. Stemming could remove meaningful endings.
     text = unicodedata.normalize("NFKC", text).casefold()
     text = re.sub(r"[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed]", "", text)
     text = text.translate(str.maketrans({"أ":"ا", "إ":"ا", "آ":"ا", "ٱ":"ا",
@@ -113,24 +113,29 @@ def check_split(train, test):
     print("Train:", len(train), " Test:", len(test), " Normalized overlaps: 0")
 
 
-# %% 2. REPRESENTATION | بنحوّل الكلام لأرقام إزاي؟
+# %% 2. LECTURES 2–3 | TOKENS, BAG OF WORDS, N-GRAMS & TF-IDF | بنحوّل الكلام لأرقام إزاي؟
 def vectorizer(max_n):
     return TfidfVectorizer(preprocessor=normalize, token_pattern=r"(?u)\b\w+\b",
                            ngram_range=(1, max_n), sublinear_tf=True)
 
 
 def describe(vectorizer, text, vector):
-    # Each nonzero column corresponds to a known unigram or bigram.
+    from collections import Counter  # raw counts for teaching, not classifier inputs
     tokens = vectorizer.build_tokenizer()(normalize(text))
     names = vectorizer.get_feature_names_out()
     features = {str(names[i]): round(float(x), 5)
                 for i, x in zip(vector.indices, vector.data)}
     return dict(raw=text, clean=normalize(text), tokens=tokens,
-                shape=list(vector.shape), nonzero=vector.nnz, tfidf=features)
+                shape=list(vector.shape), nonzero=vector.nnz, tfidf=features,
+                word_counts=dict(Counter(tokens)),
+                adjacent_pairs=[" ".join(pair) for pair in zip(tokens, tokens[1:])],
+                unseen_words=sorted(set(tokens) - vectorizer.vocabulary_.keys()))
 
 
-# %% 3. CLASSIFICATION | ليه الموديل اختار النتيجة دي؟
+# %% 3. CLASSIFICATION + INTERPRETATION | ليه الموديل اختار النتيجة دي؟
 def fit(train, max_n=2):
+    # Sparse TF-IDF has one coordinate per learned term. Unlike a Transformer
+    # encoder, it has no contextual hidden states or self-attention.
     model = Pipeline([
         ("tfidf", vectorizer(max_n)),
         ("lr", LogisticRegression(C=1.0, solver="liblinear", class_weight="balanced",
@@ -154,13 +159,15 @@ def explain(model, text):
     impacts = [(str(terms[i]), float(v * lr.coef_[0, i]))
                for i, v in zip(x.indices, x.data)]
     impacts.sort(key=lambda pair: -abs(pair[1]))
-    return dict(result, label=str(lr.predict(x)[0]),
+    # Each signed impact is x_i * w_i. Sigmoid(intercept + sum) gives the score.
+    logit = float(lr.intercept_[0]) + sum(delta for _, delta in impacts)
+    return dict(result, label=str(lr.predict(x)[0]), logit=round(logit, 6),
                 scam_score=round(float(lr.predict_proba(x)[0, 1]), 6),
                 intercept=round(float(lr.intercept_[0]), 6),
                 contributions={t: round(v, 6) for t, v in impacts[:8]})
 
 
-# %% 4. EVALUATION + LIVE INPUT | هنقارن بعدل ونعرض الأخطاء إزاي؟
+# %% 4. EVALUATION + THE REAL SITE | هنقارن بعدل ونعرض الأخطاء إزاي؟
 def compare(train, test):
     # Only max_n changes. Use the same supported rows and show coverage.
     models = [fit(train, n) for n in (1, 2)]
@@ -176,12 +183,38 @@ def compare(train, test):
               " accuracy:", round(accuracy_score(truth, predicted), 4),
               " macro F1:", round(f1_score(truth, predicted, labels=LABELS,
                                            average="macro", zero_division=0), 4))
+        tn, fp, fn, tp = nlp_counts = confusion_matrix(truth, predicted, labels=LABELS).ravel()
+        print("Scam precision:", round(tp / (tp+fp), 4) if tp+fp else "undefined")
+        print("Scam recall:", round(tp / (tp+fn), 4) if tp+fn else "undefined")
         print("Rows=true, columns=predicted", LABELS)
-        print(confusion_matrix(truth, predicted, labels=LABELS))
+        print(nlp_counts.reshape(2, 2))
         for text, expected, actual in zip(texts, truth, predicted):
             if expected != actual:
                 print("Error:", expected, "->", actual, "|", text)
     return models[1]  # pre-specified project architecture, no test selection
+
+
+def site_result(text):
+    """Use the same Next.js proxy as the browser. No automatic classroom fallback."""
+    from http.client import HTTPConnection
+    conn = HTTPConnection("127.0.0.1", 3000, timeout=15)
+    try:
+        conn.request("POST", "/api/v1/fraud/predict", json.dumps({"text": text}),
+                     {"Content-Type":"application/json"})
+        response = conn.getresponse()
+        if response.status != 200:
+            return {"status": response.status, "message": "No prediction. Check input and service."}
+        data = json.loads(response.read())
+        score = data["scam_probability"]
+        if (data["label"] not in LABELS or type(score) not in (float, int)
+                or not 0 <= score <= 1 or not isinstance(data["model_id"], str)
+                or not isinstance(data["supporting_terms"], list)):
+            raise ValueError("Unexpected response")
+        return {k: data[k] for k in ("label", "scam_probability", "model_id", "supporting_terms")}
+    except (OSError, ValueError, TypeError, KeyError):
+        return {"message": "No valid result from SADA on port 3000. Start the original app."}
+    finally:
+        conn.close()
 
 
 def main():
@@ -189,12 +222,21 @@ def main():
     parser.add_argument("--aslc", action="store_true", help="Use project ASLC workbook")
     parser.add_argument("--interactive", action="store_true", help="Accept new Arabic text")
     parser.add_argument("--text", default=EXAMPLE)
+    parser.add_argument("--site", action="store_true", help="Use SADA on port 3000")
     args = parser.parse_args()
-    print("ASLC-448 v5" if args.aslc else "Classroom diagnostic | fictional | 32 train, 16 test")
-    train, test = load_data(args.aslc)
-    check_split(train, test)
-    model = compare(train, test)
-    print(json.dumps(explain(model, args.text), ensure_ascii=False, indent=2))
+    if args.site and args.aslc:
+        parser.error("Choose --site for the running model or --aslc for workbook retraining.")
+    if args.site:
+        print("LIVE | SADA website | 127.0.0.1:3000 | no classroom predictions")
+        predict = site_result
+    else:
+        print("ASLC-448 v5" if args.aslc else "Classroom diagnostic | fictional | 32 train, 16 test")
+        train, test = load_data(args.aslc)
+        check_split(train, test)
+        model = compare(train, test)
+        def predict(text):
+            return explain(model, text)
+    print(json.dumps(predict(args.text), ensure_ascii=False, indent=2))
     while args.interactive:
         try:
             text = input("Arabic text (Enter to exit)> ").strip()
@@ -202,7 +244,7 @@ def main():
             break
         if not text:
             break
-        print(json.dumps(explain(model, text), ensure_ascii=False, indent=2))
+        print(json.dumps(predict(text), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

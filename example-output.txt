@@ -2,12 +2,16 @@ Classroom diagnostic | fictional | 32 train, 16 test
 Train: 32  Test: 16  Normalized overlaps: 0
 Common coverage: 16 / 16
 ngram_range: (1, 1)  accuracy: 0.875  macro F1: 0.873
+Scam precision: 0.8
+Scam recall: 1.0
 Rows=true, columns=predicted ['not_scam', 'scam']
 [[6 2]
  [0 8]]
 Error: not_scam -> scam | لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة
 Error: not_scam -> scam | أنا بلغت عن واحد طلب مني الرقم السري حالا
 ngram_range: (1, 2)  accuracy: 0.875  macro F1: 0.873
+Scam precision: 0.8
+Scam recall: 1.0
 Rows=true, columns=predicted ['not_scam', 'scam']
 [[6 2]
  [0 8]]
@@ -36,7 +40,20 @@ Error: not_scam -> scam | أنا بلغت عن واحد طلب مني الرقم
     "كود": 0.33126,
     "كود التحقق": 0.35686
   },
+  "word_counts": {
+    "ابعتلي": 1,
+    "كود": 1,
+    "التحقق": 1,
+    "دلوقتي": 1
+  },
+  "adjacent_pairs": [
+    "ابعتلي كود",
+    "كود التحقق",
+    "التحقق دلوقتي"
+  ],
+  "unseen_words": [],
   "label": "scam",
+  "logit": 0.37045,
   "scam_score": 0.591568,
   "intercept": -0.032102,
   "contributions": {

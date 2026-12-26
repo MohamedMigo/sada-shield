@@ -4,7 +4,9 @@
 
 This branch contains the reproducible text demonstration, the FastAPI and Next.js baseline, and Phase 2A research notebooks. The later Windows voice assistant and private model files are outside this snapshot.
 
-With Python 3.11 in a fresh virtual environment:
+**Live demonstration.** Start the original application using the instructions below, with the [trained baseline](docs/phase-1a.md). Open [Fraud NLP](http://127.0.0.1:3000/modules/fraud-nlp), enter a new message, press **Analyze transcript** and choose **Keep result and compare**. Now enter a warning with the same words. Run `python nlp.py --site --interactive` to query that website model from the script.
+
+For the self-contained classroom exercise use Python 3.11 in a fresh virtual environment:
 
 ```bash
 python -m pip install -r requirements-nlp.txt
