@@ -1,0 +1,40 @@
+import { AudioLines, Fingerprint, ScanText } from "lucide-react";
+
+export const modules = [
+  {
+    slug: "speech-recognition",
+    name: "Speech recognition",
+    status: "Configurable provider",
+    kind: "Speech to text",
+    description: "Transcribe Arabic speech into text for language analysis.",
+    input: "Arabic speech audio",
+    output: "Arabic transcript",
+    directory: "speech_recognition",
+    icon: AudioLines,
+    color: "violet",
+  },
+  {
+    slug: "fraud-nlp",
+    name: "Fraud NLP",
+    status: "Text baseline",
+    kind: "Language analysis",
+    description: "Classify an Arabic transcript and inspect the terms supporting the model’s decision.",
+    input: "Arabic transcript",
+    output: "Scam or non-scam label, scam probability and supporting terms",
+    directory: "fraud_nlp",
+    icon: ScanText,
+    color: "blue",
+  },
+  {
+    slug: "audio-deepfake",
+    name: "Audio deepfake",
+    status: "Configurable provider",
+    kind: "Audio forensics",
+    description: "Examine acoustic evidence for signs of synthetic speech.",
+    input: "Speech audio",
+    output: "Synthetic speech assessment with acoustic evidence",
+    directory: "audio_deepfake",
+    icon: Fingerprint,
+    color: "teal",
+  },
+] as const;

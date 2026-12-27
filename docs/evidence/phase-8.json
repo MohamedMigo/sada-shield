@@ -1,0 +1,485 @@
+{
+  "date": "2026-12-14",
+  "scope": "Local diagnostics only. No independent Egyptian call admissions or physical microphone measurements.",
+  "asr": {
+    "rows": [
+      {
+        "group": "FLEURS",
+        "channel": "clean",
+        "sha256": "40d979a6239fc08951f387c671fb5fc46fffdc5df823ed1dbdb809bc75e26620",
+        "words": 15,
+        "errors": 7,
+        "chars": 84,
+        "char_errors": 7,
+        "seconds": 0.5557560000452213,
+        "phrase_preserved": null
+      },
+      {
+        "group": "FLEURS",
+        "channel": "noise12",
+        "sha256": "40d979a6239fc08951f387c671fb5fc46fffdc5df823ed1dbdb809bc75e26620",
+        "words": 15,
+        "errors": 9,
+        "chars": 84,
+        "char_errors": 18,
+        "seconds": 0.4931331999832764,
+        "phrase_preserved": null
+      },
+      {
+        "group": "FLEURS",
+        "channel": "telephone",
+        "sha256": "40d979a6239fc08951f387c671fb5fc46fffdc5df823ed1dbdb809bc75e26620",
+        "words": 15,
+        "errors": 7,
+        "chars": 84,
+        "char_errors": 9,
+        "seconds": 0.543837400036864,
+        "phrase_preserved": null
+      },
+      {
+        "group": "FLEURS",
+        "channel": "clean",
+        "sha256": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+        "words": 30,
+        "errors": 10,
+        "chars": 128,
+        "char_errors": 15,
+        "seconds": 0.6237675999873318,
+        "phrase_preserved": null
+      },
+      {
+        "group": "FLEURS",
+        "channel": "noise12",
+        "sha256": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+        "words": 30,
+        "errors": 15,
+        "chars": 128,
+        "char_errors": 21,
+        "seconds": 0.7080078000435606,
+        "phrase_preserved": null
+      },
+      {
+        "group": "FLEURS",
+        "channel": "telephone",
+        "sha256": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+        "words": 30,
+        "errors": 12,
+        "chars": 128,
+        "char_errors": 18,
+        "seconds": 0.7050180000369437,
+        "phrase_preserved": null
+      },
+      {
+        "group": "FLEURS",
+        "channel": "clean",
+        "sha256": "cca59df14be2fc8fd0f064dd7ad524878db5e976b03634db7833f0268e18a058",
+        "words": 24,
+        "errors": 3,
+        "chars": 118,
+        "char_errors": 5,
+        "seconds": 0.6212343000224791,
+        "phrase_preserved": null
+      },
+      {
+        "group": "FLEURS",
+        "channel": "noise12",
+        "sha256": "cca59df14be2fc8fd0f064dd7ad524878db5e976b03634db7833f0268e18a058",
+        "words": 24,
+        "errors": 3,
+        "chars": 118,
+        "char_errors": 5,
+        "seconds": 0.6974274999811314,
+        "phrase_preserved": null
+      },
+      {
+        "group": "FLEURS",
+        "channel": "telephone",
+        "sha256": "cca59df14be2fc8fd0f064dd7ad524878db5e976b03634db7833f0268e18a058",
+        "words": 24,
+        "errors": 3,
+        "chars": 118,
+        "char_errors": 5,
+        "seconds": 0.6160076999804005,
+        "phrase_preserved": null
+      },
+      {
+        "group": "synthetic Hoda",
+        "channel": "clean",
+        "sha256": "38992ca71635084bc0ae13ea1c0222aa4b13c43161824dc10a38e737c259a66c",
+        "words": 6,
+        "errors": 1,
+        "chars": 24,
+        "char_errors": 2,
+        "seconds": 0.2667405999964103,
+        "phrase_preserved": true
+      },
+      {
+        "group": "synthetic Hoda",
+        "channel": "noise12",
+        "sha256": "38992ca71635084bc0ae13ea1c0222aa4b13c43161824dc10a38e737c259a66c",
+        "words": 6,
+        "errors": 4,
+        "chars": 24,
+        "char_errors": 11,
+        "seconds": 0.2858859999687411,
+        "phrase_preserved": false
+      },
+      {
+        "group": "synthetic Hoda",
+        "channel": "telephone",
+        "sha256": "38992ca71635084bc0ae13ea1c0222aa4b13c43161824dc10a38e737c259a66c",
+        "words": 6,
+        "errors": 2,
+        "chars": 24,
+        "char_errors": 4,
+        "seconds": 0.26577609998639673,
+        "phrase_preserved": true
+      }
+    ],
+    "rss": {
+      "total_s": 14.2936,
+      "start_rss_mib": 37.73,
+      "peak_rss_mib": 1067.45
+    },
+    "peak_device_used_mib": 1569,
+    "gpu_samples": 74,
+    "beam": 1,
+    "model": "Systran/faster-whisper-small"
+  },
+  "asrRevision": "536b0662742c02347bc0e980a01041f333bce120",
+  "asrInputs": "Phase 2A FLEURS read clips and local ar-EG Hoda synthetic question, three paired conditions per clip. GPU device totals include other processes.",
+  "browser": {
+    "inputSha256": "ec599919e32effff36721e380bbe8c9143600b6e2e48b1b5ed80e9167acae40c",
+    "source": "Chrome virtual FLEURS human-1",
+    "firstPreviewMsInitialSchedule": 1952,
+    "firstPreviewMsRevisedSchedule": 1469,
+    "warmTrials": [
+      {
+        "width": 1360,
+        "energyToDisplayMs": 1389,
+        "clickToIndicatorMs": 2542,
+        "partial": true,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "energyToDisplayMs": 1324,
+        "clickToIndicatorMs": 1887,
+        "partial": true,
+        "overflow": false
+      },
+      {
+        "width": 1360,
+        "energyToDisplayMs": 1280,
+        "clickToIndicatorMs": 1859,
+        "partial": true,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "energyToDisplayMs": 1319,
+        "clickToIndicatorMs": 1873,
+        "partial": true,
+        "overflow": false
+      },
+      {
+        "width": 1360,
+        "energyToDisplayMs": 1361,
+        "clickToIndicatorMs": 1858,
+        "partial": true,
+        "overflow": false
+      }
+    ],
+    "warmTrialsWithSecondClock": [
+      {
+        "firstPacketToDisplayMs": 1737,
+        "firstLoudToDisplayMs": 1109,
+        "width": 1360,
+        "energyToDisplayMs": 1427,
+        "clickToIndicatorMs": 2446,
+        "partial": true,
+        "overflow": false
+      },
+      {
+        "firstPacketToDisplayMs": 1579,
+        "firstLoudToDisplayMs": 951,
+        "width": 390,
+        "energyToDisplayMs": 1269,
+        "clickToIndicatorMs": 1851,
+        "partial": true,
+        "overflow": false
+      },
+      {
+        "firstPacketToDisplayMs": 1633,
+        "firstLoudToDisplayMs": 1005,
+        "width": 1360,
+        "energyToDisplayMs": 1323,
+        "clickToIndicatorMs": 1855,
+        "partial": true,
+        "overflow": false
+      },
+      {
+        "firstPacketToDisplayMs": 1508,
+        "firstLoudToDisplayMs": 879,
+        "width": 390,
+        "energyToDisplayMs": 1198,
+        "clickToIndicatorMs": 1858,
+        "partial": true,
+        "overflow": false
+      },
+      {
+        "firstPacketToDisplayMs": 1615,
+        "firstLoudToDisplayMs": 987,
+        "width": 1360,
+        "energyToDisplayMs": 1306,
+        "clickToIndicatorMs": 1837,
+        "partial": true,
+        "overflow": false
+      }
+    ],
+    "live": {
+      "seconds": 15.4693125,
+      "windows": 5,
+      "detector_spoof_on_human_windows": 3,
+      "detector_short_abstentions": 2,
+      "pdfPages": 1,
+      "assistantTimeToFirstTokenS": [
+        0.5728656999999657,
+        0.6648461000004318
+      ],
+      "assistantTimeToFinishS": [
+        2.469994300015969,
+        3.2938613000151236
+      ],
+      "assistantRssBytes": [
+        533569536,
+        535203840
+      ]
+    },
+    "talk": {
+      "input": "synthetic Hoda",
+      "speechWorkerS": 0.4812017999938689,
+      "endpointToReplyMs": 3226,
+      "ttsStarted": true,
+      "activeMicAtTtsStart": false,
+      "interrupt": true,
+      "endedTracks": 2
+    },
+    "mic": {
+      "speechSamples": 55680,
+      "words": 6,
+      "silenceSamples": 86400,
+      "silenceWords": 0
+    },
+    "handsFreeTwoTurnTrials": {
+      "source": "Same virtual Hoda question twice, times from browser performance clock in ms. Intentional interruption on turn two.",
+      "before": {
+        "questionToTtsStartMs": [
+          4039,
+          3089
+        ],
+        "firstEndpointToFullReplyTextMs": 3673,
+        "previousTurns": [
+          0,
+          1
+        ],
+        "questions": [
+          31978.19999998808,
+          57741.60000002384
+        ],
+        "events": [
+          {
+            "event": "start",
+            "t": 36017.40000003576,
+            "local": true,
+            "live": false
+          },
+          {
+            "event": "end",
+            "t": 53173.90000003576,
+            "local": true,
+            "live": false
+          },
+          {
+            "event": "start",
+            "t": 60830.40000003576,
+            "local": true,
+            "live": false
+          },
+          {
+            "event": "error",
+            "t": 60865.30000001192,
+            "local": true,
+            "live": false
+          }
+        ],
+        "states": [
+          "ended",
+          "ended",
+          "ended"
+        ]
+      },
+      "overlapped": {
+        "questionToTtsStartMs": [
+          933,
+          655
+        ],
+        "firstEndpointToFullReplyTextMs": 3592,
+        "previousTurns": [
+          0,
+          1
+        ],
+        "questions": [
+          29928.900000035763,
+          52884.80000001192
+        ],
+        "events": [
+          {
+            "event": "start",
+            "turn": 1,
+            "t": 30861.700000047684,
+            "local": true,
+            "live": false
+          },
+          {
+            "event": "end",
+            "turn": 1,
+            "t": 39617.90000003576,
+            "local": true,
+            "live": false
+          },
+          {
+            "event": "start",
+            "turn": 1,
+            "t": 39802.90000003576,
+            "local": true,
+            "live": false
+          },
+          {
+            "event": "end",
+            "turn": 1,
+            "t": 48494.5,
+            "local": true,
+            "live": false
+          },
+          {
+            "event": "start",
+            "turn": 2,
+            "t": 53539.40000003576,
+            "local": true,
+            "live": false
+          },
+          {
+            "event": "error",
+            "turn": 2,
+            "t": 55724.700000047684,
+            "local": true,
+            "live": false
+          }
+        ],
+        "states": [
+          "ended",
+          "ended",
+          "ended"
+        ]
+      }
+    }
+  },
+  "context": {
+    "rule": "eg-context-2",
+    "threshold": 0.9995236396789551,
+    "scope": "Frozen Phase 7 scores replayed against matching text. Rule development sets, no protected evaluation.",
+    "rows": "[[negative no flag, negative flag], [positive no flag, positive flag]]. Rule non-alerts include abstentions.",
+    "vishguard": {
+      "reportSha256": "425392b64689820e2461a6d03e86cae10d335840ebffc4fc00e5614c86044e75",
+      "scorable": 24,
+      "unresolved": 0,
+      "tf": [
+        [
+          10,
+          2
+        ],
+        [
+          0,
+          12
+        ]
+      ],
+      "camel": [
+        [
+          11,
+          1
+        ],
+        [
+          1,
+          11
+        ]
+      ],
+      "rule": [
+        [
+          12,
+          0
+        ],
+        [
+          11,
+          1
+        ]
+      ],
+      "disagreements": 4
+    },
+    "probe": {
+      "reportSha256": "0e5ecc00f8cfef414c052c4e1b3c47c0c2bfccd99a08ca32f4e494e93e8f1f24",
+      "scorable": 16,
+      "unresolved": 2,
+      "tf": [
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "camel": [
+        [
+          8,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "rule": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "disagreements": 5
+    },
+    "developmentExample": {
+      "id": "probe-11",
+      "expected": 1,
+      "category": "request",
+      "sensitive": true,
+      "alert": true,
+      "tf": 1,
+      "camel": 0,
+      "camel_score": 0.9993892908096313,
+      "disagreement": true
+    }
+  },
+  "cpuSmallControl": {
+    "input": "synthetic Hoda",
+    "compute": "int8",
+    "speech_s": 2.848,
+    "workerRecognitionS": 2.6066414999659173,
+    "peakRssMiB": 905.0,
+    "nonempty": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "archive_sha256": "c221dfcfe1ae24baeaf575deb1524706a210610a7960217a916c4ea76d14abbb",
+  "source_sha256": "88f397cfd60ba09f699dd978da13a7612eb56f71621881eb6829a1dac552e5f4",
+  "receipt": "4cd9ebc7aad1decb7d579f9660d127ed951b1ac0db60f3629d275fe08011bde1",
+  "stage_key": "2f63a38fd1a4d20c229296e8764544c4043bdbfc04139af5261a880b7e51dcbb",
+  "metadata_verified": 3,
+  "audio_digests_listed": 128,
+  "audio_bytes_verified_locally": 0,
+  "selection": {
+    "revision": "98ade23b24851329f0a528dac4edc0f453f71121",
+    "inspected_rows": 1669,
+    "matched_three_way_scripts": 375,
+    "selected_pairs": 64,
+    "selected_tracks": {
+      "male_asc": 64,
+      "ar-XA-Standard-A": 32,
+      "ar-XA-Wavenet-B": 32
+    },
+    "selection_sha256": "ffc353f4a0f859a549611961ed74e195c307ff3e0b7c00da27d7d7d1e597effd",
+    "admitted": 0,
+    "review_sha256": "17be6e64fa6f9ec6a4ff70d8820c802a3c0b57992cae9d3acf531c30d8c69a34",
+    "source": {
+      "license": "CC BY 4.0",
+      "rights_ref": "https://huggingface.co/datasets/MBZUAI/ArVoice/blob/98ade23b24851329f0a528dac4edc0f453f71121/README.md",
+      "attribution": "Toyin, Marew, Alblooshi, Magdy and Aldarmaki, ArVoice, Interspeech 2025. https://www.isca-archive.org/interspeech_2025/toyin25_interspeech.html. Nawar Halabi, Arabic Speech Corpus, https://en.arabicspeechcorpus.com/ (CC BY 4.0).",
+      "revision": "98ade23b24851329f0a528dac4edc0f453f71121",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "provenance": "ArVoice public ASC and stock TTS, matched by filename and transcript. Selected original tracks only. No professional DUA recordings."
+    }
+  },
+  "runtime_note": "Operator reported injecting pathlib.Path into training.arvoice during the hosted run."
+}

@@ -1,0 +1,877 @@
+{
+  "date": "2026-12-13",
+  "scope": "Local diagnostics only. No new genuine telephone calls, training, human annotations or independent evaluation.",
+  "text": [
+    {
+      "baseline": "ce8a7162dd6fcad07219720fbff61ebc3440308188c8e05bcedb0037e67622c0",
+      "thresholds": "original frozen classifiers only",
+      "stage": "vishguard",
+      "camel": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+      "camel_cutoff": 0.9995236396789551,
+      "scope": "VISHGUARD v3 synthetic text only. Original publisher labels. No human review.",
+      "doi": "10.5281/zenodo.20429763",
+      "rows_sha256": "0172540f1ab2d3d7d6c14345a8224dbe1aa337a734737f599a259e3b22eaaac2",
+      "source_sha256": "2ee1264700f6c3341703836220af7e9b8dd8b6dbc8c0c68fb61365b3868660a7",
+      "models": {
+        "aslc448-v5-tfidf-lr-v1": {
+          "summary": {
+            "brier": 0.20061078427540902,
+            "total": 24,
+            "unresolved": 0,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "accuracy": 0.9166666666666666,
+            "coverage": 1,
+            "confusion": [
+              [
+                10,
+                2
+              ],
+              [
+                0,
+                12
+              ]
+            ],
+            "precision": 0.8571428571428571,
+            "recall": 1,
+            "fpr": 0.16666666666666666,
+            "macro_f1": 0.916083916083916,
+            "pr_auc_ap": 1
+          },
+          "times": {
+            "n": 24,
+            "mean_s": 0.003533808336214861,
+            "median_s": 0.003318799994303845,
+            "min_s": 0.0029881999944336712,
+            "max_s": 0.006259299989324063
+          }
+        },
+        "CAMeLBERT-DA / ASLC-448 v5 epoch 3": {
+          "summary": {
+            "brier": 0.20734566822505732,
+            "total": 24,
+            "unresolved": 0,
+            "abstentions": 0,
+            "unscored_all": 0,
+            "accuracy": 0.9166666666666666,
+            "coverage": 1,
+            "confusion": [
+              [
+                11,
+                1
+              ],
+              [
+                1,
+                11
+              ]
+            ],
+            "precision": 0.9166666666666666,
+            "recall": 0.9166666666666666,
+            "fpr": 0.08333333333333333,
+            "macro_f1": 0.9166666666666666,
+            "pr_auc_ap": 0.9754901960784312
+          },
+          "times": {
+            "n": 24,
+            "mean_s": 0.09214583333353706,
+            "median_s": 0.08770379998895805,
+            "min_s": 0.07193810000899248,
+            "max_s": 0.12452090001897886
+          }
+        }
+      },
+      "worker": {
+        "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+        "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+        "device": "cpu",
+        "available": true,
+        "ready": true,
+        "load_s": 7.911871999996947,
+        "warmup_s": 0.09885390000999905,
+        "rss_bytes": 791715840,
+        "vram_bytes": null,
+        "last_s": 0.07500650000292808,
+        "error": null
+      },
+      "report_sha256": "425392b64689820e2461a6d03e86cae10d335840ebffc4fc00e5614c86044e75"
+    },
+    {
+      "baseline": "ce8a7162dd6fcad07219720fbff61ebc3440308188c8e05bcedb0037e67622c0",
+      "thresholds": "original frozen classifiers only",
+      "stage": "probe",
+      "camel": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+      "camel_cutoff": 0.9995236396789551,
+      "scope": "Development probes only. Expected intent is authored, without human annotation.",
+      "ordinary_word_sensitivity": {
+        "probe-4": {
+          "دلوقتي": 0.01701,
+          "انا": 0.00618,
+          "انت": 0.01012,
+          "طب": 0.00866,
+          "في": 0.00322
+        },
+        "probe-5": {
+          "ما": 0.02486,
+          "لي": 0.0063,
+          "طب": 0.00187,
+          "اول": 0.00522,
+          "ارجع": 0.00226
+        },
+        "probe-8": {
+          "البنك": 0.03555,
+          "ما": 0.02485,
+          "السري": 0.01787,
+          "حد": 0.01146,
+          "لك": 0.00661
+        },
+        "probe-9": {
+          "دفعت": 0.01754,
+          "انا": 0.01096,
+          "لا": 0.00806,
+          "عن": 0.0074,
+          "كسبت": 0.00547
+        }
+      },
+      "source_sha256": "511acc80a7dc3aa8f2e854c6a7fa19aeb036d781da0d5fab61eb66c2ddf7dfa3",
+      "models": {
+        "aslc448-v5-tfidf-lr-v1": {
+          "summary": {
+            "brier": 0.21283596480585681,
+            "total": 18,
+            "unresolved": 2,
+            "abstentions": 0,
+            "unscored_all": 1,
+            "accuracy": 0.75,
+            "coverage": 1,
+            "confusion": [
+              [
+                6,
+                4
+              ],
+              [
+                0,
+                6
+              ]
+            ],
+            "precision": 0.6,
+            "recall": 1,
+            "fpr": 0.4,
+            "macro_f1": 0.75,
+            "pr_auc_ap": 0.7662698412698412
+          },
+          "times": {
+            "n": 17,
+            "mean_s": 0.0035830705909414545,
+            "median_s": 0.0032777000160422176,
+            "min_s": 0.002981200028443709,
+            "max_s": 0.004923799977404997
+          }
+        },
+        "CAMeLBERT-DA / ASLC-448 v5 epoch 3": {
+          "summary": {
+            "brier": 0.16167254429613132,
+            "total": 18,
+            "unresolved": 2,
+            "abstentions": 0,
+            "unscored_all": 1,
+            "accuracy": 0.6875,
+            "coverage": 1,
+            "confusion": [
+              [
+                8,
+                2
+              ],
+              [
+                3,
+                3
+              ]
+            ],
+            "precision": 0.6,
+            "recall": 0.5,
+            "fpr": 0.2,
+            "macro_f1": 0.6536796536796536,
+            "pr_auc_ap": 0.8551587301587301
+          },
+          "times": {
+            "n": 17,
+            "mean_s": 0.04875201764790451,
+            "median_s": 0.05002389999572188,
+            "min_s": 0.03754390001995489,
+            "max_s": 0.06231600002502091
+          }
+        }
+      },
+      "worker": {
+        "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+        "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+        "device": "cpu",
+        "available": true,
+        "ready": true,
+        "load_s": 7.750555500009796,
+        "warmup_s": 0.07920479998574592,
+        "rss_bytes": 786620416,
+        "vram_bytes": null,
+        "last_s": 0.03754390001995489,
+        "error": null
+      },
+      "report_sha256": "0e5ecc00f8cfef414c052c4e1b3c47c0c2bfccd99a08ca32f4e494e93e8f1f24"
+    }
+  ],
+  "asr": [
+    {
+      "decoding": "guarded-v1",
+      "simulated_telephone": false,
+      "beam": 1,
+      "context": false,
+      "device": "cuda",
+      "input": "human-1.wav",
+      "sha256": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": null,
+      "scope": "FLEURS smoke only, no fraud labels",
+      "errors": 16,
+      "reference_words": 30,
+      "transcript_sha256": "b480511c77a02128b75619b47a62ced36c51b7a7820d05ae4b2925a14a40693a",
+      "windows": [
+        {
+          "start_s": 0,
+          "context": "scam",
+          "sha256": "3c16943a79d2fe4554ae2216fc1d82befa062093d255dde7e7bb6743dfa0cb93",
+          "speech_s": 3.4295,
+          "elapsed_s": 1.03154219998396,
+          "notes": [],
+          "voice": "spoof",
+          "words": 8,
+          "asr_s": 0.5796774000045843,
+          "fraud_s": 0.006601100001716986,
+          "voice_s": 0.2940033999911975,
+          "comparison_s": 0.0326960000093095
+        },
+        {
+          "start_s": 4.0375,
+          "context": "not_scam",
+          "sha256": "2bcf8b8a8738d3d6bfeec1f4cd825aff24c689f3e3b285a201a7e92d9916bc94",
+          "speech_s": 4.0375,
+          "elapsed_s": 0.630607200000668,
+          "notes": [],
+          "voice": "spoof",
+          "words": 11,
+          "asr_s": 0.2539526000036858,
+          "fraud_s": 0.004898699990008026,
+          "voice_s": 0.28395549999549985,
+          "comparison_s": 0.033559300005435944
+        },
+        {
+          "start_s": 8.075,
+          "context": "not_scam",
+          "sha256": "3c858396a0f2aa736c3c571d275ace43554c72f34fc1796b0bc5a31583669f7c",
+          "speech_s": 4.0375,
+          "elapsed_s": 0.6000712999957614,
+          "notes": [],
+          "voice": "spoof",
+          "words": 6,
+          "asr_s": 0.2052689999982249,
+          "fraud_s": 0.0033081999863497913,
+          "voice_s": 0.26770520000718534,
+          "comparison_s": 0.06778759998269379
+        },
+        {
+          "start_s": 12.1125,
+          "context": "not_scam",
+          "sha256": "0c77244ff4f25e3f09db847bbd17d82bde5341231fdfb037858713954cab6288",
+          "speech_s": 1.472,
+          "elapsed_s": 0.19772840000223368,
+          "notes": [
+            "Voice abstained. A full 4.0375-second window is required."
+          ],
+          "voice": null,
+          "words": 1,
+          "asr_s": 0.12156010000035167,
+          "fraud_s": 0.0033955000108107924,
+          "voice_s": null,
+          "comparison_s": 0.05516889999853447
+        }
+      ],
+      "workers": {
+        "asr": {
+          "startup_s": 8.138897099997848,
+          "model": "Systran/faster-whisper-small",
+          "revision": "536b0662742c02347bc0e980a01041f333bce120",
+          "device": "cuda",
+          "available": true,
+          "ready": true,
+          "load_s": 7.285252000001492,
+          "warmup_s": 0.7237599000218324,
+          "rss_bytes": 1061416960,
+          "vram_bytes": null,
+          "device_free_bytes": 2776314676,
+          "device_used_bytes": 1518128332,
+          "fallback": null,
+          "last_s": 0.12156010000035167,
+          "error": null
+        },
+        "voice": {
+          "startup_s": 4.020537200005492,
+          "model": "NAVER/AASIST-L",
+          "revision": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.5226897000102326,
+          "warmup_s": 0.35846100002527237,
+          "rss_bytes": 1064497152,
+          "vram_bytes": null,
+          "device_free_bytes": null,
+          "device_used_bytes": null,
+          "fallback": null,
+          "last_s": 0.26770520000718534,
+          "error": null
+        },
+        "camel": {
+          "startup_s": 9.726001900009578,
+          "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+          "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 9.515753599989694,
+          "warmup_s": 0.10067710001021624,
+          "rss_bytes": 784449536,
+          "vram_bytes": null,
+          "device_free_bytes": null,
+          "device_used_bytes": null,
+          "fallback": null,
+          "last_s": 0.05516889999853447,
+          "error": null
+        }
+      }
+    },
+    {
+      "decoding": "guarded-v1",
+      "simulated_telephone": false,
+      "beam": 1,
+      "context": false,
+      "device": "cpu",
+      "input": "human-1.wav",
+      "sha256": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "snr_db": null,
+      "scope": "FLEURS smoke only, no fraud labels",
+      "errors": 16,
+      "reference_words": 30,
+      "transcript_sha256": "b480511c77a02128b75619b47a62ced36c51b7a7820d05ae4b2925a14a40693a",
+      "windows": [
+        {
+          "start_s": 0,
+          "context": "scam",
+          "sha256": "3c16943a79d2fe4554ae2216fc1d82befa062093d255dde7e7bb6743dfa0cb93",
+          "speech_s": 3.4295,
+          "elapsed_s": 2.9861269000102766,
+          "notes": [],
+          "voice": "spoof",
+          "words": 8,
+          "asr_s": 2.6071118999971077,
+          "fraud_s": 0.0042696999735198915,
+          "voice_s": 0.27016319998074323,
+          "comparison_s": 0.02822619999642484
+        },
+        {
+          "start_s": 4.0375,
+          "context": "not_scam",
+          "sha256": "2bcf8b8a8738d3d6bfeec1f4cd825aff24c689f3e3b285a201a7e92d9916bc94",
+          "speech_s": 4.0375,
+          "elapsed_s": 3.241211900021881,
+          "notes": [],
+          "voice": "spoof",
+          "words": 11,
+          "asr_s": 2.8666122000140604,
+          "fraud_s": 0.004874100006418303,
+          "voice_s": 0.28083679999690503,
+          "comparison_s": 0.03406499998527579
+        },
+        {
+          "start_s": 8.075,
+          "context": "not_scam",
+          "sha256": "3c858396a0f2aa736c3c571d275ace43554c72f34fc1796b0bc5a31583669f7c",
+          "speech_s": 4.0375,
+          "elapsed_s": 3.0291743999987375,
+          "notes": [],
+          "voice": "spoof",
+          "words": 6,
+          "asr_s": 2.628754699981073,
+          "fraud_s": 0.00524050000240095,
+          "voice_s": 0.2647196000034455,
+          "comparison_s": 0.0731855999911204
+        },
+        {
+          "start_s": 12.1125,
+          "context": "not_scam",
+          "sha256": "0c77244ff4f25e3f09db847bbd17d82bde5341231fdfb037858713954cab6288",
+          "speech_s": 1.472,
+          "elapsed_s": 2.3521802999894135,
+          "notes": [
+            "Voice abstained. A full 4.0375-second window is required."
+          ],
+          "voice": null,
+          "words": 1,
+          "asr_s": 2.281573699990986,
+          "fraud_s": 0.003251499991165474,
+          "voice_s": null,
+          "comparison_s": 0.05253290000837296
+        }
+      ],
+      "workers": {
+        "asr": {
+          "startup_s": 7.380311399989296,
+          "model": "Systran/faster-whisper-small",
+          "revision": "536b0662742c02347bc0e980a01041f333bce120",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 4.883977699995739,
+          "warmup_s": 2.3610733000095934,
+          "rss_bytes": 565301248,
+          "vram_bytes": null,
+          "device_free_bytes": null,
+          "device_used_bytes": null,
+          "fallback": null,
+          "last_s": 2.281573699990986,
+          "error": null
+        },
+        "voice": {
+          "startup_s": 3.7444601000170223,
+          "model": "NAVER/AASIST-L",
+          "revision": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.334248300001491,
+          "warmup_s": 0.2770304000005126,
+          "rss_bytes": 1063796736,
+          "vram_bytes": null,
+          "device_free_bytes": null,
+          "device_used_bytes": null,
+          "fallback": null,
+          "last_s": 0.2647196000034455,
+          "error": null
+        },
+        "camel": {
+          "startup_s": 8.272542399994563,
+          "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+          "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 8.075300099997548,
+          "warmup_s": 0.09364949999144301,
+          "rss_bytes": 783360000,
+          "vram_bytes": null,
+          "device_free_bytes": null,
+          "device_used_bytes": null,
+          "fallback": null,
+          "last_s": 0.05253290000837296,
+          "error": null
+        }
+      }
+    }
+  ],
+  "voice": {
+    "checkpoint": "6154d91f34f0a49d58e30bac602915f6b6853419419804be63b5274603891a9b",
+    "source": "scripts.compare_voice. Human recordings are FLEURS. CONV recordings are simulated ASLC synthetic speech.",
+    "matrix_order": "rows reference, columns predicted, [bonafide,spoof]",
+    "confusion": {
+      "clean": {
+        "AASIST-L": [
+          [
+            3,
+            5
+          ],
+          [
+            12,
+            0
+          ]
+        ],
+        "RawNetLite": [
+          [
+            8,
+            0
+          ],
+          [
+            9,
+            3
+          ]
+        ]
+      },
+      "telephone": {
+        "AASIST-L": [
+          [
+            0,
+            8
+          ],
+          [
+            7,
+            5
+          ]
+        ],
+        "RawNetLite": [
+          [
+            8,
+            0
+          ],
+          [
+            11,
+            1
+          ]
+        ]
+      },
+      "noise12": {
+        "AASIST-L": [
+          [
+            0,
+            8
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "RawNetLite": [
+          [
+            5,
+            3
+          ],
+          [
+            8,
+            4
+          ]
+        ]
+      }
+    },
+    "windows_in_order_AASIST_then_RawNetLite": {
+      "human-0": {
+        "clean": [
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ]
+        ],
+        "telephone": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ]
+        ],
+        "noise12": [
+          [
+            "spoof",
+            "spoof"
+          ],
+          [
+            "spoof",
+            "spoof"
+          ]
+        ]
+      },
+      "human-1": {
+        "clean": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ]
+        ],
+        "telephone": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ]
+        ],
+        "noise12": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "spoof"
+          ]
+        ]
+      },
+      "human-2": {
+        "clean": [
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ]
+        ],
+        "telephone": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ]
+        ],
+        "noise12": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ]
+        ]
+      },
+      "CONV_0195": {
+        "clean": [
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "spoof"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ]
+        ],
+        "telephone": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ]
+        ],
+        "noise12": [
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "spoof"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ]
+        ]
+      },
+      "CONV_0331": {
+        "clean": [
+          [
+            "bonafide",
+            "spoof"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ]
+        ],
+        "telephone": [
+          [
+            "bonafide",
+            "spoof"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ]
+        ],
+        "noise12": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ]
+        ]
+      },
+      "CONV_0150": {
+        "clean": [
+          [
+            "bonafide",
+            "spoof"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ]
+        ],
+        "telephone": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ]
+        ],
+        "noise12": [
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "bonafide",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "spoof"
+          ],
+          [
+            "spoof",
+            "bonafide"
+          ],
+          [
+            "spoof",
+            "spoof"
+          ],
+          [
+            "spoof",
+            "spoof"
+          ]
+        ]
+      }
+    }
+  },
+  "qwen": {
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "scope": "CPU, three scripted development questions, no call audio. First token excludes worker startup.",
+    "events": [
+      {
+        "ready": true,
+        "load_s": 0.8893034000066109,
+        "rss_bytes": 131801088
+      },
+      {
+        "done": true,
+        "tokens": 56,
+        "first_s": 0.3035731000127271,
+        "elapsed_s": 2.1891885999939404,
+        "tokens_per_s": 25.580253798213185,
+        "rss_bytes": 532336640,
+        "text": "الأفضل نسمع الجزء اللي مش واضح تاني من غير استعجال. الصوت كان واضح؟"
+      },
+      {
+        "done": true,
+        "tokens": 35,
+        "first_s": 0.41914160002488643,
+        "elapsed_s": 2.172234900004696,
+        "tokens_per_s": 16.11243793197703,
+        "rss_bytes": 533475328,
+        "text": "الأفضل نحافظ على سرية البيانات. هل فيه ضغط عشان ترد بسرعة؟"
+      },
+      {
+        "done": true,
+        "tokens": 38,
+        "first_s": 0.35541940000257455,
+        "elapsed_s": 2.2119711999839637,
+        "tokens_per_s": 17.17924718019633,
+        "rss_bytes": 533041152,
+        "text": "الأفضل نتأكد من الجهة بطريقة مستقلة. هل المكالمة انتهت؟"
+      }
+    ]
+  }
+}

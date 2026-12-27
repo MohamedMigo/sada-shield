@@ -1,0 +1,30 @@
+.sada-assistant.panel { min-width:0; padding:clamp(16px,2vw,24px); gap:15px; }
+.sa-head,.sa-controls,.sa-quick,.sa-controls button,.sa-compose button { display:flex; align-items:center; }
+.sa-head { flex-wrap:wrap; gap:8px; justify-content:space-between; }
+.sada-assistant .sa-head h2 { font-size:18px; }
+.sa-body { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; font:16px/1.6 Arial,sans-serif; }
+.sa-body p { font:inherit; font-size:15px; }
+.sa-quick,.sa-controls { flex-wrap:wrap; gap:7px; }
+.sa-body button { min-height:38px; font-size:14px; line-height:1.5; border-radius:9px; border:1px solid var(--line); padding:7px 10px; }
+.sa-quick button { background:var(--soft); color:var(--violet); border-color:transparent; }
+.sa-controls button { gap:5px; }
+.sa-body button:hover:enabled { border-color:var(--violet); }
+.sa-controls .sa-recording { background:#ae3125; border-color:transparent; color:#fff; }
+.sa-thread { min-width:0; max-height:272px; overflow-y:auto; padding-inline-end:4px; overscroll-behavior:contain; }
+.sa-thread:empty { display:none; }
+.sa-thread>div { padding:7px 0; overflow-wrap:anywhere; }
+.sa-thread p { color:var(--ink); }
+.sa-thread .sa-question { width:fit-content; max-width:92%; color:var(--violet); padding:7px 12px; border-radius:12px 12px 3px; background:var(--soft); margin-bottom:7px; }
+.sa-thread a { color:var(--violet); font-size:13px; text-decoration:underline; text-underline-offset:3px; }
+.sa-compose { display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:8px; }
+.sa-compose input { min-width:0; padding:9px 12px; background:var(--mist); color:var(--ink); border:1px solid var(--line); border-radius:9px; font:inherit; }
+.sa-compose button { justify-content:center; background:#3652cf; color:white; border-color:transparent; }
+.sa-compose svg { transform:scaleX(-1); }
+.sa-body .sa-note, .sa-body small { font-size:13px; color:var(--muted); }
+.sa-body [role="alert"] { font-size:14px; }
+
+.sa-mode { padding:10px 12px; border-radius:12px; background:var(--soft); cursor:pointer; }
+.sa-mode input { width:auto; margin-inline-end:8px; accent-color:var(--violet); }
+.sa-mode small { display:block; font-size:13px; margin-top:3px; }
+.sa-follow { border-inline-start:3px solid var(--violet); padding-inline-start:10px; margin-top:8px; }
+.sa-follow small { display:inline-block; color:var(--violet); font-variant-numeric:tabular-nums; }

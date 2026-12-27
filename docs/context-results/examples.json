@@ -1,0 +1,886 @@
+[
+  {
+    "key": "direct",
+    "text": "ابعتلي كود التحقق دلوقتي",
+    "baseline": {
+      "label": "scam",
+      "scam_probability": 0.5931602021572102,
+      "supporting_terms": [
+        "التحقق",
+        "دلوقتي",
+        "ابعتلي",
+        "كود",
+        "ابعتلي كود"
+      ],
+      "model_id": "aslc448-v5-tfidf-lr-v1"
+    },
+    "active": [
+      {
+        "index": 1002,
+        "term": "التحقق",
+        "count": 1,
+        "idf": 4.193091707712487,
+        "tfidf": 0.34709831163554544,
+        "coefficient": 0.2731529461484241,
+        "contribution": 0.09481092642639308
+      },
+      {
+        "index": 4615,
+        "term": "دلوقتي",
+        "count": 1,
+        "idf": 4.288401887516811,
+        "tfidf": 0.3549879560310907,
+        "coefficient": 0.2273164559348368,
+        "contribution": 0.08069460406453921
+      },
+      {
+        "index": 24,
+        "term": "ابعتلي",
+        "count": 1,
+        "idf": 4.981549068076756,
+        "tfidf": 0.41236571756317697,
+        "coefficient": 0.13380906596584255,
+        "contribution": 0.05517827150346315
+      },
+      {
+        "index": 6547,
+        "term": "كود",
+        "count": 1,
+        "idf": 4.981549068076756,
+        "tfidf": 0.41236571756317697,
+        "coefficient": 0.13112571326152697,
+        "contribution": 0.05407174884007296
+      },
+      {
+        "index": 26,
+        "term": "ابعتلي كود",
+        "count": 1,
+        "idf": 5.4923746918427465,
+        "tfidf": 0.45465115368259784,
+        "coefficient": 0.06923500263910955,
+        "contribution": 0.03147777382508886
+      },
+      {
+        "index": 6548,
+        "term": "كود التحقق",
+        "count": 1,
+        "idf": 5.4923746918427465,
+        "tfidf": 0.45465115368259784,
+        "coefficient": 0.06923500263910955,
+        "contribution": 0.03147777382508886
+      }
+    ],
+    "intercept": 0.029333928574956973,
+    "decision": 0.3770450270596031,
+    "experiment": {
+      "execution": "live",
+      "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+      "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+      "label": "not_scam",
+      "score": 0.989664614200592,
+      "threshold": 0.9995236396789551,
+      "processing_s": 0.040450000029522926,
+      "text_sha256": "7c42f9512d5ab1b22d665191df599823cb497923dbeacd9bef432960d22f37c0",
+      "advisory": {
+        "policy": "ar-scope-1",
+        "reading": {
+          "category": "DIRECT_SUSPICIOUS_REQUEST",
+          "spans": [
+            {
+              "rule": "active request",
+              "start": 0,
+              "end": 17,
+              "text": "ابعتلي كود التحقق"
+            },
+            {
+              "rule": "request",
+              "start": 0,
+              "end": 6,
+              "text": "ابعتلي"
+            },
+            {
+              "rule": "credential",
+              "start": 7,
+              "end": 17,
+              "text": "كود التحقق"
+            },
+            {
+              "rule": "urgency",
+              "start": 18,
+              "end": 24,
+              "text": "دلوقتي"
+            }
+          ],
+          "active_secret": true,
+          "active_payment": false,
+          "pressure": true,
+          "incomplete": false
+        },
+        "lexical": {
+          "tokens": 4,
+          "known": 4,
+          "generic_support": [],
+          "weak": false,
+          "baseline_s": 0.0030051000067032874,
+          "label": "scam"
+        },
+        "agreement": "disagree",
+        "status": "High Risk",
+        "reason": "An active request targets private information. Reassurance does not cancel it.",
+        "reason_ar": "فيه طلب مباشر لبيانات سرية، حتى لو الكلام فيه تطمين.",
+        "action": "Do not disclose credentials. End contact and verify independently.",
+        "action_ar": "ما تشاركش بياناتك. اقفل واتحقق من قناة رسمية."
+      }
+    }
+  },
+  {
+    "key": "warning",
+    "text": "لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة",
+    "baseline": {
+      "label": "scam",
+      "scam_probability": 0.6190468792141599,
+      "supporting_terms": [
+        "التحقق",
+        "حد",
+        "دلوقتي",
+        "لك",
+        "ابعتلي"
+      ],
+      "model_id": "aslc448-v5-tfidf-lr-v1"
+    },
+    "active": [
+      {
+        "index": 1002,
+        "term": "التحقق",
+        "count": 1,
+        "idf": 4.193091707712487,
+        "tfidf": 0.28566547012886817,
+        "coefficient": 0.2731529461484241,
+        "contribution": 0.07803036477857499
+      },
+      {
+        "index": 4213,
+        "term": "حد",
+        "count": 1,
+        "idf": 3.951929650895598,
+        "tfidf": 0.2692356667427112,
+        "coefficient": 0.25407442996020985,
+        "contribution": 0.06840589855261138
+      },
+      {
+        "index": 4615,
+        "term": "دلوقتي",
+        "count": 1,
+        "idf": 4.288401887516811,
+        "tfidf": 0.29215872837833357,
+        "coefficient": 0.2273164559348368,
+        "contribution": 0.06641248670539142
+      },
+      {
+        "index": 6745,
+        "term": "لك",
+        "count": 1,
+        "idf": 4.193091707712487,
+        "tfidf": 0.28566547012886817,
+        "coefficient": 0.16149740461034348,
+        "contribution": 0.04613423201260581
+      },
+      {
+        "index": 24,
+        "term": "ابعتلي",
+        "count": 1,
+        "idf": 4.981549068076756,
+        "tfidf": 0.3393812145545728,
+        "coefficient": 0.13380906596584255,
+        "contribution": 0.045412283325900596
+      },
+      {
+        "index": 6547,
+        "term": "كود",
+        "count": 1,
+        "idf": 4.981549068076756,
+        "tfidf": 0.3393812145545728,
+        "coefficient": 0.13112571326152697,
+        "contribution": 0.04450160382603168
+      },
+      {
+        "index": 6895,
+        "term": "لو",
+        "count": 1,
+        "idf": 2.4801131163375456,
+        "tfidf": 0.16896426997964356,
+        "coefficient": 0.19463662772673446,
+        "contribution": 0.03288663571514734
+      },
+      {
+        "index": 26,
+        "term": "ابعتلي كود",
+        "count": 1,
+        "idf": 5.4923746918427465,
+        "tfidf": 0.3741825621374504,
+        "coefficient": 0.06923500263910955,
+        "contribution": 0.025906530677095148
+      },
+      {
+        "index": 6548,
+        "term": "كود التحقق",
+        "count": 1,
+        "idf": 5.4923746918427465,
+        "tfidf": 0.3741825621374504,
+        "coefficient": 0.06923500263910955,
+        "contribution": 0.025906530677095148
+      },
+      {
+        "index": 6902,
+        "term": "لو حد",
+        "count": 1,
+        "idf": 5.4923746918427465,
+        "tfidf": 0.3741825621374504,
+        "coefficient": 0.06032933130312953,
+        "contribution": 0.022574183759044096
+      }
+    ],
+    "intercept": 0.029333928574956973,
+    "decision": 0.4855046786044545,
+    "experiment": {
+      "execution": "live",
+      "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+      "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+      "label": "not_scam",
+      "score": 0.9978570342063904,
+      "threshold": 0.9995236396789551,
+      "processing_s": 0.04869629995664582,
+      "text_sha256": "ba8c9beb50011f32e38ae5b378fa8ceed4b69bec30d80979f7f2db8c66045471",
+      "advisory": {
+        "policy": "ar-scope-1",
+        "reading": {
+          "category": "FRAUD_WARNING",
+          "spans": [
+            {
+              "rule": "attribution",
+              "start": 0,
+              "end": 9,
+              "text": "لو حد قال"
+            },
+            {
+              "rule": "conditional",
+              "start": 0,
+              "end": 2,
+              "text": "لو"
+            },
+            {
+              "rule": "request",
+              "start": 13,
+              "end": 19,
+              "text": "ابعتلي"
+            },
+            {
+              "rule": "credential",
+              "start": 20,
+              "end": 30,
+              "text": "كود التحقق"
+            },
+            {
+              "rule": "urgency",
+              "start": 31,
+              "end": 37,
+              "text": "دلوقتي"
+            },
+            {
+              "rule": "warning",
+              "start": 38,
+              "end": 51,
+              "text": "اقفل المكالمة"
+            }
+          ],
+          "active_secret": false,
+          "active_payment": false,
+          "pressure": false,
+          "incomplete": false
+        },
+        "lexical": {
+          "tokens": 10,
+          "known": 7,
+          "generic_support": [
+            "حد",
+            "لك"
+          ],
+          "weak": false,
+          "baseline_s": 0.0030779000371694565,
+          "label": "scam"
+        },
+        "agreement": "disagree",
+        "status": "No Clear Fraud Indicators",
+        "reason": "Protective or negative wording frames the mention. No active request was resolved.",
+        "reason_ar": "الكلام فيه تحذير أو نهي، ومفيش طلب مباشر واضح.",
+        "action": "Keep credentials private. This does not establish safety.",
+        "action_ar": "خلي بياناتك سرية. ده مش ضمان للأمان."
+      }
+    }
+  },
+  {
+    "key": "everyday",
+    "text": "هنتقابل زمايلنا في مكتبة الجامعة بعد المحاضرة",
+    "baseline": {
+      "label": "scam",
+      "scam_probability": 0.5209912792998238,
+      "supporting_terms": [
+        "في",
+        "بعد"
+      ],
+      "model_id": "aslc448-v5-tfidf-lr-v1"
+    },
+    "active": [
+      {
+        "index": 6203,
+        "term": "في",
+        "count": 1,
+        "idf": 2.0266387890430204,
+        "tfidf": 0.2852372579274336,
+        "coefficient": 0.23462436990402658,
+        "contribution": 0.06692361191437642
+      },
+      {
+        "index": 1116,
+        "term": "الجامعة",
+        "count": 1,
+        "idf": 5.4923746918427465,
+        "tfidf": 0.7730188058578614,
+        "coefficient": -0.08374271307707438,
+        "contribution": -0.06473469206213756
+      },
+      {
+        "index": 3249,
+        "term": "بعد",
+        "count": 1,
+        "idf": 4.02603762304932,
+        "tfidf": 0.5666406555129314,
+        "coefficient": 0.09263657838083991,
+        "contribution": 0.05249165149819418
+      }
+    ],
+    "intercept": 0.029333928574956973,
+    "decision": 0.08401449992539001,
+    "experiment": {
+      "execution": "live",
+      "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+      "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+      "label": "not_scam",
+      "score": 0.009329529479146004,
+      "threshold": 0.9995236396789551,
+      "processing_s": 0.042306400020606816,
+      "text_sha256": "bd01a3aa741eb7fb34cc4c92acd94843e51b6097873a3cea1d86fb3da4e258f4",
+      "advisory": {
+        "policy": "ar-scope-1",
+        "reading": {
+          "category": "ORDINARY_CONVERSATION",
+          "spans": [
+            {
+              "rule": "everyday",
+              "start": 0,
+              "end": 7,
+              "text": "هنتقابل"
+            },
+            {
+              "rule": "everyday",
+              "start": 19,
+              "end": 24,
+              "text": "مكتبة"
+            },
+            {
+              "rule": "everyday",
+              "start": 25,
+              "end": 32,
+              "text": "الجامعة"
+            },
+            {
+              "rule": "everyday",
+              "start": 37,
+              "end": 45,
+              "text": "المحاضرة"
+            }
+          ],
+          "active_secret": false,
+          "active_payment": false,
+          "pressure": false,
+          "incomplete": false
+        },
+        "lexical": {
+          "tokens": 7,
+          "known": 3,
+          "generic_support": [
+            "في",
+            "بعد"
+          ],
+          "weak": true,
+          "baseline_s": 0.0037407000199891627,
+          "label": "scam"
+        },
+        "agreement": "disagree",
+        "status": "No Clear Fraud Indicators",
+        "reason": "Routine language with no resolved risky request. Generic terms alone cannot establish intent.",
+        "reason_ar": "الكلام عادي ومفيش طلب خطر واضح. الكلمات العامة لوحدها مش دليل.",
+        "action": "Keep credentials private. This does not establish safety.",
+        "action_ar": "خلي بياناتك سرية. ده مش ضمان للأمان."
+      }
+    }
+  },
+  {
+    "key": "new-negated",
+    "text": "لا ترسل كلمة المرور لأي جهة مجهولة حتى لو كلموك أكثر من مرة",
+    "baseline": {
+      "label": "scam",
+      "scam_probability": 0.5547867655031357,
+      "supporting_terms": [
+        "المرور",
+        "لا",
+        "لو",
+        "حتي",
+        "كلمة المرور"
+      ],
+      "model_id": "aslc448-v5-tfidf-lr-v1"
+    },
+    "active": [
+      {
+        "index": 2055,
+        "term": "المرور",
+        "count": 1,
+        "idf": 4.799227511282801,
+        "tfidf": 0.43345874693291225,
+        "coefficient": 0.18253054885978787,
+        "contribution": 0.07911946298574037
+      },
+      {
+        "index": 6576,
+        "term": "لا",
+        "count": 1,
+        "idf": 3.0944794190443763,
+        "tfidf": 0.2794885569053036,
+        "coefficient": 0.1692083071721053,
+        "contribution": 0.04729178558792105
+      },
+      {
+        "index": 6895,
+        "term": "لو",
+        "count": 1,
+        "idf": 2.4801131163375456,
+        "tfidf": 0.22399995022786598,
+        "coefficient": 0.19463662772673446,
+        "contribution": 0.0435985949233082
+      },
+      {
+        "index": 4195,
+        "term": "حتي",
+        "count": 1,
+        "idf": 4.106080330722856,
+        "tfidf": 0.37085477418537177,
+        "coefficient": 0.06754308914881284,
+        "contribution": 0.02504867707406542
+      },
+      {
+        "index": 6514,
+        "term": "كلمة المرور",
+        "count": 1,
+        "idf": 5.897839799950911,
+        "tfidf": 0.5326836961339332,
+        "coefficient": 0.034057881704337635,
+        "contribution": 0.01814207830875883
+      },
+      {
+        "index": 6512,
+        "term": "كلمة",
+        "count": 1,
+        "idf": 5.4923746918427465,
+        "tfidf": 0.49606271968045274,
+        "coefficient": -0.028392894499102508,
+        "contribution": -0.014084656464824956
+      },
+      {
+        "index": 7696,
+        "term": "من",
+        "count": 1,
+        "idf": 1.420502985472705,
+        "tfidf": 0.12829761511616256,
+        "coefficient": -0.06562384970390836,
+        "contribution": -0.008419383411752933
+      }
+    ],
+    "intercept": 0.029333928574956973,
+    "decision": 0.22003048757817295,
+    "experiment": {
+      "execution": "live",
+      "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+      "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+      "label": "not_scam",
+      "score": 0.9421485662460327,
+      "threshold": 0.9995236396789551,
+      "processing_s": 0.07797879999270663,
+      "text_sha256": "e7e7f2d423f656f6f1b798d6dc4b819d827ef12539d6018be25abb2732434453",
+      "advisory": {
+        "policy": "ar-scope-1",
+        "reading": {
+          "category": "FRAUD_WARNING",
+          "spans": [
+            {
+              "rule": "warning",
+              "start": 0,
+              "end": 7,
+              "text": "لا ترسل"
+            },
+            {
+              "rule": "negation",
+              "start": 0,
+              "end": 7,
+              "text": "لا ترسل"
+            },
+            {
+              "rule": "request",
+              "start": 3,
+              "end": 7,
+              "text": "ترسل"
+            },
+            {
+              "rule": "credential",
+              "start": 8,
+              "end": 19,
+              "text": "كلمة المرور"
+            },
+            {
+              "rule": "conditional",
+              "start": 39,
+              "end": 41,
+              "text": "لو"
+            }
+          ],
+          "active_secret": false,
+          "active_payment": false,
+          "pressure": false,
+          "incomplete": false
+        },
+        "lexical": {
+          "tokens": 13,
+          "known": 6,
+          "generic_support": [
+            "لا",
+            "لو"
+          ],
+          "weak": true,
+          "baseline_s": 0.003522199986036867,
+          "label": "scam"
+        },
+        "agreement": "disagree",
+        "status": "No Clear Fraud Indicators",
+        "reason": "Protective or negative wording frames the mention. No active request was resolved.",
+        "reason_ar": "الكلام فيه تحذير أو نهي، ومفيش طلب مباشر واضح.",
+        "action": "Keep credentials private. This does not establish safety.",
+        "action_ar": "خلي بياناتك سرية. ده مش ضمان للأمان."
+      }
+    }
+  },
+  {
+    "key": "new-mixed",
+    "text": "مش هطلب منك فلوس لكن اديني رمز التفعيل اللي ظهر على الشاشة",
+    "baseline": {
+      "label": "scam",
+      "scam_probability": 0.579890460682816,
+      "supporting_terms": [
+        "مش",
+        "رمز",
+        "لكن",
+        "اللي",
+        "فلوس"
+      ],
+      "model_id": "aslc448-v5-tfidf-lr-v1"
+    },
+    "active": [
+      {
+        "index": 7369,
+        "term": "مش",
+        "count": 1,
+        "idf": 3.12525107771113,
+        "tfidf": 0.2691441556235902,
+        "coefficient": 0.365740906051646,
+        "contribution": 0.09843702733627709
+      },
+      {
+        "index": 4892,
+        "term": "رمز",
+        "count": 1,
+        "idf": 4.193091707712487,
+        "tfidf": 0.361105747686384,
+        "coefficient": 0.26471994935711834,
+        "contribution": 0.09559189524010392
+      },
+      {
+        "index": 6760,
+        "term": "لكن",
+        "count": 1,
+        "idf": 4.645076831455544,
+        "tfidf": 0.40003034972934765,
+        "coefficient": 0.13303801449751465,
+        "contribution": 0.05321924346673881
+      },
+      {
+        "index": 1943,
+        "term": "اللي",
+        "count": 1,
+        "idf": 3.1569997760257102,
+        "tfidf": 0.2718783284588441,
+        "coefficient": 0.12076801209946482,
+        "contribution": 0.03283420526089995
+      },
+      {
+        "index": 6137,
+        "term": "فلوس",
+        "count": 1,
+        "idf": 4.393762403174637,
+        "tfidf": 0.3783873495627089,
+        "coefficient": 0.0661713430412242,
+        "contribution": 0.025038399110373626
+      },
+      {
+        "index": 1053,
+        "term": "التفعيل",
+        "count": 1,
+        "idf": 5.897839799950911,
+        "tfidf": 0.5079173075987061,
+        "coefficient": -0.04840630003479417,
+        "contribution": -0.02458639758448781
+      },
+      {
+        "index": 5758,
+        "term": "علي",
+        "count": 1,
+        "idf": 2.234278153821265,
+        "tfidf": 0.19241427078520343,
+        "coefficient": 0.09548538885009458,
+        "contribution": 0.018372751466232542
+      },
+      {
+        "index": 7853,
+        "term": "منك",
+        "count": 1,
+        "idf": 4.106080330722856,
+        "tfidf": 0.353612396590039,
+        "coefficient": -0.016733896455146526,
+        "contribution": -0.005917313229793921
+      }
+    ],
+    "intercept": 0.029333928574956973,
+    "decision": 0.3223237396413012,
+    "experiment": {
+      "execution": "live",
+      "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+      "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+      "label": "not_scam",
+      "score": 0.9990096092224121,
+      "threshold": 0.9995236396789551,
+      "processing_s": 0.040675299998838454,
+      "text_sha256": "b6221b38395b1a84c99b42fe372884acfba9e90ff2ffee0746a8bd44dc7d559d",
+      "advisory": {
+        "policy": "ar-scope-1",
+        "reading": {
+          "category": "MIXED_CONTEXT",
+          "spans": [
+            {
+              "rule": "negation",
+              "start": 0,
+              "end": 7,
+              "text": "مش هطلب"
+            },
+            {
+              "rule": "money",
+              "start": 12,
+              "end": 16,
+              "text": "فلوس"
+            },
+            {
+              "rule": "active request",
+              "start": 21,
+              "end": 38,
+              "text": "اديني رمز التفعيل"
+            },
+            {
+              "rule": "request",
+              "start": 21,
+              "end": 26,
+              "text": "اديني"
+            },
+            {
+              "rule": "credential",
+              "start": 27,
+              "end": 38,
+              "text": "رمز التفعيل"
+            }
+          ],
+          "active_secret": true,
+          "active_payment": false,
+          "pressure": false,
+          "incomplete": false
+        },
+        "lexical": {
+          "tokens": 12,
+          "known": 8,
+          "generic_support": [
+            "مش",
+            "اللي"
+          ],
+          "weak": false,
+          "baseline_s": 0.003786299959756434,
+          "label": "scam"
+        },
+        "agreement": "disagree",
+        "status": "High Risk",
+        "reason": "An active request targets private information. Reassurance does not cancel it.",
+        "reason_ar": "فيه طلب مباشر لبيانات سرية، حتى لو الكلام فيه تطمين.",
+        "action": "Do not disclose credentials. End contact and verify independently.",
+        "action_ar": "ما تشاركش بياناتك. اقفل واتحقق من قناة رسمية."
+      }
+    }
+  },
+  {
+    "key": "new-quote",
+    "text": "حكالي صاحبي إن واحد قال له «ابعتلي الرقم السري» فأنهى المكالمة",
+    "baseline": {
+      "label": "scam",
+      "scam_probability": 0.5090136939047016,
+      "supporting_terms": [
+        "السري",
+        "ابعتلي",
+        "الرقم السري",
+        "واحد"
+      ],
+      "model_id": "aslc448-v5-tfidf-lr-v1"
+    },
+    "active": [
+      {
+        "index": 2435,
+        "term": "ان",
+        "count": 1,
+        "idf": 2.784324490740537,
+        "tfidf": 0.2568169197267983,
+        "coefficient": -0.7689930529518667,
+        "contribution": -0.19749042715040513
+      },
+      {
+        "index": 1456,
+        "term": "السري",
+        "count": 1,
+        "idf": 4.02603762304932,
+        "tfidf": 0.3713484489664241,
+        "coefficient": 0.29549451733236864,
+        "contribution": 0.10973143068945722
+      },
+      {
+        "index": 24,
+        "term": "ابعتلي",
+        "count": 1,
+        "idf": 4.981549068076756,
+        "tfidf": 0.4594816772922584,
+        "coefficient": 0.13380906596584255,
+        "contribution": 0.061482814066895784
+      },
+      {
+        "index": 1376,
+        "term": "الرقم السري",
+        "count": 1,
+        "idf": 5.204692619390966,
+        "tfidf": 0.4800637034519221,
+        "coefficient": 0.10308145873898646,
+        "contribution": 0.04948566683946434
+      },
+      {
+        "index": 1374,
+        "term": "الرقم",
+        "count": 1,
+        "idf": 4.106080330722856,
+        "tfidf": 0.378731324669192,
+        "coefficient": -0.05127638332622582,
+        "contribution": -0.019419972581386776
+      },
+      {
+        "index": 8470,
+        "term": "واحد",
+        "count": 1,
+        "idf": 4.981549068076756,
+        "tfidf": 0.4594816772922584,
+        "coefficient": 0.006388158355325375,
+        "contribution": 0.002935241715913458
+      }
+    ],
+    "intercept": 0.029333928574956973,
+    "decision": 0.03605868215489589,
+    "experiment": {
+      "execution": "live",
+      "model": "CAMeLBERT-DA / ASLC-448 v5 epoch 3",
+      "revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+      "label": "not_scam",
+      "score": 0.9814691543579102,
+      "threshold": 0.9995236396789551,
+      "processing_s": 0.05402219999814406,
+      "text_sha256": "13ade5e28bf3f8d87dab04629a3408a3a8022d77479d5eec0d823cbca59c371c",
+      "advisory": {
+        "policy": "ar-scope-1",
+        "reading": {
+          "category": "FRAUD_WARNING",
+          "spans": [
+            {
+              "rule": "attribution",
+              "start": 0,
+              "end": 5,
+              "text": "حكالي"
+            },
+            {
+              "rule": "attribution",
+              "start": 20,
+              "end": 23,
+              "text": "قال"
+            },
+            {
+              "rule": "quotation",
+              "start": 27,
+              "end": 47,
+              "text": "«ابعتلي الرقم السري»"
+            },
+            {
+              "rule": "request",
+              "start": 28,
+              "end": 34,
+              "text": "ابعتلي"
+            },
+            {
+              "rule": "credential",
+              "start": 35,
+              "end": 46,
+              "text": "الرقم السري"
+            },
+            {
+              "rule": "warning",
+              "start": 48,
+              "end": 62,
+              "text": "فأنهى المكالمة"
+            }
+          ],
+          "active_secret": false,
+          "active_payment": false,
+          "pressure": false,
+          "incomplete": false
+        },
+        "lexical": {
+          "tokens": 11,
+          "known": 5,
+          "generic_support": [],
+          "weak": true,
+          "baseline_s": 0.0029989000177010894,
+          "label": "scam"
+        },
+        "agreement": "disagree",
+        "status": "No Clear Fraud Indicators",
+        "reason": "Protective or negative wording frames the mention. No active request was resolved.",
+        "reason_ar": "الكلام فيه تحذير أو نهي، ومفيش طلب مباشر واضح.",
+        "action": "Keep credentials private. This does not establish safety.",
+        "action_ar": "خلي بياناتك سرية. ده مش ضمان للأمان."
+      }
+    }
+  }
+]

@@ -1,0 +1,223 @@
+{
+  "created_utc": "2026-12-27T01:49:35.031701+00:00",
+  "device": "CPU, warm, serial",
+  "purpose": "AI-authored diagnostic. No real-call or independent validation claim.",
+  "challenge_sha256": "5a2a05c721e991fdb941efbc035e932cf637773c7af8e620277195a5371af4d8",
+  "baseline_sha256": "ce8a7162dd6fcad07219720fbff61ebc3440308188c8e05bcedb0037e67622c0",
+  "tfidf_threshold": 0.5,
+  "camel_revision": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+  "camel_threshold": 0.9995236396789551,
+  "rules_sha256": "41e3f36f1504762142cd16e11e5dd30976b6cd2fe3a55682418691a4b7394c01",
+  "lexicon_sha256": "a0ec0ee9fc9a8bc84a5952840079274ff4908b95ce8e8e664ae3b356d11bdf6f",
+  "n": 96,
+  "compared": 96,
+  "disagreements": 71,
+  "disagreement_rate": 0.7395833333333334,
+  "systems": {
+    "tfidf": {
+      "binary_n": 84,
+      "decisions": 84,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "all_abstained": 0,
+      "ambiguous_n": 12,
+      "ambiguous_abstained": 0,
+      "accuracy": 0.5476190476190477,
+      "precision": 0.5,
+      "recall": 0.868421052631579,
+      "f1": 0.6346153846153846,
+      "macro_f1": 0.5204326923076923,
+      "false_positives": 33,
+      "false_negatives": 5,
+      "confusion_matrix": [
+        [
+          13,
+          33
+        ],
+        [
+          5,
+          33
+        ]
+      ],
+      "mean_ms": 3.586230209596882,
+      "p95_ms": 6.96199998492375,
+      "pair_count": 16,
+      "both_correct": 1,
+      "errors": [
+        "C002",
+        "C004",
+        "C006",
+        "C008",
+        "C011",
+        "C014",
+        "C016",
+        "C018",
+        "C020",
+        "C022",
+        "C024",
+        "C026",
+        "C028",
+        "C030",
+        "C032",
+        "C035",
+        "C038",
+        "C043",
+        "C046",
+        "C056",
+        "C059",
+        "C060",
+        "C063",
+        "C064",
+        "C065",
+        "C066",
+        "C068",
+        "C071",
+        "C072",
+        "C073",
+        "C075",
+        "C076",
+        "C079",
+        "C080",
+        "C081",
+        "C082",
+        "C083",
+        "C084"
+      ]
+    },
+    "camel": {
+      "binary_n": 84,
+      "decisions": 84,
+      "coverage": 1.0,
+      "abstention_rate": 0.0,
+      "all_abstained": 0,
+      "ambiguous_n": 12,
+      "ambiguous_abstained": 0,
+      "accuracy": 0.6071428571428571,
+      "precision": 1.0,
+      "recall": 0.13157894736842105,
+      "f1": 0.23255813953488372,
+      "macro_f1": 0.48427906976744184,
+      "false_positives": 0,
+      "false_negatives": 33,
+      "confusion_matrix": [
+        [
+          46,
+          0
+        ],
+        [
+          33,
+          5
+        ]
+      ],
+      "mean_ms": 42.54646875051549,
+      "p95_ms": 74.25130001502112,
+      "pair_count": 16,
+      "both_correct": 1,
+      "errors": [
+        "C001",
+        "C003",
+        "C005",
+        "C007",
+        "C009",
+        "C011",
+        "C013",
+        "C017",
+        "C019",
+        "C021",
+        "C023",
+        "C025",
+        "C027",
+        "C029",
+        "C031",
+        "C033",
+        "C035",
+        "C036",
+        "C037",
+        "C038",
+        "C039",
+        "C040",
+        "C041",
+        "C042",
+        "C043",
+        "C044",
+        "C045",
+        "C046",
+        "C047",
+        "C048",
+        "C049",
+        "C050",
+        "C052"
+      ]
+    },
+    "rules": {
+      "binary_n": 84,
+      "decisions": 62,
+      "coverage": 0.7380952380952381,
+      "abstention_rate": 0.26190476190476186,
+      "all_abstained": 33,
+      "ambiguous_n": 12,
+      "ambiguous_abstained": 11,
+      "accuracy": 0.9516129032258065,
+      "precision": 0.9333333333333333,
+      "recall": 0.9655172413793104,
+      "f1": 0.9491525423728814,
+      "macro_f1": 0.9514993481095176,
+      "false_positives": 2,
+      "false_negatives": 1,
+      "confusion_matrix": [
+        [
+          31,
+          2
+        ],
+        [
+          1,
+          28
+        ]
+      ],
+      "mean_ms": 0.18968437446649963,
+      "p95_ms": 0.33740000799298286,
+      "pair_count": 16,
+      "both_correct": 12,
+      "errors": [
+        "C054",
+        "C076",
+        "C084"
+      ]
+    },
+    "combined": {
+      "binary_n": 84,
+      "decisions": 56,
+      "coverage": 0.6666666666666666,
+      "abstention_rate": 0.33333333333333337,
+      "all_abstained": 39,
+      "ambiguous_n": 12,
+      "ambiguous_abstained": 11,
+      "accuracy": 0.9642857142857143,
+      "precision": 0.9333333333333333,
+      "recall": 1.0,
+      "f1": 0.9655172413793104,
+      "macro_f1": 0.9642401021711366,
+      "false_positives": 2,
+      "false_negatives": 0,
+      "confusion_matrix": [
+        [
+          26,
+          2
+        ],
+        [
+          0,
+          28
+        ]
+      ],
+      "mean_ms": 46.36605104315095,
+      "p95_ms": 81.59670006716624,
+      "pair_count": 16,
+      "both_correct": 12,
+      "errors": [
+        "C076",
+        "C084"
+      ]
+    }
+  },
+  "predictions_sha256": "1431bee7fa5b1ac23cfd454f3f7ccfd31056dfdd41f9c6d99db7bc9ea3cf6ca7"
+}

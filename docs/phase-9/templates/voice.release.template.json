@@ -1,0 +1,16 @@
+{
+  "task": "voice",
+  "evaluation_only": true,
+  "private_kaggle_ok": null,
+  "approved": null,
+  "redacted": null,
+  "overlap_cleared": null,
+  "all_party_consent": null,
+  "derivatives_ok": null,
+  "unseen_speakers": null,
+  "reviewers": [],
+  "unseen_generators": null,
+  "files": {
+    "manifest.jsonl": null
+  }
+}

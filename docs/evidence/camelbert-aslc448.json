@@ -1,0 +1,311 @@
+{
+  "evidence_sha256": "56d3048739175724f6b7997fc195519659861dda6763d3a8095c6c8d4b9694dc",
+  "receipt_sha256": "f6aa73c03fceb977f7f5e0e47a701c73acdd290b2c602d1d128ceaa1547c5ff3",
+  "verified_payload_files": 14,
+  "export_model_path": "/kaggle/working/sada-legacy-aslc/legacy_export/563fc459e76612331c14ec60f1b1282df99881b418024c3a18cb11214e9561b5/model/",
+  "cloud_only_weight_sha256_from_receipt": "9e0145232707c122798662e8f45543646b8e6d619d0d301ca1b69db975b60fe6",
+  "weights_verified_locally": false,
+  "configuration": {
+    "track": "legacy_aslc448_v5",
+    "recipe": {
+      "epochs": 3,
+      "learning_rate": 2e-05,
+      "weight_decay": 0.01,
+      "batch_size": 4,
+      "gradient_clip": 1.0,
+      "max_tokens_per_window": 256,
+      "max_windows": 3,
+      "seed": 42,
+      "base": [
+        "CAMeL-Lab/bert-base-arabic-camelbert-da",
+        "231698eab9ebf0ae7b518a64277b81b2fe829f2d"
+      ],
+      "optimizer": "AdamW",
+      "selection": "fixed final epoch; decision threshold fitted on validation only"
+    },
+    "source_zip_sha256": "68b684a43c2d295999c4d85b79ceca2c9b8bd5c0a505d9ffba70821b16aa2518",
+    "split_sha256": "021c78fd3f6c91dc492fa5504f2ab93f36767254024c92cbe6c4b009ba32951a",
+    "baseline_sha256": "ce8a7162dd6fcad07219720fbff61ebc3440308188c8e05bcedb0037e67622c0",
+    "source": {
+      "title": "Arabic Scam and Legitimate Call Conversation Dataset (ASLC-448)",
+      "author": "Mohammed Tawfik",
+      "version": 5,
+      "doi": "10.17632/p384bgyzz3.5",
+      "url": "https://data.mendeley.com/datasets/p384bgyzz3/5",
+      "methodology": "https://doi.org/10.7717/peerj-cs.3985",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Text workbook only; frozen SADA Phase 1A split and original publisher labels.",
+      "workbook_sha256": "c797ac903e06834ed2b4bbbd71463bdfa2cac1529a2e4b50b89fb2c47f996ee6"
+    }
+  },
+  "counts": {
+    "train": {
+      "scam": 155,
+      "not_scam": 112
+    },
+    "validation": {
+      "not_scam": 45,
+      "scam": 45
+    },
+    "test": {
+      "not_scam": 45,
+      "scam": 46
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "training_seconds": 7.579251652000039,
+      "training_memory": {
+        "peak_allocated_bytes": 2264556032,
+        "peak_reserved_bytes": 2573205504
+      },
+      "recipe": {
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "weight_decay": 0.01,
+        "batch_size": 4,
+        "gradient_clip": 1.0,
+        "max_tokens_per_window": 256,
+        "max_windows": 3,
+        "seed": 42,
+        "base": [
+          "CAMeL-Lab/bert-base-arabic-camelbert-da",
+          "231698eab9ebf0ae7b518a64277b81b2fe829f2d"
+        ],
+        "optimizer": "AdamW",
+        "selection": "fixed final epoch; decision threshold fitted on validation only"
+      },
+      "environment": {
+        "gpu": "Tesla T4",
+        "vram_bytes": 15636037632,
+        "torch": "2.8.0+cu126",
+        "cuda": "12.6",
+        "python": "3.11.13",
+        "cpu": "x86_64",
+        "packages": {
+          "transformers": "4.55.4",
+          "scikit-learn": "1.7.1",
+          "tokenizers": "0.21.4",
+          "numpy": "1.26.4",
+          "safetensors": "0.6.2",
+          "joblib": "1.5.2"
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "training_seconds": 7.179454554000017,
+      "training_memory": {
+        "peak_allocated_bytes": 2261410304,
+        "peak_reserved_bytes": 2573205504
+      },
+      "recipe": {
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "weight_decay": 0.01,
+        "batch_size": 4,
+        "gradient_clip": 1.0,
+        "max_tokens_per_window": 256,
+        "max_windows": 3,
+        "seed": 42,
+        "base": [
+          "CAMeL-Lab/bert-base-arabic-camelbert-da",
+          "231698eab9ebf0ae7b518a64277b81b2fe829f2d"
+        ],
+        "optimizer": "AdamW",
+        "selection": "fixed final epoch; decision threshold fitted on validation only"
+      },
+      "environment": {
+        "gpu": "Tesla T4",
+        "vram_bytes": 15636037632,
+        "torch": "2.8.0+cu126",
+        "cuda": "12.6",
+        "python": "3.11.13",
+        "cpu": "x86_64",
+        "packages": {
+          "transformers": "4.55.4",
+          "scikit-learn": "1.7.1",
+          "tokenizers": "0.21.4",
+          "numpy": "1.26.4",
+          "safetensors": "0.6.2",
+          "joblib": "1.5.2"
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "training_seconds": 7.2381658259999995,
+      "training_memory": {
+        "peak_allocated_bytes": 2261410304,
+        "peak_reserved_bytes": 2573205504
+      },
+      "recipe": {
+        "epochs": 3,
+        "learning_rate": 2e-05,
+        "weight_decay": 0.01,
+        "batch_size": 4,
+        "gradient_clip": 1.0,
+        "max_tokens_per_window": 256,
+        "max_windows": 3,
+        "seed": 42,
+        "base": [
+          "CAMeL-Lab/bert-base-arabic-camelbert-da",
+          "231698eab9ebf0ae7b518a64277b81b2fe829f2d"
+        ],
+        "optimizer": "AdamW",
+        "selection": "fixed final epoch; decision threshold fitted on validation only"
+      },
+      "environment": {
+        "gpu": "Tesla T4",
+        "vram_bytes": 15636037632,
+        "torch": "2.8.0+cu126",
+        "cuda": "12.6",
+        "python": "3.11.13",
+        "cpu": "x86_64",
+        "packages": {
+          "transformers": "4.55.4",
+          "scikit-learn": "1.7.1",
+          "tokenizers": "0.21.4",
+          "numpy": "1.26.4",
+          "safetensors": "0.6.2",
+          "joblib": "1.5.2"
+        }
+      }
+    }
+  ],
+  "evaluation": {
+    "task": "ASLC-448 v5 original publisher binary labels",
+    "split": "historical test",
+    "candidate": {
+      "rows": 91,
+      "scored": 91,
+      "abstained": 0,
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "macro_f1": 1.0,
+      "matrix_order": [
+        "not_scam",
+        "scam"
+      ],
+      "confusion_matrix": [
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          46
+        ]
+      ],
+      "pr_auc": 1.0,
+      "average_precision": 1.0,
+      "latency_ms": {
+        "batch": 1,
+        "n": 91,
+        "mean": 13.052827,
+        "p50": 12.551349,
+        "p95": 14.921315
+      },
+      "model_package_bytes": 437438914,
+      "weights_bytes": 436355056,
+      "inference_memory": {
+        "peak_allocated_bytes": 475911168,
+        "peak_reserved_bytes": 530579456
+      }
+    },
+    "baseline": {
+      "rows": 91,
+      "scored": 91,
+      "abstained": 0,
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "macro_f1": 1.0,
+      "matrix_order": [
+        "not_scam",
+        "scam"
+      ],
+      "confusion_matrix": [
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          46
+        ]
+      ],
+      "pr_auc": 1.0,
+      "average_precision": 1.0,
+      "latency_ms": {
+        "batch": 1,
+        "n": 91,
+        "mean": 0.7817142307692307,
+        "p50": 0.753402,
+        "p95": 1.059661
+      },
+      "model_package_bytes": 125782,
+      "inference_device": "cpu",
+      "inference_gpu_bytes": null
+    },
+    "candidate_on_common": {
+      "rows": 91,
+      "scored": 91,
+      "abstained": 0,
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "macro_f1": 1.0,
+      "matrix_order": [
+        "not_scam",
+        "scam"
+      ],
+      "confusion_matrix": [
+        [
+          45,
+          0
+        ],
+        [
+          0,
+          46
+        ]
+      ],
+      "pr_auc": 1.0,
+      "average_precision": 1.0,
+      "latency_ms": {
+        "batch": 1,
+        "n": 91,
+        "mean": 13.052827,
+        "p50": 12.551349,
+        "p95": 14.921315
+      }
+    },
+    "threshold": 0.9995236396789551,
+    "environment": {
+      "gpu": "Tesla T4",
+      "vram_bytes": 15636037632,
+      "torch": "2.8.0+cu126",
+      "cuda": "12.6",
+      "python": "3.11.13",
+      "cpu": "x86_64",
+      "packages": {
+        "transformers": "4.55.4",
+        "scikit-learn": "1.7.1",
+        "tokenizers": "0.21.4",
+        "numpy": "1.26.4",
+        "safetensors": "0.6.2",
+        "joblib": "1.5.2"
+      }
+    },
+    "latency_method": "One untimed training-row warmup per model, then one wall-clock observation per test call, batch size one. Includes preprocessing; GPU synchronized. Excludes model loading and explanations.",
+    "memory_method": "Peak PyTorch allocator bytes on the selected GPU; excludes driver memory and other processes.",
+    "ranking": "Scam score. PR-AUC uses trapezoids with tied scores grouped; average precision is separate."
+  },
+  "scope": "Historical simulated ASLC-448 benchmark only. No promotion or independent validation."
+}

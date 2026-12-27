@@ -1,0 +1,128 @@
+{
+  "revision": "b0dc29491a70080e9ad7b9f2363e738f31dde04b",
+  "source": "https://huggingface.co/spaces/SpeechAntiSpoofingBenchmarks/SpeechAntiSpoofingArena/blob/b0dc29491a70080e9ad7b9f2363e738f31dde04b/cache.json",
+  "sha256": "e33a2dfaa662ad8c55665e45f172c4ba47a5fe1afaca6f716539010a904aacaa",
+  "scope": "Third-party Arabic benchmark metadata, not SADA inference. Unmodified EER orientation.",
+  "measures": [
+    {
+      "system_name": "AASIST-L",
+      "params_millions": 0.085306,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track1",
+      "revision": "f5e91290413999398fa96ab677af41bcf21e5fb2",
+      "scores": {
+        "eer_percent": 65.40811881347865
+      },
+      "n_trials": 144210,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/AASIST-L/blob/e4185b270ec20077c918e06a45093717a1bd5e30/AASIST-L.pth"
+    },
+    {
+      "system_name": "AASIST",
+      "params_millions": 0.297866,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track1",
+      "revision": "f5e91290413999398fa96ab677af41bcf21e5fb2",
+      "scores": {
+        "eer_percent": 67.03573613604397
+      },
+      "n_trials": 144210,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/AASIST/blob/e842653505c2832ac9f46bbf56173b0f54ef82a7/AASIST.pth"
+    },
+    {
+      "system_name": "RawNetLite",
+      "params_millions": 0.240769,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track1",
+      "revision": "f5e91290413999398fa96ab677af41bcf21e5fb2",
+      "scores": {
+        "eer_percent": 40.28255379425387
+      },
+      "n_trials": 144210,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/RawNetLite/blob/7209f7f94f1c69bc0d2320e854914e0966b12bd4/triple_cross_domain_focal_rawnet_lite.pt"
+    },
+    {
+      "system_name": "Res2TCNGuard",
+      "params_millions": 0.172102,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track1",
+      "revision": "f5e91290413999398fa96ab677af41bcf21e5fb2",
+      "scores": {
+        "eer_percent": 68.74481627480034
+      },
+      "n_trials": 144210,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/Res2TCNGuard/blob/523ef915d798df3deee2be4fd06af7e1965ede14/best_1.495.pth"
+    },
+    {
+      "system_name": "Whisper-MFCC-MesoNet",
+      "params_millions": 7.660881,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track1",
+      "revision": "f5e91290413999398fa96ab677af41bcf21e5fb2",
+      "scores": {
+        "eer_percent": 45.3744862870083
+      },
+      "n_trials": 144210,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/WhisperMFCCMesoNet"
+    },
+    {
+      "system_name": "AASIST-L",
+      "params_millions": 0.085306,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track2",
+      "revision": "326fc8d326913b6f48caaf90f73dbb788c828b7f",
+      "scores": {
+        "eer_percent": 61.94579898391317
+      },
+      "n_trials": 127746,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/AASIST-L/blob/e4185b270ec20077c918e06a45093717a1bd5e30/AASIST-L.pth"
+    },
+    {
+      "system_name": "AASIST",
+      "params_millions": 0.297866,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track2",
+      "revision": "326fc8d326913b6f48caaf90f73dbb788c828b7f",
+      "scores": {
+        "eer_percent": 64.50404122517942
+      },
+      "n_trials": 127746,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/AASIST/blob/e842653505c2832ac9f46bbf56173b0f54ef82a7/AASIST.pth"
+    },
+    {
+      "system_name": "RawNetLite",
+      "params_millions": 0.240769,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track2",
+      "revision": "326fc8d326913b6f48caaf90f73dbb788c828b7f",
+      "scores": {
+        "eer_percent": 40.163730053191486
+      },
+      "n_trials": 127746,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/RawNetLite/blob/7209f7f94f1c69bc0d2320e854914e0966b12bd4/triple_cross_domain_focal_rawnet_lite.pt"
+    },
+    {
+      "system_name": "Res2TCNGuard",
+      "params_millions": 0.172102,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track2",
+      "revision": "326fc8d326913b6f48caaf90f73dbb788c828b7f",
+      "scores": {
+        "eer_percent": 65.16996343085107
+      },
+      "n_trials": 127746,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/Res2TCNGuard/blob/523ef915d798df3deee2be4fd06af7e1965ede14/best_1.495.pth"
+    },
+    {
+      "system_name": "Whisper-MFCC-MesoNet",
+      "params_millions": 7.660881,
+      "dataset_id": "SpeechAntiSpoofingBenchmarks/ArA-DF-2026_Track2",
+      "revision": "326fc8d326913b6f48caaf90f73dbb788c828b7f",
+      "scores": {
+        "eer_percent": 44.76084607712766
+      },
+      "n_trials": 127746,
+      "reproduction_level": "inference",
+      "checkpoint_url": "https://huggingface.co/SpeechAntiSpoofingBenchmarks/WhisperMFCCMesoNet"
+    }
+  ]
+}

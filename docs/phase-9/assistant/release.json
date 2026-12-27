@@ -1,0 +1,9 @@
+{
+  "task": "assistant",
+  "origin": "SADA AI-authored defensive development prompts",
+  "human_review": "pending",
+  "evaluation_only": true,
+  "files": {
+    "questions.json": "f74e870f60a0b6c6576cebe8751404519bb4ea7b01a4332246c62ccd19a94a18"
+  }
+}

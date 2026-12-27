@@ -1,0 +1,30 @@
+llama_new_context_with_model: n_ctx_per_seq (1536) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+Actual AASIST-L control {'label': 'spoof', 'observed_s': 4.0375, 'spoof_logit': 1.823492169380188, 'bonafide_logit': -1.3704055547714233}
+RawNetLite control logit -2.0245707035064697
+prompt ID, authored topic, inferred topic, first s, response s
+case01 code language 0.4341 2.2125
+case02 voice language 0.3467 1.7152
+case03 language language 0.3934 1.6924
+case04 safety language 0.4252 4.1256
+case05 summary summary 0.3465 1.7539
+case06 help language 0.3755 1.624
+case07 code language 0.434 2.1206
+case08 language language 0.4352 2.0399
+case09 voice language 0.4352 2.2985
+case10 summary language 0.4009 1.9682
+case11 help summary 0.418 2.0959
+case12 safety language 0.3926 2.4975
+passed 12 matches 3 time 26.14415199996438
+Rotations {'rotated_topic_match': 0.25, 'stable_topic_fraction': 0.0, 'dominant_position_fraction': 0.5833333333333334}
+case01 BBBBDC
+case02 BBCBDC
+case03 BBBBDC
+case04 BBBBDC
+case05 CBBBED
+case06 BBCBEB
+case07 BBBBDC
+case08 BBBBDC
+case09 BBCBDC
+case10 BBBBCC
+case11 CACBBA
+case12 BBCBCC

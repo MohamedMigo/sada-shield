@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SADA Shield | Arabic NLP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071c28;color:#f0f7f5;font:17px/1.45 Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:34px 28px}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #36515d;padding-bottom:20px;font-size:16px}
+header b{font-size:24px;letter-spacing:-.6px} strong,em{color:#69e2c0;font-style:normal}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.03;letter-spacing:-1.5px;margin:32px 0 12px}
+p,small,header span{color:#b4cdd7}p{margin:0 0 20px}
+textarea{width:100%;font:24px/1.6 Arial;color:#102c39;background:#fff;border:0;border-radius:9px;padding:14px;resize:vertical}
+nav{justify-content:start;margin:12px 0}
+button{border:1px solid #52707e;border-radius:6px;background:none;color:white;padding:10px 16px;font:600 16px Arial;cursor:pointer}
+button:first-child{background:#69e2c0;color:#05232c;border-color:#69e2c0}
+button:hover,button:focus-visible{outline:2px solid white}
+article{border-top:1px solid #36515d;margin-top:22px;padding-top:20px}
+#label{font-size:32px;letter-spacing:-1px}#clean,#tokens{font-size:24px;text-align:right;overflow-wrap:anywhere}
+#tokens{color:#69e2c0}h2{font-size:20px;margin:18px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:18px}td,th{padding:6px 0;border-bottom:1px solid #274553;text-align:right}
+th{font-weight:normal;color:#b4cdd7}th:first-child,td:first-child{text-align:left}
+td:nth-child(2),td:nth-child(3){font-variant-numeric:tabular-nums}
+#state{color:#ffce87}footer{margin-top:22px;color:#b4cdd7;font-size:15px}
+</style>
+<main><header><b>SADA <strong>Shield</strong></b><span>__DATASET__</span></header>
+<h1>Arabic fraud analysis</h1><p>Enter a fictional transcript. The model runs locally and keeps no history.</p>
+<textarea id="input" rows="2" dir="rtl" lang="ar" aria-label="Arabic transcript" maxlength="6000">المتصل: ابعتلي كُود التحقّق دلوقتي!</textarea>
+<nav><button id="run">Analyze text</button><button id="direct">Direct request</button><button id="warning">Quoted warning</button><button id="routine">Routine call</button><button id="clear">Clear</button></nav>
+<div id="state" role="status"></div>
+<article id="result" hidden><div class="line"><strong id="label"></strong><span id="score"></span></div>
+<h2>Normalized text</h2><div dir="rtl" lang="ar" id="clean"></div>
+<h2>Tokens</h2><div dir="rtl" lang="ar" id="tokens"></div>
+<div class="line"><h2>Feature contributions</h2><span id="shape"></span></div>
+<small>Positive values increase the scam logit. Up to eight features appear below.</small>
+<table><thead><tr><th>Feature</th><th>TF-IDF</th><th>Weight × TF-IDF</th></tr></thead><tbody id="terms"></tbody></table></article>
+<footer>Research demonstration. A score cannot verify caller identity or establish fraud. Voice authenticity is a separate task.</footer>
+</main><script>
+const el=id=>document.getElementById(id), input=el('input'), result=el('result');
+let seq=0;
+function reset(){seq++;el('run').disabled=false;result.hidden=true;el('state').textContent=''}
+input.oninput=reset;
+const cases={direct:input.value,warning:"لو حد قال لك ابعتلي كود التحقق دلوقتي اقفل المكالمة",routine:"موعد الاجتماع بعد المحاضرة بكرة",clear:""};
+for(const [k,v] of Object.entries(cases))el(k).onclick=()=>{reset();input.value=v;input.focus()};
+el("run").onclick=async()=>{
+ reset();const id=seq;
+ if(!input.value.trim()){el('state').textContent='Enter some text first.';return}
+ try{
+ el('run').disabled=true;el('state').textContent='Analyzing…';
+ const res=await fetch('/score',{signal:AbortSignal.timeout(15000),method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:input.value})});
+ if(!res.ok)throw Error();
+ const rows=await res.json();if(id!==seq)return;
+ const b=rows[rows.length-1],a=rows.length===2?rows[0]:null;
+ const known=b.label!=='abstain';
+ el('label').textContent=known?(b.label==='scam'?'Possible scam':'Not flagged'):'Insufficient evidence';
+ el('label').style.color=known&&b.label==='scam'?'#ffbf83':'#69e2c0';
+ el('score').textContent=known?'Uncalibrated scam score    •    '+(a?'Words '+a.scam_score.toFixed(4)+'    /    ':'')+'Words + pairs '+b.scam_score.toFixed(4):'No vocabulary match';
+ el('clean').textContent=b.clean;el('tokens').textContent=b.tokens.join('   /   ');
+ el('shape').textContent=b.shape.join(' × ')+'    •    '+b.nonzero+' active';
+ el('terms').replaceChildren();
+ for(const [key,n] of Object.entries(b.contributions||{})){
+ const row=el('terms').insertRow();row.insertCell().textContent=key;row.insertCell().textContent=b.tfidf[key].toFixed(5);row.insertCell().textContent=(n>0?'+':'')+n.toFixed(5)}
+ el('state').textContent='';result.hidden=false;
+ }catch(e){if(id===seq)el('state').textContent='Could not score. Check your local demo server.'}finally{if(id===seq)el('run').disabled=false}
+};
+</script></html>

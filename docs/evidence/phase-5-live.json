@@ -1,0 +1,339 @@
+{
+  "date": "2026-12-13",
+  "scope": "Local diagnostic only. Google FLEURS ar_eg read speech. No fraud labels. One utterance repeated under controlled noise.",
+  "cpu": [
+    {
+      "device": "cpu",
+      "input": "human-1.wav",
+      "sha256": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "startup": {
+        "asr": {
+          "elapsed_s": 4.058305299986387,
+          "model": "Systran/faster-whisper-tiny",
+          "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.4625821000081487,
+          "warmup_s": 0.4572193000058178,
+          "rss_bytes": 345780224,
+          "vram_bytes": null,
+          "last_s": null,
+          "error": null
+        },
+        "voice": {
+          "elapsed_s": 4.128342199983308,
+          "model": "NAVER/AASIST-L",
+          "revision": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.596534700016491,
+          "warmup_s": 0.388273599994136,
+          "rss_bytes": 916279296,
+          "vram_bytes": null,
+          "last_s": null,
+          "error": null
+        }
+      },
+      "windows": [
+        {
+          "start_s": 0,
+          "context": "scam",
+          "sha256": "3c16943a79d2fe4554ae2216fc1d82befa062093d255dde7e7bb6743dfa0cb93",
+          "speech_s": 3.4295,
+          "elapsed_s": 1.25985890001175,
+          "notes": [],
+          "voice": "spoof",
+          "words": 8,
+          "asr_s": 0.8573828999942634,
+          "fraud_s": 0.0059831999824382365,
+          "voice_s": 0.2986014000198338,
+          "comparison_s": null
+        },
+        {
+          "start_s": 4.0375,
+          "context": "scam",
+          "sha256": "2bcf8b8a8738d3d6bfeec1f4cd825aff24c689f3e3b285a201a7e92d9916bc94",
+          "speech_s": 4.0375,
+          "elapsed_s": 1.146912100026384,
+          "notes": [],
+          "voice": "spoof",
+          "words": 11,
+          "asr_s": 0.7686932000215165,
+          "fraud_s": 0.005140099994605407,
+          "voice_s": 0.30781349999597296,
+          "comparison_s": null
+        },
+        {
+          "start_s": 8.075,
+          "context": "scam",
+          "sha256": "3c858396a0f2aa736c3c571d275ace43554c72f34fc1796b0bc5a31583669f7c",
+          "speech_s": 4.0375,
+          "elapsed_s": 1.121730100014247,
+          "notes": [],
+          "voice": "spoof",
+          "words": 9,
+          "asr_s": 0.7611965999822132,
+          "fraud_s": 0.0033890999911818653,
+          "voice_s": 0.29238870000699535,
+          "comparison_s": null
+        },
+        {
+          "start_s": 12.1125,
+          "context": "scam",
+          "sha256": "0c77244ff4f25e3f09db847bbd17d82bde5341231fdfb037858713954cab6288",
+          "speech_s": 1.472,
+          "elapsed_s": 0.565829200000735,
+          "notes": [
+            "Voice abstained. A full 4.0375-second window is required."
+          ],
+          "voice": null,
+          "words": 3,
+          "asr_s": 0.5392556999868248,
+          "fraud_s": 0.0039206000219564885,
+          "voice_s": null,
+          "comparison_s": null
+        }
+      ],
+      "snr_db": null,
+      "scope": "FLEURS smoke only, no fraud labels",
+      "errors": 19,
+      "reference_words": 30,
+      "transcript_sha256": "431a50f53be3014a0f41ff8697621bb14029ee84cc3701ee80a02141dab895d5",
+      "end": {
+        "asr": {
+          "model": "Systran/faster-whisper-tiny",
+          "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.4625821000081487,
+          "warmup_s": 0.4572193000058178,
+          "rss_bytes": 351350784,
+          "vram_bytes": null,
+          "last_s": 0.5392556999868248,
+          "error": null
+        },
+        "voice": {
+          "model": "NAVER/AASIST-L",
+          "revision": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.596534700016491,
+          "warmup_s": 0.388273599994136,
+          "rss_bytes": 1063112704,
+          "vram_bytes": null,
+          "last_s": 0.29238870000699535,
+          "error": null
+        },
+        "camel": null,
+        "fraud": "aslc448-v5-tfidf-lr-v1",
+        "window_samples": 64600,
+        "max_steps": 75
+      }
+    },
+    {
+      "device": "cpu",
+      "input": "human-1.wav",
+      "sha256": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+      "startup": {
+        "asr": {
+          "elapsed_s": 4.153544700006023,
+          "model": "Systran/faster-whisper-tiny",
+          "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.6581009999790695,
+          "warmup_s": 0.3428031000075862,
+          "rss_bytes": 344928256,
+          "vram_bytes": null,
+          "last_s": null,
+          "error": null
+        },
+        "voice": {
+          "elapsed_s": 3.7285376000218093,
+          "model": "NAVER/AASIST-L",
+          "revision": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.221200600004522,
+          "warmup_s": 0.36155900001176633,
+          "rss_bytes": 916033536,
+          "vram_bytes": null,
+          "last_s": null,
+          "error": null
+        }
+      },
+      "windows": [
+        {
+          "start_s": 0,
+          "context": "scam",
+          "sha256": "58d78c0d994a28084cba98869cfad335bd2ec2973d485fb484abf013d063b90d",
+          "speech_s": 3.4295,
+          "elapsed_s": 1.4782368000014685,
+          "notes": [],
+          "voice": "spoof",
+          "words": 10,
+          "asr_s": 1.023776199988788,
+          "fraud_s": 0.005601499986369163,
+          "voice_s": 0.3424781000067014,
+          "comparison_s": null
+        },
+        {
+          "start_s": 4.0375,
+          "context": "not_scam",
+          "sha256": "d1656c9129fdb2a7c91e781269ab6a8cb97661c08862169e7e567c29cf76b2ad",
+          "speech_s": 4.0375,
+          "elapsed_s": 1.2110326000256464,
+          "notes": [],
+          "voice": "spoof",
+          "words": 10,
+          "asr_s": 0.863136800006032,
+          "fraud_s": 0.004313699988415465,
+          "voice_s": 0.27823259998694994,
+          "comparison_s": null
+        },
+        {
+          "start_s": 8.075,
+          "context": "not_scam",
+          "sha256": "1d516cd506ac97cac993f69ba33a6fbfcac0a647aadf5f1aae3b62d968c73847",
+          "speech_s": 3.9095,
+          "elapsed_s": 1.2515002000145614,
+          "notes": [],
+          "voice": "spoof",
+          "words": 8,
+          "asr_s": 0.8667004999879282,
+          "fraud_s": 0.005135299987159669,
+          "voice_s": 0.30752219998976216,
+          "comparison_s": null
+        },
+        {
+          "start_s": 12.1125,
+          "context": "not_scam",
+          "sha256": "a4070fcd100c2610f8c88988cbdb57a9c71b4ff7d4cfc3e3c673fb68e62144fc",
+          "speech_s": 1.504,
+          "elapsed_s": 0.6715238000033423,
+          "notes": [
+            "Voice abstained. A full 4.0375-second window is required."
+          ],
+          "voice": null,
+          "words": 3,
+          "asr_s": 0.6409943000180647,
+          "fraud_s": 0.00473230000352487,
+          "voice_s": null,
+          "comparison_s": null
+        }
+      ],
+      "snr_db": 12,
+      "scope": "FLEURS smoke only, no fraud labels",
+      "errors": 24,
+      "reference_words": 30,
+      "transcript_sha256": "884c341d2922973eb44e96a375c1be3c5e2b1c3fb7c09b538c6e375e3a2c23a4",
+      "end": {
+        "asr": {
+          "model": "Systran/faster-whisper-tiny",
+          "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.6581009999790695,
+          "warmup_s": 0.3428031000075862,
+          "rss_bytes": 350953472,
+          "vram_bytes": null,
+          "last_s": 0.6409943000180647,
+          "error": null
+        },
+        "voice": {
+          "model": "NAVER/AASIST-L",
+          "revision": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+          "device": "cpu",
+          "available": true,
+          "ready": true,
+          "load_s": 3.221200600004522,
+          "warmup_s": 0.36155900001176633,
+          "rss_bytes": 1062940672,
+          "vram_bytes": null,
+          "last_s": 0.30752219998976216,
+          "error": null
+        },
+        "camel": null,
+        "fraud": "aslc448-v5-tfidf-lr-v1",
+        "window_samples": 64600,
+        "max_steps": 75
+      }
+    }
+  ],
+  "cuda_preflight": {
+    "device": "cuda",
+    "input": "human-1.wav",
+    "sha256": "318e95704f15e5050d5f3703172415c5e9d7f83495c3589590e8c4ca8b2628f6",
+    "startup": {
+      "asr": {
+        "elapsed_s": 5.284162099997047,
+        "model": "Systran/faster-whisper-tiny",
+        "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+        "device": "cuda",
+        "available": true,
+        "ready": false,
+        "load_s": null,
+        "warmup_s": null,
+        "rss_bytes": null,
+        "vram_bytes": null,
+        "last_s": null,
+        "error": "Worker unavailable. Check local files, runtime and device."
+      },
+      "voice": {
+        "elapsed_s": 3.9556178000057116,
+        "model": "NAVER/AASIST-L",
+        "revision": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+        "device": "cuda",
+        "available": true,
+        "ready": false,
+        "load_s": null,
+        "warmup_s": null,
+        "rss_bytes": null,
+        "vram_bytes": null,
+        "last_s": null,
+        "error": "Worker unavailable. Check local files, runtime and device."
+      }
+    },
+    "windows": [],
+    "scope": "FLEURS smoke only, no fraud labels",
+    "end": {
+      "asr": {
+        "model": "Systran/faster-whisper-tiny",
+        "revision": "d90ca5fe260221311c53c58e660288d3deb8d356",
+        "device": "cuda",
+        "available": true,
+        "ready": false,
+        "load_s": null,
+        "warmup_s": null,
+        "rss_bytes": null,
+        "vram_bytes": null,
+        "last_s": null,
+        "error": "Worker unavailable. Check local files, runtime and device."
+      },
+      "voice": {
+        "model": "NAVER/AASIST-L",
+        "revision": "a04c9863f63d44471dde8a6abcb3b082b07cd1d1",
+        "device": "cuda",
+        "available": true,
+        "ready": false,
+        "load_s": null,
+        "warmup_s": null,
+        "rss_bytes": null,
+        "vram_bytes": null,
+        "last_s": null,
+        "error": "Worker unavailable. Check local files, runtime and device."
+      },
+      "camel": null,
+      "fraud": "aslc448-v5-tfidf-lr-v1",
+      "window_samples": 64600,
+      "max_steps": 75
+    }
+  }
+}

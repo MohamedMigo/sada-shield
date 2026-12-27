@@ -1,0 +1,242 @@
+{
+  "egypt": {
+    "repo": "MAdel121/whisper-small-egyptian-arabic",
+    "revision": "1388a7fd51d8f8ca7dccb58a927ce357a3fddd83",
+    "license": "mit",
+    "bytes": 969020317,
+    "files": [
+      [
+        "added_tokens.json",
+        36213,
+        null
+      ],
+      [
+        "config.json",
+        1392,
+        null
+      ],
+      [
+        "generation_config.json",
+        4103,
+        null
+      ],
+      [
+        "merges.txt",
+        543870,
+        null
+      ],
+      [
+        "model.safetensors",
+        966995080,
+        "1d7734884874f1a1513ed9aa760a4f8e97aaa02fd6d93a3a85d27b2ae9ca596b"
+      ],
+      [
+        "normalizer.json",
+        54408,
+        null
+      ],
+      [
+        "preprocessor_config.json",
+        371,
+        null
+      ],
+      [
+        "special_tokens_map.json",
+        2333,
+        null
+      ],
+      [
+        "tokenizer_config.json",
+        295703,
+        null
+      ],
+      [
+        "vocab.json",
+        1086844,
+        null
+      ]
+    ]
+  },
+  "turbo": {
+    "repo": "h2oai/faster-whisper-large-v3-turbo",
+    "revision": "0d50161d23807098c6b7ed53bbb70c7ce02702b9",
+    "license": "mit",
+    "bytes": 1621665983,
+    "files": [
+      [
+        "config.json",
+        2263,
+        null
+      ],
+      [
+        "model.bin",
+        1617884929,
+        "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da"
+      ],
+      [
+        "preprocessor_config.json",
+        340,
+        null
+      ],
+      [
+        "tokenizer.json",
+        2710337,
+        null
+      ],
+      [
+        "vocabulary.json",
+        1068114,
+        null
+      ]
+    ]
+  },
+  "cleo": {
+    "repo": "mohammedaly22/QwenCleo-ASR",
+    "revision": "50f6b901a3b882bdf28e71efd91f9f561510fc6f",
+    "license": "apache-2.0",
+    "bytes": 4092092269,
+    "files": [
+      [
+        "added_tokens.json",
+        1566,
+        null
+      ],
+      [
+        "chat_template.json",
+        1161,
+        null
+      ],
+      [
+        "config.json",
+        5872,
+        null
+      ],
+      [
+        "generation_config.json",
+        142,
+        null
+      ],
+      [
+        "merges.txt",
+        1671853,
+        null
+      ],
+      [
+        "model.safetensors",
+        4076191640,
+        "d9108368a45f890cb4b65527cfd3e9d26a0481cafe765682bb19142424e502dc"
+      ],
+      [
+        "preprocessor_config.json",
+        330,
+        null
+      ],
+      [
+        "special_tokens_map.json",
+        1008,
+        null
+      ],
+      [
+        "tokenizer.json",
+        11429377,
+        "bd2a97b55c8f7f9c328c73ee9b9178771037e9f566dfca8e238a063d41cbac92"
+      ],
+      [
+        "tokenizer_config.json",
+        12487,
+        null
+      ],
+      [
+        "vocab.json",
+        2776833,
+        null
+      ]
+    ]
+  },
+  "cohere": {
+    "repo": "CohereLabs/cohere-transcribe-arabic-07-2026",
+    "revision": "b4ed00974b7adaf3089eb34eaecb9c7f955b49e7",
+    "license": "apache-2.0",
+    "bytes": 4134280796,
+    "files": [
+      [
+        "config.json",
+        3420,
+        null
+      ],
+      [
+        "generation_config.json",
+        229,
+        null
+      ],
+      [
+        "model.safetensors",
+        4131862976,
+        "404ff5dccd66b1985a06059b9d5ed970a676761c0821f9c10756db6e4a1910a5"
+      ],
+      [
+        "normalizer.json",
+        52666,
+        null
+      ],
+      [
+        "preprocessor_config.json",
+        131,
+        null
+      ],
+      [
+        "processor_config.json",
+        140,
+        null
+      ],
+      [
+        "special_tokens_map.json",
+        4091,
+        null
+      ],
+      [
+        "tokenizer.json",
+        1816313,
+        null
+      ],
+      [
+        "tokenizer.model",
+        492827,
+        "6d21e6a83b2d0d3e1241a7817e4bef8eb63bcb7cfe4a2675af9a35ff3bbf0e14"
+      ],
+      [
+        "tokenizer_config.json",
+        48003,
+        null
+      ]
+    ]
+  },
+  "small": {
+    "repo": "Systran/faster-whisper-small",
+    "revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "license": "mit",
+    "bytes": 486212372,
+    "files": [
+      [
+        "config.json",
+        2370,
+        null
+      ],
+      [
+        "model.bin",
+        483546902,
+        "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"
+      ],
+      [
+        "tokenizer.json",
+        2203239,
+        null
+      ],
+      [
+        "vocabulary.txt",
+        459861,
+        null
+      ]
+    ]
+  }
+}

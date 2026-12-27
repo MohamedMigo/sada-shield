@@ -1,0 +1,85 @@
+{
+  "as_of": "2026-12-11",
+  "record_type": "evidence_only",
+  "active_grants_modified": false,
+  "sources": [
+    {
+      "source": "sada-sim-v1",
+      "scope": "internal project review/training",
+      "credit": "SADA Shield original fictional template simulations",
+      "evidence": "kaggle/training/drafts.py and original packet provenance.json",
+      "pilot_training": false,
+      "decision_needed": "Project custodian must document applicable private Kaggle rights if used."
+    },
+    {
+      "source": "sada-sim-v2",
+      "scope": "internal project review/training",
+      "credit": "SADA Shield original Egyptian event and resolution branches",
+      "evidence": "kaggle/training/scenario_templates.py and original packet provenance.json",
+      "pilot_training": true,
+      "decision_needed": "Document project rights, credit, approved training and private Kaggle processing for the six selected representatives."
+    },
+    {
+      "source": "sada-defensive-v1",
+      "scope": "fictional, AI-authored proposal",
+      "credit": "SADA Shield, Codex-authored defensive research drafts",
+      "revision": "6719dd08651e8a02c9db60449207c62e3436e1aefff0cd298fa1436c25f80ce6",
+      "pilot_training": true,
+      "decision_needed": "Project rights custodian records actual terms for this original work and permitted internal training and private Kaggle processing."
+    },
+    {
+      "source": "aslc-v5-train",
+      "license": "CC BY 4.0",
+      "rights_ref": "https://data.mendeley.com/datasets/p384bgyzz3/5",
+      "credit": "Mohammed Tawfik, ASLC-448 v5, DOI 10.17632/p384bgyzz3.5",
+      "revision": "c797ac903e06834ed2b4bbbd71463bdfa2cac1529a2e4b50b89fb2c47f996ee6",
+      "changes": "Original Phase 1A training membership and diagnostic excerpts; preserve attribution and indicate changes.",
+      "pilot_training": false,
+      "decision_needed": "For later official admission, retain credits, validate content safety and complete the 448-row scenario-family map. Archived calls used only for exclusions or diagnosis in this pilot."
+    },
+    {
+      "source": "massive-ar-sa-train",
+      "license": "CC BY 4.0",
+      "rights_ref": "https://github.com/alexa/massive/blob/main/NOTICE.md",
+      "pinned_license": "https://huggingface.co/datasets/AmazonScience/massive/resolve/ff6bd8e4b27c3543e4f8fe2108f32bb95a6f8740/LICENSE",
+      "license_sha256": "c2e6ea015269147de02117ebdd91f30ef09831251f5345fa8365273b1db1d435",
+      "credit": "Amazon.com Inc. or its affiliates; FitzGerald et al.; SetFit conversion; upstream SLURP attribution per NOTICE",
+      "revision": "88c4768ff44705c6aae8470250a67ae91de09af7",
+      "changes": "100 deduplicated Arabic utterances from the conversion's train split, selected by intent and ID.",
+      "pilot_training": false,
+      "decision_needed": "Retain upstream attribution and document any subsequent changes. Private pilot uses only historical text exclusions."
+    },
+    {
+      "source": "google/fleurs ar_eg reserved",
+      "license": "CC BY 4.0 per pinned packet provenance",
+      "rights_ref": "https://huggingface.co/datasets/google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "credit": "Google FLEURS, Conneau et al.",
+      "pilot_training": false,
+      "decision_needed": "Frozen exclusion register only."
+    },
+    {
+      "source": "original SADA scripts and historical outputs",
+      "scope": "local or existing project exclusions",
+      "evidence": "Original packet provenance.json and immutable 996-entry reserved register",
+      "pilot_training": false,
+      "decision_needed": "Custodian confirms authorized private processing of exclusion material before mounting the release."
+    },
+    {
+      "source": "CIB and Banque Misr public guidance",
+      "rights_ref": [
+        "https://www.cibeg.com/ar/personal/ways-to-bank/security-awareness",
+        "https://banquemisr.com/ar-EG/ABOUT-US/News/Information-security-awareness-campaign"
+      ],
+      "scope": "Three brief local diagnostic quotations",
+      "pilot_training": false,
+      "decision_needed": "No open redistribution/training grant recorded. The pilot keeps these excerpts in local-only-references.jsonl; freeze exports only their aggregate count and digest."
+    },
+    {
+      "source": "new independent Egyptian authors",
+      "scope": "not yet supplied",
+      "pilot_training": false,
+      "decision_needed": "Obtain a real grant for evaluation and private Kaggle processing from each contributor/source; register only pseudonymous rights references."
+    }
+  ]
+}
