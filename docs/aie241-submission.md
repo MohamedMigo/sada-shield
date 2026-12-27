@@ -57,7 +57,7 @@ For a fresh checkout use [the setup instructions](../README.md#run-locally). The
 
 ## Verification results
 
-For the final 298-test run, alternate ports and cold start, see [the context handoff](context-handoff.md). The following results describe the earlier course snapshot.
+For the final 299-test run, alternate ports and cold start, see [the context handoff](context-handoff.md). The following results describe the earlier course snapshot.
 
 **287 distinct automated tests passed** across the educational tests (14), API (73), browser-component tests (50), audio experiments (6) and Kaggle tooling (144). The main Kaggle environment passed 139 and skipped five Streamlit tests. The five passed in the separate Streamlit environment. Both contract checks, strict TypeScript and the Next.js production build passed. The source-only check runs in an empty directory without assets. Its minimal environment skips the five Streamlit tests, which require the separate installation. The Starlette test-client deprecation warning is nonblocking.
 

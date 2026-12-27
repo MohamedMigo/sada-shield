@@ -21,6 +21,13 @@ def selected(path,names):
     return "\n\n".join(ast.get_source_segment(src,nodes[k]) for k in names)+"\n"
 
 
+def archive_member(name):
+    # Both published SHA-256 pins include the Windows host byte in each central directory record.
+    info = ZipInfo(name)
+    info.create_system = 0
+    return info
+
+
 def build(dest):
     with TemporaryDirectory() as tmp:
         parent = Path(tmp)/"parent.zip"
@@ -52,7 +59,7 @@ class InsufficientSpeech(ValueError):
         for name,data in sorted(files.items()):
             if not name.endswith(".py") and name!="phase8_models.json":
                 raise ValueError("Unexpected asset")
-            z.writestr(ZipInfo(name),data.replace(b"\r\n",b"\n"),compress_type=ZIP_DEFLATED)
+            z.writestr(archive_member(name),data.replace(b"\r\n",b"\n"),compress_type=ZIP_DEFLATED)
     raw = dest.read_bytes()
     dest.with_suffix(".b64.txt").write_bytes(base64.b64encode(raw)+b"\n")
     return sha256(raw).hexdigest()
@@ -144,14 +151,18 @@ def update(p):
     BOOK.write_bytes((json.dumps(book,ensure_ascii=False,indent=1)+"\n").encode())
 
 
+def build_starter(starter):
+    prompts = HERE.parent/"docs/phase-9/assistant"
+    with ZipFile(starter,"w") as z:
+        for f in ("questions.json","release.json"):
+            z.writestr(archive_member(f),(prompts/f).read_bytes(),compress_type=ZIP_DEFLATED)
+    return sha256(starter.read_bytes()).hexdigest()
+
+
 if __name__=="__main__":
     target = HERE/"dist/sada-phase9-source.zip"
     key = build(target)
     update(key)
     print(key,target)
-    prompts = HERE.parent/"docs/phase-9/assistant"
     starter = target.with_name("sada-phase9-assistant.zip")
-    with ZipFile(starter,"w") as z:
-        for f in ("questions.json","release.json"):
-            z.writestr(ZipInfo(f),(prompts/f).read_bytes(),compress_type=ZIP_DEFLATED)
-    print(sha256(starter.read_bytes()).hexdigest(),starter)
+    print(build_starter(starter),starter)

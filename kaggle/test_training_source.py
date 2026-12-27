@@ -235,12 +235,14 @@ scope["SOURCE_PATH"] = str(root/"input"/"private"/"version"/"sada-training-sourc
 real = bool(list((root / "input").rglob("*.xlsx")))
 if real:
     import openpyxl, sklearn
-original_new = Path.__new__
+# pathlib moved path parsing into __init__ in Python 3.12.
+method = "__init__" if sys.version_info >= (3, 12) else "__new__"
+original_parser = getattr(Path, method)
 def remap(cls, *parts):
     if parts and isinstance(parts[0], str) and parts[0].startswith("/kaggle/"):
         parts = (root / parts[0][8:], *parts[1:])
-    return original_new(cls, *parts)
-with (patch.object(Path, "__new__", remap), patch.object(sys, "platform", "linux"),
+    return original_parser(cls, *parts)
+with (patch.object(Path, method, remap), patch.object(sys, "platform", "linux"),
       patch.dict(os.environ, KAGGLE_KERNEL_RUN_TYPE="Interactive")):
     try:
         exec(cells["stage"], scope)

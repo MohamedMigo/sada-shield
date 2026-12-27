@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 import wave
-from zipfile import ZipFile
+from zipfile import ZipFile, ZipInfo
 
 import bundle
 import phase9_bundle as builder
@@ -59,6 +59,18 @@ class Phase9(unittest.TestCase):
             p.write_bytes(b"AAAA")
             with self.assertRaises(ValueError):
                 check(p,self.root)
+
+    def test_reproduce_original_pins_on_unix(self):
+        def unix_member(name):
+            entry = ZipInfo(name)
+            entry.create_system = 3
+            return entry
+
+        with patch.object(builder, "ZipInfo", unix_member):
+            self.assertEqual(builder.build(self.root/"code.zip"),
+                             "c0544d345c6982ff9c57b98d765c86bf62e176aa9a9aac792a0e3375600e14c5")
+            self.assertEqual(builder.build_starter(self.root/"assistant.zip"),
+                             "17223f8144c6ef6b200c5e5ac4152a73c8e38ed093959da4a60533055934be08")
 
     def test_mandatory_input_and_freeze(self):
         s = state()
